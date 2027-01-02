@@ -356,7 +356,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		Tune:       t,
 	}
 	prof := f.profileFor(p)
-	in.Tune = f.safetyRule(prof).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune = prof.Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -401,8 +401,8 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	if t.LeaveTime != 0 {
-		in.LeaveNeedSec = f.safetyRule(prof).leaveNeedSec()
-		in.LeaveLossPerSec = f.lifeLossRate(p, now, f.safetyRule(prof).leaveMinSpanOf())
+		in.LeaveNeedSec = prof.Safety.leaveNeedSec()
+		in.LeaveLossPerSec = f.lifeLossRate(p, now, prof.Safety.leaveMinSpanOf())
 		in.Hostile = len(hs) > 0
 	}
 	a := leaveTimeDecide(in, Decide(in))
@@ -565,24 +565,12 @@ func (f *Fighter) SetStaged(chickenPct int) { f.stagedLine.Store(int32(chickenPc
 // SetStagedFinish gives the row's noRetreatBossPct for the live boss run (0: none, and after the run).
 func (f *Fighter) SetStagedFinish(bossPct int) { f.stagedFinish.Store(int32(bossPct)) }
 
-// SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the profile's
-// safety rule is then read through SafetyRule.ForMode. Rows without a modes.hardcore block are unchanged.
+// SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the hardcore exit
+// rule and the staged chicken line read it.
 func (f *Fighter) SetHardcore(on bool) { f.hardcore.Store(on) }
 
 // Hardcore reports the mode last given to SetHardcore (false until then).
 func (f *Fighter) Hardcore() bool { return f != nil && f.hardcore.Load() }
-
-// safetyRule is the profile's safety rule for the hero's mode. A broken hardcore block cannot happen after load
-// (validateSafety runs ForMode at load); if it does the plain rule stays.
-func (f *Fighter) safetyRule(p *Profile) *SafetyRule {
-	if !f.hardcore.Load() {
-		return p.Safety
-	}
-	if r, err := p.Safety.ForMode("hardcore"); err == nil {
-		return r
-	}
-	return p.Safety
-}
 
 // SetBoard says a board boss run owns the fight (set by the runner around the boss script, docs/journal.md "Path"): a boss
 // kill logged while it is set carries path=board, otherwise path=leveler (the leveler's plain clear met the boss).
