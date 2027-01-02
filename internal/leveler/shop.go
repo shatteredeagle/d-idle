@@ -57,15 +57,10 @@ func ReserveBudget(budget, gold int, d d2.Difficulty) (int, error) {
 	return max(min(budget, gold-GearShopReserve[d]), 0), nil
 }
 
-// PlanBuys picks vendor items worth buying with budget gold, best gain per gold first. Items already in the pack are
-// assumed worn first (Equip will do that), and each pick is assumed worn afterwards, so a second item for the same slot
-// must beat the first. Pure.
-func PlanBuys(eq map[int]Cand, pack, stock []Cand, budget int) []Cand {
-	return PlanBuysFor("", 0, eq, pack, stock, budget)
-}
-
-// PlanBuysFor is PlanBuys with the dual-wield rule of ChooseGearFor: a build whose main attack needs a weapon in both
-// hands at clvl also buys the one-hand weapon for the left hand. An empty build plans exactly as PlanBuys.
+// PlanBuysFor picks vendor items worth buying with budget gold, best gain per gold first. Items already in the pack
+// are assumed worn first (Equip will do that), and each pick is assumed worn afterwards, so a second item for the same
+// slot must beat the first. A build whose main attack needs a weapon in both hands at clvl also buys the one-hand
+// weapon for the left hand (the dual-wield rule of ChooseGearFor); an empty build has no pair need. Pure.
 func PlanBuysFor(build string, clvl int, eq map[int]Cand, pack, stock []Cand, budget int) []Cand {
 	eq2 := map[int]Cand{}
 	for k, v := range eq {
