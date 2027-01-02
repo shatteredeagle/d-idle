@@ -1,7 +1,7 @@
 ---
 id: TASK-76331
 title: 'mercdel2: delete cmd/d2bot SetMercWatch calls and boss.Script.MercWatchOff (the rule they switch is gone)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T20:37:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/boss/mercwatch_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 15:57'
 ---
 
 ## Description

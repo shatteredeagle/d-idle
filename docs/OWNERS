@@ -165,7 +165,6 @@ cmd/d2bot/  credit-runner  dtdead-m4
 cmd/d2bot/  credit-runner  dtlabprod
 cmd/d2bot/adapters.go  credit-runner  tslogescape
 cmd/d2bot/boss.go  credit-runner  attemptcause
-cmd/d2bot/boss.go  credit-runner  mercdel2
 cmd/d2bot/boss_test.go  credit-runner  attemptcause
 cmd/d2bot/class.go  credit-runner  palsldefault
 cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
@@ -344,7 +343,6 @@ internal/boss/  credit-runner  census2-bot
 internal/boss/  credit-runner  dtown-bossstart
 internal/boss/  credit-runner  dtown-survival
 internal/boss/  credit-runner  dtstaged-ladder
-internal/boss/act1.go  credit-runner  mercdel2
 internal/boss/cure.go  credit-runner  act2thawing
 internal/boss/encounter.go  credit-runner  slsafety
 internal/boss/encounters.json  credit-runner  act2thawing
@@ -352,9 +350,6 @@ internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
-internal/boss/mercwatch_test.go  credit-runner  mercdel2
-internal/boss/run.go  credit-runner  mercdel2
-internal/boss/script.go  credit-runner  mercdel2
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  deadfn1
