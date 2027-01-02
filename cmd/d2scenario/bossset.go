@@ -17,7 +17,7 @@ import (
 // Card bossset: the timed boss-life write of trigger.boss_life_pct. The d2d takes ONE control client, and on a field start
 // the bot holds it, so the runner cannot poll `monsters` from the side (V docs: run.go runField). The bot therefore talks to a
 // relay (this file) on a second socket; the relay forwards every command and reply unchanged, reads the replies of the bot's
-// own `monsters` commands, and at the first one that shows the named superunique awake or hurt it sends, between two of the
+// own `monsters` commands, and at the first one that shows the named boss engaged (under 90 percent life) it sends, between two of the
 // bot's commands, ONE `debug mon set <id> frac <n>` (the boss's life to boss_life_pct) and, when hero_life_pct is set, one
 // `debug hit <n>` (the hero to that life percent). Both are SETUP-class writes of a generated proof: ledgered with the reason
 // below, once per run, never by the bot (the bot's command journal, and so `writes after start`, does not see them).
@@ -50,15 +50,22 @@ type bossSet struct {
 	plan   bossSetPlan
 	ledger func(verb, reply string)
 	done   bool
+	seen   int
+	last   string
 	Log    []string
 }
 
-// awake reports the boss is worth the write: named, a superunique, alive, and awake (not idle or standing) or already hurt.
-func (b *bossSet) awake(m d2dctl.Monster) bool {
-	if m.Boss != "superunique" || m.Dead() || !strings.Contains(strings.ToLower(m.Name), strings.ToLower(b.plan.Boss)) {
+// engagedBelowPct: the boss counts as engaged once its life is under this percent of the maximum. V live (card bossset, first
+// run): Andariel is listed `unique` (not superunique) and already at 1004/1024 in mode NU or SC at the first read, before the pull,
+// so her mode and a hurt boss alone do not say the pull fight has begun; a boss a tenth down does.
+const engagedBelowPct = 90
+
+// engaged reports the boss is worth the write: named, a unique or superunique, alive, and engaged by the hero.
+func (b *bossSet) engaged(m d2dctl.Monster) bool {
+	if (m.Boss != "unique" && m.Boss != "superunique") || m.Dead() || !strings.Contains(strings.ToLower(m.Name), strings.ToLower(b.plan.Boss)) {
 		return false
 	}
-	return (m.Mode != "NU" && m.Mode != "ST") || m.HP.Cur < m.HP.Max
+	return m.HP.Max > 0 && m.HP.Cur*100 < m.HP.Max*engagedBelowPct
 }
 
 // after is called with the payload lines of one `monsters` reply the bot received. It sends the writes through do when the
@@ -69,7 +76,12 @@ func (b *bossSet) after(monsters []string, do exchangeFn) bool {
 	}
 	for _, l := range monsters {
 		m, err := d2dctl.ParseMonster(l)
-		if err != nil || !b.awake(m) {
+		if strings.Contains(strings.ToLower(l), strings.ToLower(b.plan.Boss)) && b.seen < 6 && l != b.last {
+			b.seen++ // what the bot's read shows of the boss, so a trigger that never holds can be told from a parse that failed
+			b.last = l
+			b.Log = append(b.Log, fmt.Sprintf("seen (%v, engaged %v): %s", err, err == nil && b.engaged(m), l))
+		}
+		if err != nil || !b.engaged(m) {
 			continue
 		}
 		b.done = true

@@ -12,9 +12,9 @@ import (
 
 // monster lines in the wire layout of testdata/wire/reads.txt (V internal/d2dctl)
 const (
-	andyIdle = "andariel\t31.70\t39.50\t14\t1317\t3000/3000\tNU\tsuperunique\t7,22\tlvl12\tAndariel\t#81\t-"
-	andyWake = "andariel\t31.70\t39.50\t14\t1317\t3000/3000\tWL\tsuperunique\t7,22\tlvl12\tAndariel\t#81\t-"
-	andyHurt = "andariel\t31.70\t39.50\t14\t1317\t2900/3000\tNU\tsuperunique\t7,22\tlvl12\tAndariel\t#81\t-"
+	andyIdle = "andariel\t10.50\t11.90\t658\t160\t1004/1024\tSC\tunique\t22\tlvl12\tAndariel\t#4\t-" // V live: the first read of a run
+	andyWake = "andariel\t10.50\t11.90\t658\t160\t900/1024\tA1\tunique\t22\tlvl12\tAndariel\t#81\t-"
+	andyHurt = "andariel\t10.50\t11.90\t658\t160\t500/1024\tNU\tunique\t22\tlvl12\tAndariel\t#81\t-"
 	fallen   = "fallen1\t30.00\t38.00\t14\t1317\t40/40\tWL\t-\t-\tlvl2\tFallen\t#7\t-"
 )
 
@@ -47,13 +47,13 @@ func TestFracFor(t *testing.T) {
 	}
 }
 
-func TestBossSetWaitsForAnAwakeBossThenFiresOnce(t *testing.T) {
+func TestBossSetWaitsForAnEngagedBossThenFiresOnce(t *testing.T) {
 	b, s := newSet(10, 25)
 	if b.after([]string{fallen, andyIdle}, s.do) || len(s.sent) != 0 {
-		t.Fatalf("an idle boss must not trigger: %v", s.sent)
+		t.Fatalf("a boss under 10 percent down must not trigger: %v", s.sent)
 	}
 	if !b.after([]string{fallen, andyWake}, s.do) {
-		t.Fatal("an awake boss must trigger")
+		t.Fatal("an engaged boss must trigger")
 	}
 	want := []string{"debug mon set 81 frac 230", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
 	if strings.Join(s.sent, "|") != strings.Join(want, "|") {
@@ -148,7 +148,8 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}
-	if len(log) != 2 {
+	if len(log) != 3 { // one `seen` line, the two writes
+
 		t.Errorf("log %v", log)
 	}
 }

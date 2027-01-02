@@ -376,9 +376,9 @@ type Trigger struct {
 	// RestartNewRelease makes the restart look like a new bot release: the first leg runs with D2BOT_RELEASE_ID
 	// scenario-release-1, the second with scenario-release-2 (needs restart_at_s).
 	RestartNewRelease bool `json:"restart_new_release,omitempty"`
-	// BossLifePct makes the runner, once, set the life of the superunique named BossName to this percent of its maximum and
+	// BossLifePct makes the runner, once, set the life of the unique or superunique named BossName to this percent of its maximum and
 	// (HeroLifePct, when > 0) bring the hero to that percent, at the moment the bot's own `monsters` read first shows that boss
-	// awake or hurt: two ledgered SETUP writes after the start (`debug mon set <id> frac`, `debug hit`), sent by the runner between
+	// engaged (under 90 percent life): two ledgered SETUP writes after the start (`debug mon set <id> frac`, `debug hit`), sent by the runner between
 	// two of the bot's commands, never by the bot. Field start only (the d2d has lab verbs on there). A generated proof (card
 	// bossset); the run counts as CHEATED and never as evidence for what a played hero does.
 	BossLifePct int    `json:"boss_life_pct,omitempty"`
