@@ -20,6 +20,7 @@ lane: next
 ship: on
 evidence: probe doc with measured counts and the exact command line
 verified: U
+result: "adopt both as advisory: deadcode found 9 of 25 VETTED-DEAD (7 full, 2 partial), 0 wrongly dead; staticcheck 0 of 25 but 25 new U1000; cost seconds and under 4 GB; licences BSD-3 and MIT; offline probe, not verified live"
 controls: TODO
 owns:
   - "docs/probes/dt-deadcode-experiment.md"
@@ -35,7 +36,7 @@ Owner 2027-01-05 (relayed by coordinator): stdlib-only rule lifted; I am the go.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/probes/dt-deadcode-experiment.md: golang.org/x/tools/cmd/deadcode (pinned, go run pkg@version, no go.mod change) on ./cmd/d2bot and staticcheck (pinned) on ./internal/bot ./internal/combat ./internal/town; compared with the audit candidates in ~/.cache/tick/decision-deadstock-2027-01-03.md: how many of the 25 VETTED-DEAD found, how many LIVE ones wrongly marked dead, anything new
-- [ ] #2 what staticcheck finds that matters (unused, ineffassign, SA*); cost in wall minutes and GB; recommendation adopt or skip with the exact command line for a repo script; each tool vetted: SPDX licence, maintainer, exact version, go mod verify/sumdb result; non-permissive licence reported
-- [ ] #3 tools/preflight-local.sh clean; no go.mod/go.sum change
+- [x] #1 docs/probes/dt-deadcode-experiment.md: golang.org/x/tools/cmd/deadcode (pinned, go run pkg@version, no go.mod change) on ./cmd/d2bot and staticcheck (pinned) on ./internal/bot ./internal/combat ./internal/town; compared with the audit candidates in ~/.cache/tick/decision-deadstock-2027-01-03.md: how many of the 25 VETTED-DEAD found, how many LIVE ones wrongly marked dead, anything new
+- [x] #2 what staticcheck finds that matters (unused, ineffassign, SA*); cost in wall minutes and GB; recommendation adopt or skip with the exact command line for a repo script; each tool vetted: SPDX licence, maintainer, exact version, go mod verify/sumdb result; non-permissive licence reported
+- [x] #3 tools/preflight-local.sh clean; no go.mod/go.sum change
 <!-- AC:END -->
