@@ -158,7 +158,7 @@ func TestBossRelayWritesAfterTheMonstersReply(t *testing.T) {
 	}()
 	led := filepath.Join(dir, "ledger.jsonl")
 	botLog := filepath.Join(dir, "bot.log")
-	if err := os.WriteFile(botLog, []byte(`{"msg":"boss start","kind":"blocked"}`+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(botLog, []byte(`{"msg":"quest board: accepted x"}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	r, err := startBossRelay(bossSetPlan{Boss: "andariel", BossLifePct: 10, HeroLifePct: 30}, up, filepath.Join(dir, "relay.sock"), led, botLog)
@@ -189,7 +189,7 @@ func TestBossRelayWritesAfterTheMonstersReply(t *testing.T) {
 	ask("debug players")
 	ask("monsters") // the log shows no boss run start yet: no write
 	ask("ping")     // the relay has finished its work on the monsters reply once it answers this
-	appendLog(`{"msg":"boss start","kind":"run"}`)
+	appendLog(`{"msg":"quest board: starting chunk x"}`)
 	first := ask("monsters") // the bot sees the unchanged reply; the boss write follows it
 	if !strings.HasPrefix(first[0], "andariel") || first[1] != "ok 1\n" {
 		t.Fatalf("the bot must see the unchanged reply: %q", first)

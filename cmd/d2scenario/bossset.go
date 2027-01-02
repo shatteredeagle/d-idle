@@ -56,7 +56,7 @@ type exchangeFn func(line string) (lines []string, rest string, err error)
 type bossSet struct {
 	plan     bossSetPlan
 	ledger   func(verb, reply string)
-	gate     func() bool                    // nil: always open; the relay's gate is the bot log's `boss start` line (the boss write)
+	gate     func() bool                    // nil: always open; the relay's gate is the bot log's `quest board: starting chunk` line (the boss write)
 	staged   func() bool                    // nil: always true; the relay's is a staged `combat decision` line in the bot log (the hero write)
 	hero     func() (x, y float64, ok bool) // nil: distance not checked; the relay reads it from the bot's `debug players` replies
 	bossDone bool
@@ -66,7 +66,7 @@ type bossSet struct {
 	Log      []string
 }
 
-// The boss write waits for the bot's log to say the board started the boss run (`boss start` kind run); a write keyed on the
+// The boss write waits for the bot's log to say the board started the boss run (`quest board: starting chunk`); a write keyed on the
 // boss's life alone fired in a town-return walk, before any boss run, and the hero died (V live, runs 3 and 4). The hero write
 // waits for the fighter to be staged (a `combat decision` line with staged=true: the boss-finish rule exists only in a staged
 // run, Fighter.Staged) and for the boss to stand within nearCells of the hero (the fighter's FightRadius is 22 subtiles, about
@@ -358,7 +358,7 @@ func (w *logWatch) scan() {
 	w.off += int64(i + 1)
 	for _, l := range bytes.Split(b[:i], []byte("\n")) {
 		switch {
-		case bytes.Contains(l, []byte(`"msg":"boss start"`)) && bytes.Contains(l, []byte(`"kind":"run"`)):
+		case bytes.Contains(l, []byte(`"msg":"quest board: starting chunk`)): // V live: on main and on the tree before stagedfix (the `boss start` record is newer)
 			w.start = true
 		case w.start && bytes.Contains(l, []byte(`"msg":"combat decision"`)) && bytes.Contains(l, []byte(`"staged":true`)):
 			w.stagedOn = true
