@@ -17,4 +17,10 @@ h. The offline build must still work from the module cache or vendor directory. 
 
 | Name | Version (pinned) | SPDX licence | Purpose | Consumer | Added | By |
 |------|------------------|--------------|---------|----------|-------|----|
-| (none yet) | | | | | | |
+| golang.org/x/tools (cmd/deadcode) | v0.54.0 | BSD-3-Clause | Report of unreachable functions (`tools/ci/deadcode.sh`, advisory) | dev-only tool, run as pinned `go run`, not in go.mod | 2027-01-05 | lane-ops |
+| honnef.co/go/tools (cmd/staticcheck) | v0.8.2 | MIT | SA checks plus U1000 unused code (`tools/ci/staticcheck.sh`, advisory) | dev-only tool, run as pinned `go run`, not in go.mod | 2027-01-05 | lane-ops |
+
+### Notes on the two dev-only rows (vetting 2027-01-01, card deadcodeexp, docs/probes/dt-deadcode-experiment.md; V = read from the module cache or sum.golang.org)
+- golang.org/x/tools v0.54.0: h1:tT+OZzQ57B3lzu8qJEP7Wuw9EENlPGHJp/r5wQk2JYY= (tag 2026-12-09), maintainer the Go team. Linked in: x/mod v0.44.0, x/sync v0.25.0, x/telemetry v20261209 (BSD-3-Clause each). x/telemetry only writes local counters unless switched on (S); the script sets `GOTELEMETRY=off`.
+- honnef.co/go/tools v0.8.2: h1:+jPbCzuYxYrcoOvCecYUFDj+XJQRmzIhJmlbpps21Zk= (tag 2026-10-12), single long-running maintainer (S). Linked in: x/tools v0.51.0, x/exp/typeparams (BSD-3-Clause), BurntSushi/toml (MIT).
+- Guardrails: a, b (permissive licences), d (pinned `go run`, product go.mod and go.sum untouched, checked by `git diff` on both), f (no runtime or build phone-home beyond the Go proxy and sum.golang.org). e: `go mod tidy` and govulncheck not needed, the product module did not change. h: a CI runner needs the Go proxy for these two reports; offline, they print "tool failed" and exit 0.
