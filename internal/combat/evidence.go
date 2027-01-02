@@ -95,8 +95,6 @@ func earlyPortalGate(in SafetyInput, backedOff bool) string {
 		return ""
 	case !in.InFight:
 		return "not-in-fight"
-	case in.Staged:
-		return "staged"
 	case !in.HasPortal && backedOff:
 		return "portal-backoff"
 	case !in.HasPortal:

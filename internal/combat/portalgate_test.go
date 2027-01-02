@@ -49,7 +49,6 @@ func TestEarlyPortalGateLines(t *testing.T) {
 		}{
 			{"no-portal-scroll", func(h *harness) { h.s.noTP = true }},
 			{"portal-backoff", func(h *harness) { h.f.portalBackoff = h.f.now().Add(portalBackoff) }},
-			{"staged", func(h *harness) { h.f.staged.Store(true); h.f.e.Tune.Boss.Behaviour = 1 }},
 			{"not-in-fight", func(h *harness) { h.s.mons = nil }},
 			{"cast-blocked", func(h *harness) {
 				for i := 0; i < 9; i++ {

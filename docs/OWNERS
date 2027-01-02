@@ -279,9 +279,7 @@ docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
-docs/process/architecture-owner.md  credit-runner  dtcharter
 docs/process/decision-budget.md  credit-runner  dtbudget-gate
-docs/process/decision-files.md  credit-runner  dtcharter
 docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -329,7 +327,6 @@ internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
-internal/boss/lines.go  credit-runner  dtlog-bossstart
 internal/boss/run.go  credit-runner  dtmove-bosslife
 internal/boss/survival.go  credit-runner  dtmove-bosslife
 internal/bot  credit-runner  pgfight
@@ -369,7 +366,6 @@ internal/bot/minute_signals_test.go  credit-runner  tslogescape
 internal/bot/outcome_hold_test.go  credit-runner  slpalholdwake
 internal/bot/questboard.go  credit-runner  act2retry5
 internal/bot/questboard.go  credit-runner  dtdead-m6
-internal/bot/questboard.go  credit-runner  dtlog-bossstart
 internal/bot/questboard.go  credit-runner  dtown-bossstart
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
@@ -623,13 +619,10 @@ tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  dtbudget-gate
 tools/ci/check.sh  credit-runner  hygdocsonly
-tools/ci/decision-budget.json  credit-runner  dtbudget-count
-tools/ci/decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/knobbudget.py  credit-runner  dtbudget-gate
 tools/ci/ownscheck.py  credit-runner  dtarchtags
 tools/ci/ownscheck.py  credit-runner  dtbudget-gate
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/ci/test_decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/test_ownscheck.py  credit-runner  dtarchtags
 tools/ci/test_ownscheck.py  credit-runner  dtbudget-gate
 tools/d2ddet/pair.sh  credit-runner  pairrace

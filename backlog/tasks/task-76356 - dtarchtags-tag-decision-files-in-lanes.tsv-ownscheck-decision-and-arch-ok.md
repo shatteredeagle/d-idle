@@ -10,7 +10,6 @@ labels:
   - feature
   - lane-ops
 dependencies:
-  - TASK-76350
   - TASK-76352
   - TASK-76353
   - TASK-76354
