@@ -45,7 +45,7 @@ func TestTripInputRoundTrip(t *testing.T) {
 		if resource.EncodeTripRecord(rec) != raw {
 			t.Errorf("%v: re-encode differs", class)
 		}
-		if rec.In.Class != class || rec.Verdict != resource.VerdictOf(before) || rec.Basis.Pack != 700 || rec.Basis.Stash != 500 {
+		if rec.In.Class != class || rec.Verdict != resource.VerdictOf(before) || rec.Basis.Pack != 700 {
 			t.Errorf("%v: record %+v does not match verdict %+v", class, rec, before)
 		}
 		if got := resource.TownTripTrigger(rec.In, g.r.snapTuning(s)); got != before {
@@ -59,7 +59,7 @@ func TestTripInputStale(t *testing.T) {
 	g := newRig(t)
 	s := beltSnap(0, 2)
 	g.r.tripVerdict(s)
-	g.clock.Sleep(tripSeamFresh + time.Second)
+	g.clock.Sleep(townShopGap + time.Second)
 	rec := g.r.tripRecord(s)
 	if rec.In.Gold != 0 || rec.Verdict.Reason != "" || rec.Basis.Pack != 70 {
 		t.Errorf("stale verdict leaked: %+v", rec)

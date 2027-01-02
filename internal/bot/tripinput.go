@@ -12,9 +12,8 @@ import (
 // (resource.TripRecord). The verdict and the kit read are remembered where they are made and written when the trip starts,
 // so no decision is asked twice for the log. Logging only: nothing here is read by a decision.
 
-// tripSeamFresh is how old a remembered verdict or kit read may be and still belong to the trip that starts now (the chore
-// check runs the verdict in the same tick as the trip start).
-const tripSeamFresh = 5 * time.Second
+// A remembered verdict or kit read belongs to the trip that starts now when it is at most townShopGap old (the chore check
+// runs the verdict in the same tick as the trip start).
 
 type tripRecorder struct {
 	mu      sync.Mutex
@@ -46,15 +45,15 @@ func (r *Runner) tripRecord(s *d2.Snapshot) resource.TripRecord {
 	now := r.e.Clock.Now()
 	var rec resource.TripRecord
 	r.tripRec.mu.Lock()
-	if now.Sub(r.tripRec.inAt) <= tripSeamFresh && !r.tripRec.inAt.IsZero() {
+	if now.Sub(r.tripRec.inAt) <= townShopGap && !r.tripRec.inAt.IsZero() {
 		rec.In, rec.Verdict = r.tripRec.in, r.tripRec.verdict
 	}
-	if now.Sub(r.tripRec.kitAt) <= tripSeamFresh && !r.tripRec.kitAt.IsZero() {
+	if now.Sub(r.tripRec.kitAt) <= townShopGap && !r.tripRec.kitAt.IsZero() {
 		rec.Kit = r.tripRec.kit
 	}
 	r.tripRec.mu.Unlock()
 	p := s.Player
-	rec.Basis = resource.TripBasis{Pack: p.Gold, Stash: p.StashGold, Policy: rec.In.Gold, LastTrip: rec.In.LastTripGold}
+	rec.Basis = resource.TripBasis{Pack: p.Gold, Policy: rec.In.Gold, LastTrip: rec.In.LastTripGold}
 	r.obMu.Lock()
 	rec.Latch = resource.TripLatch{Town: r.ob.townLatch, TownGold: r.ob.townLatchGold, Poor: r.ob.poor, IdleTrips: r.ob.idleTrips,
 		TripsRecent: len(r.ob.tripTimes), RecKitTrips: r.ob.recKitTrips, KitTrips: r.ob.kitTrips}

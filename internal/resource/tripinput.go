@@ -49,11 +49,10 @@ type TripKit struct {
 	NoHP     bool `json:"noHP,omitempty"`
 }
 
-// TripBasis are the gold bases of one moment: the pack purse, the stash, the purse the policy sees (pack plus stash while no
-// healing potion is carried), and the gold the last trip ended with.
+// TripBasis are the gold bases of one moment: the pack purse, the purse the policy sees (pack plus stash while no
+// healing potion is carried, so the stash counted is Policy minus Pack), and the gold the last trip ended with.
 type TripBasis struct {
 	Pack     int `json:"pack,omitempty"`
-	Stash    int `json:"stash,omitempty"`
 	Policy   int `json:"policy,omitempty"`
 	LastTrip int `json:"lastTrip"` // -1 = none yet, so not omitted
 }
