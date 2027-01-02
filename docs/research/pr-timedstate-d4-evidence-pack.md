@@ -35,7 +35,7 @@ Re-run on r2 (2027-01-04, card d4packfix, V run; details, commands and exit code
 
 Input domain: the 11 curse-bit skills that reach one curse node through the curse do (the ten curses of do 30: 66 Amplify Damage, 71 Dim Vision, 72 Weaken, 76 Iron Maiden, 77 Terror, 82 Life Tap, 87 Decrepify, 91 Lower Resist, 309 Defense Curse, 310 Blood Mana; and Taunt 137), skill levels 1 to 30, the length each skill has at that level from game.exe's own calc machine (`FUN_00646ca0`, V run: Taunt 0, the others 100 to 2,375 frames, none below 100), 1 to 4 puts in a row on one monster at the same frame (same skill again: refresh, lower level, higher level). Oracle output after each put: the node the unit holds, `state:skill:level:frames` or `perm` (end 0).
 
-| run | cases | puts | d2d differs from game.exe BEFORE (parent `4c5eb09ce`) | AFTER (branch tip) |
+| run | cases | puts | d2d differs from game.exe BEFORE (parent rule, upstream `578d3e3ef`; the same counts were measured on the r1 base `4c5eb09ce`) | AFTER (branch tip) |
 |---|---|---|---|---|
 | mix, all 11 skills, seed 20261223 | 100,000 | 249,955 (22,773 Taunt) | **16,950** | **0** |
 | focus, Taunt in 60% of the picks, seed 7 | 100,000 | 250,335 (159,012 Taunt) | **81,379** | **0** |
@@ -127,7 +127,7 @@ Question: in stock game.exe 1.14d, does a monster that Taunt has been cast on st
 
 Setup (lab, throwaway Barbarian with Taunt at level 1 and at 10, one stationary or walled-in monster): cast Taunt at the monster; read the monster's state list at 0 s, 2 s, 10 s, 60 s (the unit's state stat list; or the `damagepercent` of Taunt, stat 25, on the monster's merged stat list, `docs/d2-1.14d-memory.md` stat list rows). Same on the d2d lab binary: `debug cast 137 unit <id>`, `debug states` at the same times (`docs/forkdbg.md`).
 
-Line to look for: game.exe still shows state 27 (or stat 25 at its Taunt value) at 60 s. d2d before the fix shows `curse=137` gone by 2 s; on `fid/timedstate-d4-r1` it stays. If game.exe drops it earlier, record the time and which event (monster think, target change) and send it back: C5 is then not "never".
+Line to look for: game.exe still shows state 27 (or stat 25 at its Taunt value) at 60 s. d2d before the fix shows `curse=137` gone by 2 s; on `fid/timedstate-d4-r2-fix` it stays. If game.exe drops it earlier, record the time and which event (monster think, target change) and send it back: C5 is then not "never".
 
 ## 8. Verifier
 
@@ -145,6 +145,8 @@ Body:
 > Taunt never ends, like game.exe: its state has no timed end. It still ends, in both, when the monster dies, when its room is freed, or when another curse replaces it. Because the taunted monster keeps special AI 12, its later behaviour changes: in a scripted run the taunted monster's state differs from frame 50 and the player's state by frame 1000; no other unit differs.
 >
 > Limits: the oracle runs `FUN_0056e970` only (the do and wrapper are read, not run); the unit's node list is a model; d2d's rows are typed in; all puts in a case are at one frame; Attract, Confuse and the do-6 states are not in the generated domain; we did not prove that nothing else in game.exe removes the state while the monster lives (indirect calls from the AI think and 15 register-state setters are unread).
+>
+> presubmit (`tools/presubmit.py --quick`, 0 FAIL, 4 WARN, each expected): data-gating `tests/game/test_state_length.cpp:4`: the test uses typed-in rows and no game data, the warning comes from the wording of the comment naming Skills.txt; doc-claims `tools/emu/README.md:118`: the README row describes the new oracle, its "all/every" wording is about the generated case domain, not a claim about the game; build skipped: `--quick` skips builds, the test was built and run separately (see the tests doc); gcc: no `compile_commands.json` in the tree, the tests were built with the project's Ninja build.
 >
 > Reproduce (worker with the game data; the oracle needs `D2_MPQ_DIR`):
 > ```
@@ -179,11 +181,11 @@ Notes for the poster (not part of the body): the phrase "no other unit differs" 
 
 ## 9. Commands not run (the owner's standing go applies only to a `PROOF: complete` pack)
 
-Gate-7 step, owner only, at post time (the committer step covers the final squashed tip of r2 + the ruff fix, `fid/timedstate-d4-r2-fix`): the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step.
+Gate-7 step, owner only, at post time (the committer step covers the final squashed tip of r2 + the ruff fix, `fid/timedstate-d4-r2-fix`): the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step. The owner's step sets AUTHOR and COMMITTER on the squashed commit (the ruff commit's author is Claude too, not only its committer) and keeps r2's 3-line message (subject, one body line, `Agent: Claude Code`).
 
 ```sh
 git push origin fid/timedstate-d4-r2-fix                      # GitHub fork; NOT run
-gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r2   # NOT run
+gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r2-fix   # NOT run
 ```
 
 ## 10. Matrix and ledger updates (proposed text)
