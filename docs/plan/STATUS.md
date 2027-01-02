@@ -408,7 +408,6 @@
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
-| dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
 | dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go` | - |
 | dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
@@ -477,6 +476,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2269de3f73 01-02 02:06 `Merge agent/dtmovelife: Merge branch 'main' into dtmovelife` (dtmovelife)
+- 6ea15c161b 01-02 02:04 `Merge branch 'main' into dtmovelife` (-)
 - a51a4f4c04 01-02 01:49 `Merge agent/dtmove-guard: Merge branch 'main' into dtmove-guard` (dtmove-guard)
 - 8f88ed5717 01-02 01:46 `Merge branch 'main' into dtmove-guard` (-)
 - 674c6eb663 01-02 01:40 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
@@ -485,6 +486,4 @@
 - 2d12d883d1 01-02 01:29 `Merge branch 'main' into dtlogmerc` (-)
 - 3ed4c398a3 01-02 01:27 `Merge agent/deadcodeexp: Merge branch 'main' into deadcodeexp` (deadcodeexp)
 - cb4020217d 01-02 01:25 `Merge branch 'main' into deadcodeexp` (-)
-- 3feb1cdcb0 01-02 01:22 `Merge agent/deadcodeci: Merge branch 'main' into deadcodeci` (deadcodeci)
-- 3b044a48e0 01-02 01:18 `Merge branch 'main' into deadcodeci` (-)
 <!-- statusgen:end -->

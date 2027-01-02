@@ -1,7 +1,7 @@
 ---
 id: TASK-76353
 title: 'dtmove-bosslife: split out the boss life lines'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:47:00Z'
@@ -32,6 +32,7 @@ partial: true
 partial_reason: "AC2 commands-only pair on a pairable row and dtgolden are lab runs; a pure move compiles to the same code"
 result: "Pure move of runner.bossNearlyDead, retreat, escape, drink, drinkLine (79 lines) from internal/boss/run.go into the new internal/boss/lifelines.go; removed lines equal added lines; go vet + go test internal/boss pass, 242 PASS before and after; decisionbudget --strict ok K 551 D 2231 L 562 before and after. Not verified live. New path for lanes.tsv (hero tag): internal/boss/lifelines.go. Left behind: fight (chicken line at ~962 sits inside the mixed fight loop), approach (escape call inside walking logic), respond, passFatal, Script/Opts fields: mixed functions, bodies not split."
 evidence: "go vet ./internal/boss; go test -p 1 -count=1 -v ./internal/boss | grep -c '^--- PASS' = 242 before and after; python3 -I tools/ci/decisionbudget.py --strict"
+updated_date: '2027-01-02 07:04'
 ---
 
 ## Description

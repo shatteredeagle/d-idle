@@ -350,8 +350,6 @@ internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
-internal/boss/run.go  credit-runner  dtmove-bosslife
-internal/boss/survival.go  credit-runner  dtmove-bosslife
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  deadfn1
