@@ -1,7 +1,7 @@
 ---
 id: TASK-76349
 title: 'dtbudget-gate: failing ratchet in hygiene, credit rewrite, outcome-cap exemption'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:43:00Z'
@@ -41,6 +41,7 @@ result: "Done offline, not verified live (no game). Gate: check.sh runs decision
 evidence: "python3 -I tools/ci/test_decisionbudget.py; test_knobbudget.py; test_ownscheck.py; python3 -I tools/ci/decisionbudget.py --strict (ok on this tree); tools/preflight-local.sh"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 01:41'
 ---
 
 ## Description
