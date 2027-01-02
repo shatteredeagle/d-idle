@@ -259,7 +259,7 @@ func TestBeltAndDecide(t *testing.T) {
 		t.Fatal("nil inventory")
 	}
 
-	d := env.DefaultCombatTuning()
+	d := tuneChicken25()
 	full := Belt{}
 	full.Cols[0] = BeltColumn{PotionHealing, 3, 4, false}
 	full.Cols[2] = BeltColumn{PotionMana, 3, 4, false}

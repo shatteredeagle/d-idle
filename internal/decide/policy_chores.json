@@ -228,7 +228,7 @@
         {
           "id": "default",
           "label": "Balanced",
-          "says": "Balanced: today's behaviour. Monsters within 6 tiles are fought, a healing potion at 55 percent life, the game is left at 25 percent, a town trip at 2 healing potions."
+          "says": "Balanced: today's behaviour. Monsters within 6 tiles are fought, a healing potion at 55 percent life, the game is left at the global line (10 percent, SoloLeveling; Cautious and Aggressive override it), a town trip at 2 healing potions."
         },
         {
           "id": "aggressive",
