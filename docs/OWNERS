@@ -382,6 +382,7 @@ internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
 internal/bot/goal.go  credit-runner  dtdead-m5
 internal/bot/goal.go  credit-runner  dtmove-chores
 internal/bot/goal.go  credit-runner  voiddoor
+internal/bot/goal_drink_sites_test.go  credit-runner  dtmove-chores
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
