@@ -1,7 +1,7 @@
 ---
 id: TASK-76403
 title: 'moddec: record the module-authority decision'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T03:39:00Z'
@@ -28,6 +28,7 @@ evidence: "docs only; tools/preflight-local.sh, git diff --stat origin/main show
 result: "Module authority recorded (owner 2027-01-05); docs only, not verified live; no go.mod change."
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 04:55'
 ---
 
 ## Description

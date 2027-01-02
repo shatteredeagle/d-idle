@@ -20,7 +20,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0007-freeze-lift-and-verification-phases.md](adr/0007-freeze-lift-and-verification-phases.md): 0007: Lift the feature freeze for M0 to M9; G2 is a stability and economy soak
 - [0008-no-kill-injection-without-permission.md](adr/0008-no-kill-injection-without-permission.md): 0008: Agents do not kill the soak game process unless a permission rule allows it
 - [0009-d2d-primary-backend.md](adr/0009-d2d-primary-backend.md): 0009: d2d is the primary backend; Game.exe is frozen and stays the acceptance reference
-- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later)
+- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later) (status: amended 2027-01-05 (owner): third-party Go modules are now allowed with a licence check, see...)
 - [0011-readiness-power-vs-danger.md](adr/0011-readiness-power-vs-danger.md): 0011: Readiness is character power against zone danger; merc-split clvl floors are the interim rule and...
 - [0012-milestones-and-wip-limit.md](adr/0012-milestones-and-wip-limit.md): 0012: Work is organised by milestones M1 to M6 with a WIP limit of 3
 - [0013-retire-game-exe-gates.md](adr/0013-retire-game-exe-gates.md): 0013: Retire the Game.exe gate soaks (G1, G2); the same gates run on d2d as a ladder
@@ -1252,6 +1252,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [day-report-2026-12-11.md](process/day-report-2026-12-11.md): Day report, 2026-12-11 (written about 17:00 EST) (status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's...)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
+- [dependencies.md](process/dependencies.md): Go modules and tools: rule and register
 - [didle-0.1.8-board-2026-12-10.md](process/didle-0.1.8-board-2026-12-10.md): d.idle 0.1.8 candidate board (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-cards-2026-12-10.md](process/didle-0.1.8-group1-cards-2026-12-10.md): d.idle 0.1.8 Group 1: ready-to-run work cards (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-status-2026-12-10.md](process/didle-0.1.8-group1-status-2026-12-10.md): d.idle 0.1.8 Group 1: status after decomp72, 75, 76, sealcheck and the held integration check (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)

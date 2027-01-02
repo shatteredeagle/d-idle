@@ -479,6 +479,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
+- 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
 - 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
 - e0c7399eeb 01-01 23:34 `Merge branch 'main' into dtdead-m7` (-)
 - 0aa04b045c 01-01 23:22 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
@@ -487,6 +489,4 @@
 - 2975d0bed3 01-01 22:58 `Merge agent/dtdead-m5: Merge branch 'main' into dtdead-m5` (dtdead-m5)
 - 645bc9e68f 01-01 22:56 `Merge origin/main into dtlogmerc` (-)
 - 2b85d28074 01-01 22:55 `Merge branch 'main' into dtdead-m5` (-)
-- ffc374c14f 01-01 22:48 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
-- bc0cb07aca 01-01 22:44 `Merge branch 'main' into deadm3` (-)
 <!-- statusgen:end -->
