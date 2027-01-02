@@ -60,6 +60,7 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 				short = append(short, questboard.Reason{Code: questboard.ReasonGateHold, Text: fmt.Sprintf("carry %d healing potions, under the %d the board stand-in waits for", h.Potions, row.HoldPotions)})
 			}
 		}
+		rt.noteKitGate(q, short)
 		rt.logGate(q.ID, short)
 		if len(short) == 0 {
 			if err == nil {
@@ -334,4 +335,51 @@ func (r *Runner) roadClosedWhy(s *d2.Snapshot, cur, target int) string {
 		}
 	}
 	return ""
+}
+
+// noteKitGate records, for the Andariel quest, whether its act gate is open but for the kit: nothing short, or only the
+// antidotes and the potion hold. The town buys the antidote kit only then (Runner.bossAttemptClosed). Callers hold rt.mu.
+func (rt *boardRT) noteKitGate(q questboard.Quest, short []questboard.Reason) {
+	if q.Boss != plandata.GateAndariel {
+		return
+	}
+	open := true
+	for _, s := range short {
+		open = open && (s.Code == "gate_antidotes" || s.Code == questboard.ReasonGateHold) // the potion hold clears by the same visit
+	}
+	if rt.kitGate == nil {
+		rt.kitGate = map[string]bool{}
+	}
+	rt.kitGate[q.ID] = open
+}
+
+// bossAttemptClosed reports that the board will not send the hero at Andariel now: the act gate is short of something
+// other than the antidotes (level, potions, armour, merc), or the chunk is parked waiting for a changed state. The town
+// then keeps its gold: the kit bought for a fight that is not attempted was drunk in 394 of 607 cases (G1 att5, docs/research/potionstock.md).
+// Without a board, or before the first gate reading, it is false (the old rule).
+func (r *Runner) bossAttemptClosed() bool {
+	rt := r.qbRT()
+	if rt == nil || !r.questBoardOn() {
+		return false
+	}
+	j := &r.jr
+	j.mu.Lock()
+	runs := j.runs
+	j.mu.Unlock()
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	for _, q := range rt.board.Quests() {
+		if q.AutoStart != "ready" || q.Boss != plandata.GateAndariel {
+			continue
+		}
+		if open, ok := rt.kitGate[q.ID]; ok && !open {
+			return true
+		}
+		for _, run := range runs {
+			if run.Quest == q.ID && run.Status == questboard.RunParked {
+				return true
+			}
+		}
+	}
+	return false
 }

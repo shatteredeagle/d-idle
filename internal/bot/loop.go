@@ -1180,7 +1180,7 @@ func (r *Runner) routeKit() (healing, mana int) {
 	return healing, kitManaFor(s, k)
 }
 
-// antidotesWanted is the antidote stock a town visit buys: the Andariel kit once the character is within two levels of
+// antidotesWanted is the antidote stock a town visit buys: the Andariel kit, only while the board may send the hero at her (bossAttemptClosed), once the character is within two levels of
 // her floor in Normal and has not killed her (the gate itself re-checks the stock, task.BossGate).
 func (r *Runner) antidotesWanted() int {
 	s := r.latest()
@@ -1191,7 +1191,7 @@ func (r *Runner) antidotesWanted() int {
 		pr := combat.ResistsOf(p)
 		return resource.AntidotesToCarry(p.Difficulty, pr.Effective(p.Difficulty).Poison)
 	}
-	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
+	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) || r.bossAttemptClosed() {
 		return 0
 	}
 	return r.antidoteStock()
