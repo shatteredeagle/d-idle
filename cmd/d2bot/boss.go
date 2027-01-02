@@ -45,6 +45,8 @@ type bossGame struct {
 	townIntent func(emitter, cause string)
 	// stagePortal tells the runner the staging portal is open or gone (Runner.NoteStagePortal); nil in tests without one.
 	stagePortal func(open bool)
+	// gearFields is town.BossStartFields: the `boss start gear` line's fields from a snapshot; nil in tests without one.
+	gearFields func(*d2.Snapshot) []any
 
 	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
 	pinned     pinState  // consecutive Attack slices that ended near one spot
@@ -77,6 +79,18 @@ func (g *bossGame) Sleep(ctx context.Context, d time.Duration) error {
 	}
 	g.e.Clock.Sleep(d)
 	return ctx.Err()
+}
+
+// StartFields implements boss.StartLogger: nil when there is no reader, no snapshot or no player.
+func (g *bossGame) StartFields(ctx context.Context) []any {
+	if g.gearFields == nil || ctx.Err() != nil {
+		return nil
+	}
+	s, err := g.e.Snapshot()
+	if err != nil || s == nil {
+		return nil
+	}
+	return g.gearFields(s)
 }
 
 // View turns one snapshot into the script's view (docs/boss.md section 3 table).

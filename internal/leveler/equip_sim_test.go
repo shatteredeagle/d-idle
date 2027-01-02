@@ -160,3 +160,20 @@ func TestEquipSkipsUnidentifiedMagicItem(t *testing.T) {
 		}
 	}
 }
+
+// The swapped-in item's ItemKV fields reach the report (and the `leveler: equipped` line); two slots as two cases.
+func TestEquipReportsItemKV(t *testing.T) {
+	geartest.Need(t)
+	for _, code := range []string{"amu", "lgl"} {
+		r, _, us := equipRig(t, code)
+		var seen []uint32
+		lv := leveler.New(r.Env, leveler.Options{Snapshot: r.W.Snapshot, ItemKV: func(u d2.Unit) []any {
+			seen = append(seen, u.ID)
+			return []any{"detail", code}
+		}})
+		rep := lv.Equip(context.Background())
+		if len(seen) != 1 || seen[0] != us[0].ID || len(rep.Worn) != 2 || rep.Worn[1] != code {
+			t.Errorf("%s: seen %v worn %v rep %+v", code, seen, rep.Worn, rep)
+		}
+	}
+}

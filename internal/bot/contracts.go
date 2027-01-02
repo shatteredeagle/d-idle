@@ -269,6 +269,8 @@ type GearReport struct {
 	Swaps  []string
 	Bought []string
 	Spent  int
+	// Worn is extra log fields for the swapped-in items of an Equip pass (logging only).
+	Worn []any
 }
 
 // Quester claims quest rewards in town (Den of Evil: talk to Akara). Optional; without it a finished quest area is

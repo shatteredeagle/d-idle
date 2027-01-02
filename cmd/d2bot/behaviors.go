@@ -172,6 +172,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	ta := townAdapter{t: tw, e: e, mv: nv}
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
 	bg.townIntent = ref.noteTownIntent
+	bg.gearFields = tw.BossStartFields
 	bg.stagePortal = ref.noteStagePortal
 	bg.stage = &stageKit{cast: tw.OpenPortal, town: ta}
 	br := newBossRunner(bg)
@@ -180,7 +181,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	var lv *leveler.Leveler
 	if !cfg.NoLeveler {
 		// New attack skills need a hotkey: the fighter binds what it knows after every spend that learned a skill.
-		lv = leveler.New(e, leveler.Options{Build: cfg.LevelerBuild, PlanDir: cfg.PlanDir, Pause: ref.pause, Pinned: ref.pinned, Rebind: func(ctx context.Context) error {
+		lv = leveler.New(e, leveler.Options{Build: cfg.LevelerBuild, PlanDir: cfg.PlanDir, Pause: ref.pause, Pinned: ref.pinned, ItemKV: tw.WornItemKV, Rebind: func(ctx context.Context) error {
 			bctx, cancel := gclock.WithTimeout(ctx, 2*time.Minute)
 			defer cancel()
 			return cb.EnsureHotkeys(bctx)

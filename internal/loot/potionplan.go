@@ -24,16 +24,17 @@ func (l *Looter) SetPotionPlan(f PotionPlan) {
 
 // packTarget is how many pack potions of kind k the pickup wants and the pack count it compares with: the plan's keep
 // over the usable pack potions (a potion under the tier floor never counts toward a target, town-planner 3.3), else
-// today's buffer over every pack potion of the kind.
+// today's buffer over the pack potions of the kind at the found potion's tier or better: a better potion is not
+// blocked by a pack full of worse ones (253 Light potions found, 94 hp2 and 150 mp2 skipped in G1 att5), an equal or worse one still is.
 func (n needsOf) packTarget(b *data.ItemBase, k belt.Kind) (have, target int) {
-	db, inv := n.l.e.Data, n.s.Inventory
+	inv := n.s.Inventory
 	if f := n.l.potionPlan.Load(); f != nil {
 		if keep, ok := (*f)(n.s); ok {
 			if t, ok := keep[k]; ok {
 				p := n.s.Player
 				floor, _ := PotionTierFloor(p.Class, p.Level, p.Difficulty)
 				for _, u := range inv.Container(d2.ContInventory) {
-					if bb := n.l.base(u.Class); bb != nil && belt.PotionKind(bb) == k && belt.Tier(bb) >= floor {
+					if bb := n.l.base(u.Class); bb != nil && belt.PotionKind(bb) == k && belt.Tier(bb) >= max(floor, belt.Tier(b)) {
 						have++
 					}
 				}
@@ -41,5 +42,10 @@ func (n needsOf) packTarget(b *data.ItemBase, k belt.Kind) (have, target int) {
 			}
 		}
 	}
-	return belt.PackCount(db, inv, k), n.l.potionBuffer(b, n.s.Player.Class, n.s.Player.Level)
+	for _, u := range inv.Container(d2.ContInventory) {
+		if bb := n.l.base(u.Class); bb != nil && belt.PotionKind(bb) == k && belt.Tier(bb) >= belt.Tier(b) {
+			have++
+		}
+	}
+	return have, n.l.potionBuffer(b, n.s.Player.Class, n.s.Player.Level)
 }

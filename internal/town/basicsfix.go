@@ -67,19 +67,21 @@ func (t *Town) identifyNeeded(s *d2.Snapshot) bool {
 
 // repairLatch remembers a repair that did not change durability.
 type repairLatch struct {
-	set       bool
-	gold, low int
+	set         bool
+	gold, price int // price: the estimate at the failed press (a lower bound of what the smith wanted)
+	paid        int // what the last confirmed Repair All took: the nearest known real price, kept across failures
 }
 
-// repairLatched: after a failed repair the chore stays quiet until the lowest durability changed
-// or gold grew by FutileGoldStep (the SME: "it did not change, do not retry"; d2d logged 5 failed repairs in one run).
-func (t *Town) repairLatched(s *d2.Snapshot, low int) bool {
+// repairLatched: after a failed repair the chore stays quiet until gold grew by FutileGoldStep past the purse and the price of the failed press (the SME: "it did not change, do not
+// retry"; d2d logged 5 failed repairs in one run; gearbreak: a press with a purse just under the real price is not
+// worth repeating at the same purse).
+func (t *Town) repairLatched(s *d2.Snapshot, _ int) bool {
 	l := t.repairFail
 	if !l.set {
 		return false
 	}
-	if low != l.low || s.Player.Gold >= l.gold+max(t.tune().FutileGoldStep, 1) {
-		t.repairFail = repairLatch{}
+	if s.Player.Gold >= max(l.gold, l.price)+max(t.tune().FutileGoldStep, 1) {
+		t.repairFail = repairLatch{paid: l.paid}
 		return false
 	}
 	return true
