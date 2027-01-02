@@ -406,7 +406,6 @@
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
-| dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
@@ -479,6 +478,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b846bbb4bf 01-02 00:07 `Merge agent/dtgolden: Merge branch 'main' into dtgolden` (dtgolden)
+- f7abc0aefc 01-02 00:04 `Merge branch 'main' into dtgolden` (-)
 - 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
 - 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
 - 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
@@ -486,7 +487,5 @@
 - 0aa04b045c 01-01 23:22 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
 - ed5aa3cb4d 01-01 23:20 `Merge branch 'main' into dtlogmerc` (-)
 - f05b6997df 01-01 23:19 `Merge origin/main into agent/dtdead-m7; config_hash re-bumped` (-)
-- 2975d0bed3 01-01 22:58 `Merge agent/dtdead-m5: Merge branch 'main' into dtdead-m5` (dtdead-m5)
-- 645bc9e68f 01-01 22:56 `Merge origin/main into dtlogmerc` (-)
-- 2b85d28074 01-01 22:55 `Merge branch 'main' into dtdead-m5` (-)
+- 9922c3cc7b 01-01 23:06 `Merge origin/main into dtgolden` (-)
 <!-- statusgen:end -->
