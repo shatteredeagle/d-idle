@@ -1,7 +1,7 @@
 ---
 id: TASK-76340
 title: 'dtlog-merc: input logging at the merc seam'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:39:00Z'
@@ -17,17 +17,24 @@ card: "dtlog-merc"
 epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
-branch: agent/dtlog-merc
+branch: agent/dtlogmerc
 lane: now
 verify_by:
   - "unit-only"
   - "oracle:d2ddet-pair"
 verified: U
 owns:
-  - "internal/combat/mercfield.go"
+  - "internal/merc/reviveinput.go"
+  - "internal/merc/reviveinput_test.go"
   - "internal/merc/logs.go"
+  - "cmd/d2bot/mercwire.go"
+partial: true
+partial_reason: "AC3 (neutral pair on a pairable row, dtpairrows) is the lab's; the log text is built after the verdict so no pair was needed by this code"
+result: "merged-ready, not verified live. The `merc: revive skipped` and `merc: revived` lines now end with ` input=<json> tune=<hash>` (MercState fields ShouldRevive reads, the whole Ctx minus Knobs, the quote argument; knob set as KnobsHash); the reason already names the bar that fired and need= its value. Same line kinds, no new line type. Line sites before/after: 2 emitters (LogReviveSkipped, LogRevived), 4 call sites, 0 added. Merc inputs logged: before 3 (price, gold, need); after the full ShouldRevive argument set. Bytes per skip line over the 28-line fixture: mean 67 -> 273. Not logged: ShouldHire inputs (the rehire path has no decision line; needs a new line type or attrs on `merc: hired`, asked in report). NAMED GAP (coordinator decision 2027-01-04, relayed): the ShouldHire/rehire inputs are not logged: that path has no decision line, only 'merc: hired' (fires on success only), and a new line type is not allowed under the knob freeze; what would close it: attributes on the hire outcome line or a hire decision line, once the freeze or the owner allows a new line."
+evidence: "go test -p 1 ./internal/merc (TestReviveAttrsRoundTrip: Barbarian+Sorceress, all 7 bars replay to the logged verdict and price; TestKnobsHashStable); go vet ./internal/merc ./cmd/d2bot; go test -short -run Merc ./cmd/d2bot; python3 -I tools/ci/decisionbudget.py --strict ok (K 552, D 2233, L 562 unchanged)"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 04:20'
 ---
 
 ## Description
@@ -38,8 +45,8 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Log record carries: the mercCtx at each ShouldRevive call, with the revive bar that fired
-- [ ] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
+- [x] #1 Log record carries: the mercCtx at each ShouldRevive call, with the revive bar that fired
+- [x] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
 - [ ] #3 Proven neutral: commands-only pair identical on a pairable row (dtpairrows) with the logging build against the base build
-- [ ] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
+- [x] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
 <!-- AC:END -->

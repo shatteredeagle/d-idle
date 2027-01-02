@@ -407,7 +407,6 @@
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
 | dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
-| dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
@@ -480,14 +479,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0aa04b045c 01-01 23:22 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
+- ed5aa3cb4d 01-01 23:20 `Merge branch 'main' into dtlogmerc` (-)
 - 2975d0bed3 01-01 22:58 `Merge agent/dtdead-m5: Merge branch 'main' into dtdead-m5` (dtdead-m5)
+- 645bc9e68f 01-01 22:56 `Merge origin/main into dtlogmerc` (-)
 - 2b85d28074 01-01 22:55 `Merge branch 'main' into dtdead-m5` (-)
 - ffc374c14f 01-01 22:48 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
 - bc0cb07aca 01-01 22:44 `Merge branch 'main' into deadm3` (-)
 - 38c0596141 01-01 22:44 `Merge origin/main into agent/dtdead-m5; config_hash re-bumped` (-)
 - 20237e6d2d 01-01 22:38 `Merge agent/dtdead-m2: Merge branch 'main' into dtdead-m2` (dtdead-m2)
 - bd012c06c9 01-01 22:35 `Merge origin/main into deadm3` (-)
-- e7827df33d 01-01 22:34 `Merge branch 'main' into dtdead-m2` (-)
-- bea72d78f7 01-01 22:18 `Merge agent/dtlog-tripheal: Merge branch 'main' into dtlog-tripheal` (dtlog-tripheal)
-- 60da5a714b 01-01 22:16 `Merge branch 'main' into dtlog-tripheal` (-)
 <!-- statusgen:end -->
