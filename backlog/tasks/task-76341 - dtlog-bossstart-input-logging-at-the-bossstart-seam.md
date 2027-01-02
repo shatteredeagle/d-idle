@@ -1,7 +1,7 @@
 ---
 id: TASK-76341
 title: 'dtlog-bossstart: input logging at the bossstart seam'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:40:00Z'
@@ -26,8 +26,13 @@ verified: U
 owns:
   - "internal/bot/questboard.go"
   - "internal/boss/lines.go"
+  - "internal/bot/bossstartnote_test.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC3 needs the dtpairrows pair harness (TASK-76335); the logging build is ready to test at this commit"
+result: "merged-not-verified-live: one `boss start` record (kind run|auto start|blocked, quest, chunk, why, margin word, merc, boss, level, healing, portals, act gate row numbers) replaces the boardNote lines of boss chunks at the three board seams (bossStartNote in questboard.go); non-boss chunks keep the old line. Knobs 0 new, decision paths 0 new, behaviour unchanged. Log sites of the seam: 3 boardNote calls before, 3 bossStartNote calls after (each writes one line, never two). AC3 (pair neutrality) NOT ticked: needs the dtpairrows harness (TASK-76335)."
+evidence: "go vet ./internal/bot; go test -short -p 1 ./internal/bot; TestBossStartRecord (Paladin, Sorceress)"
 ---
 
 ## Description
@@ -38,8 +43,8 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Log record carries: the boss-start facts tuple (level, potions, portals, merc state, margin word, gate row) at every start or refusal
-- [ ] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
+- [x] #1 Log record carries: the boss-start facts tuple (level, potions, portals, merc state, margin word, gate row) at every start or refusal
+- [x] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
 - [ ] #3 Proven neutral: commands-only pair identical on a pairable row (dtpairrows) with the logging build against the base build
-- [ ] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
+- [x] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
 <!-- AC:END -->
