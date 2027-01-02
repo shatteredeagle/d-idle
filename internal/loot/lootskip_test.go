@@ -77,7 +77,7 @@ func TestDefaultPackBuffer(t *testing.T) {
 		if !wanted(l, w.NewItem("hp2", 2)) {
 			t.Errorf("%v: first spare not wanted", cls)
 		}
-		w.Add("hp1", d2.ContInventory, 0, 0)
+		w.Add("hp2", d2.ContInventory, 0, 0)
 		if wanted(l, w.NewItem("hp2", 2)) {
 			t.Errorf("%v: spare wanted beyond the buffer", cls)
 		}
@@ -171,10 +171,10 @@ func TestPackBufferHealingAndManaApart(t *testing.T) {
 		for b := 0; b < 8; b++ {
 			w.Add("hp1", d2.ContBelt, b%4, b/4)
 		}
-		w.Add("hp1", d2.ContInventory, 0, 0)
-		w.Add("hp1", d2.ContInventory, 1, 0)
-		w.Add("mp1", d2.ContInventory, 2, 0)
-		w.Add("mp1", d2.ContInventory, 3, 0)
+		w.Add("hp2", d2.ContInventory, 0, 0)
+		w.Add("hp2", d2.ContInventory, 1, 0)
+		w.Add("mp2", d2.ContInventory, 2, 0)
+		w.Add("mp2", d2.ContInventory, 3, 0)
 		if !wanted(l, w.NewItem("hp2", 2)) {
 			t.Errorf("%v: healing not wanted with 2 of 4 in the pack", cls)
 		}
@@ -205,6 +205,40 @@ func TestLooseScrollsCappedBesideTome(t *testing.T) {
 					t.Fatalf("%v %s with %d loose beside the tome: wanted %v, want %v", cls, c.scroll, i, got, want)
 				}
 				w.Add(c.scroll, d2.ContInventory, 1+i%9, 1+i/9)
+			}
+		}
+	}
+}
+
+// potionstock: a full belt of Minor potions and a pack that already holds the buffer no longer blocks a better tier
+// (G1 att5: 94 hp2 and 150 mp2 skipped while the belt held Minor); an equal tier is still skipped. Barbarian has no mana column.
+func TestBetterTierPotionPickedUpOverFullMinorBelt(t *testing.T) {
+	noPackStockRows(t)
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Barbarian} {
+		l, w := potionRig(t) // buffer 1 for healing and mana
+		w.Player.Class = cls
+		w.Player.Level = 14 // tier floor 2: hp1/mp1 are below it
+		addBelt(w)
+		kinds := []string{"hp"}
+		if cls == d2.Sorceress {
+			kinds = append(kinds, "mp")
+		}
+		for col := 0; col < 4; col++ {
+			code := kinds[col%len(kinds)] + "1"
+			for row := 0; row < 3; row++ {
+				w.Add(code, d2.ContBelt, col, row)
+			}
+		}
+		for i, k := range kinds {
+			w.Add(k+"2", d2.ContInventory, i, 0) // the buffer is full of Light
+			if wanted(l, w.NewItem(k+"2", 2)) {
+				t.Errorf("%v: equal tier %s2 wanted with the buffer full", cls, k)
+			}
+			if !wanted(l, w.NewItem(k+"3", 2)) {
+				t.Errorf("%v: better tier %s3 skipped over a full Minor belt and a Light buffer", cls, k)
+			}
+			if wanted(l, w.NewItem(k+"1", 2)) {
+				t.Errorf("%v: worse tier %s1 wanted", cls, k)
 			}
 		}
 	}

@@ -277,6 +277,22 @@ func (t *Town) needRepair(s *d2.Snapshot) bool {
 	return ok && t.repairDue(s, pct) && !t.repairLatched(s, pct) && s.Player.Gold >= t.repairEstimate(s)+t.tpReserve(s)
 }
 
+// repairHold is the gold the shop leaves in the purse while a repair is due and still to be paid: the estimate plus the
+// portal reserve, through the existing purseFloor and reserveGold. 0 when no repair is due, it is latched, or the gate
+// does not permit it.
+func (t *Town) repairHold(s *d2.Snapshot) int {
+	pct, ok := t.lowestDurability(s)
+	if !ok || pct >= 100 || !t.repairDue(s, pct) || t.repairLatched(s, pct) {
+		return 0
+	}
+	if g := t.repairGate; g != nil {
+		if permit, _ := g.Permit(t.repairFacts(s)); !permit {
+			return 0
+		}
+	}
+	return t.repairEstimate(s) + t.tpReserve(s)
+}
+
 // tpReserve is the gold an automatic repair leaves for the portal scroll the hero does not carry (RG6186: a repair of
 // 147 of 154 gold ran before the shop, the trip's scroll then could not be bought). Repair All is all or nothing, so
 // a repair that would cut into it is skipped, as manaReserve caps the mana potions.
@@ -642,11 +658,20 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 	}) string {
 		return x.name
 	})
+	floor0, reserve0 := t.purseFloor, t.reserveGold
 	for _, st := range steps {
+		if st.name == "shop" || st.name == "gearshop" {
+			t.purseFloor, t.reserveGold = floor0, reserve0
+			if cur, err := t.current(); err == nil && plan.Repair {
+				hold := t.repairHold(cur)
+				t.purseFloor, t.reserveGold = max(floor0, hold), max(reserve0, hold)
+			}
+		}
 		if err := step(st.name, st.enabled, st.need, st.run); err != nil {
 			return rep, err
 		}
 	}
+	t.purseFloor, t.reserveGold = floor0, reserve0
 	if wasEmpty && !shopFailed { // a shop that never ran is not a restock attempt: it must not quiet the scroll trip
 		t.afterEmptyVisit()
 	}
@@ -968,6 +993,7 @@ func (t *Town) repair(ctx context.Context, a *Act, rep *ChoreReport) error {
 	}
 	g0 := s0.Player.Gold
 	low0, _ := t.lowestDurability(s0)
+	est0 := t.repairEstimate(s0)
 	sum0 := t.durabilitySum(s0) // before the click: the stats are read live
 	if _, err := t.openShop(ctx, a.Repair, t.npcPreset(a.Repair...)); err != nil {
 		return err
@@ -982,10 +1008,16 @@ func (t *Town) repair(ctx context.Context, a *Act, rep *ChoreReport) error {
 	if err != nil {
 		return err
 	}
-	t.markUnrepairable(s0, s1)
+	// the smith refuses an item only if the purse covered the price: the press changed something or took gold, or the
+	// purse reached what the last full repair cost. A press short of that lacked gold (gearbreak: 65 gold-short presses
+	// were counted as refusals and the broken gear left the repair rule).
+	if ok || s1.Player.Gold < g0 || g0 >= max(est0, t.repairFail.paid) {
+		t.markUnrepairable(s0, s1)
+	}
+	t.e.Log.Info("repair: price", "estimate", est0, "price", g0-s1.Player.Gold, "gold", g0, "confirmed", ok)
 	if !ok {
 		t.logDurability("repair: not confirmed", s1, g0)
-		t.repairFail = repairLatch{set: true, gold: s1.Player.Gold, low: low0}
+		t.repairFail = repairLatch{set: true, gold: s1.Player.Gold, price: est0, paid: t.repairFail.paid}
 		err := fmt.Errorf("town: repair not confirmed (durability %d%% unchanged)", low0)
 		if t.repairGate != nil {
 			t.repairGate.Failed(err.Error())
@@ -993,7 +1025,7 @@ func (t *Town) repair(ctx context.Context, a *Act, rep *ChoreReport) error {
 		return err
 	}
 	rep.Repaired = true
-	t.repairFail = repairLatch{}
+	t.repairFail = repairLatch{paid: max(g0-s1.Player.Gold, 0)}
 	if t.repairGate != nil {
 		t.repairGate.Repaired(t.e.Clock.Now())
 	}
