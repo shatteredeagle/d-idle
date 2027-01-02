@@ -481,6 +481,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bea72d78f7 01-01 22:18 `Merge agent/dtlog-tripheal: Merge branch 'main' into dtlog-tripheal` (dtlog-tripheal)
+- 60da5a714b 01-01 22:16 `Merge branch 'main' into dtlog-tripheal` (-)
 - 01b137b71a 01-01 22:01 `Merge agent/stagedfix2: Merge branch 'main' into stagedfix2` (stagedfix2)
 - 13619c5daa 01-01 21:58 `Merge branch 'main' into stagedfix2` (-)
 - dd1774bf42 01-01 21:43 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
@@ -489,6 +491,4 @@
 - 4b2c2b3a46 01-01 21:22 `Merge agent/dtlogtrip: Merge branch 'main' into dtlogtrip` (dtlogtrip)
 - 3714066c60 01-01 21:20 `Merge branch 'main' into dtlogtrip` (-)
 - 54dc7ce949 01-01 21:16 `Merge origin/main into deadm4; card owns the merc-policy contract it edits` (-)
-- 8fb8f650af 01-01 21:10 `Merge branch 'main' into stagedfix2` (-)
-- 03ba4223af 01-01 20:58 `Merge origin/main into deadm4` (-)
 <!-- statusgen:end -->
