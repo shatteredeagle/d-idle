@@ -17,7 +17,7 @@ type Prefs struct {
 	// TwoHandMult multiplies the score of a two-handed weapon (1 = no preference).
 	TwoHandMult float64
 	// WantsShield: the build fights with a shield, so a two-handed weapon is never planned while a shield is worn or
-	// available (ChooseGear), and rebuy never buys one (town/rebuy.go).
+	// available (ChooseGearFor), and rebuy never buys one (town/rebuy.go).
 	WantsShield bool
 }
 
