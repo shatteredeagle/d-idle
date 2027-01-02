@@ -75,7 +75,3 @@ func (b *FarmBudget) Step(now time.Time, want bool, gold, need int, k Knobs) (on
 func ShouldWaitForMerc(s MercState, near bool, waited, maxWait int) bool {
 	return s.Known && s.Owned && s.Alive && !near && waited < maxWait
 }
-
-// LeaveWithMercDown is the crowd rule with the merc down: when the crowd rule fires (the pack that killed the merc is
-// still here) and the merc is dead, leave without waiting for it.
-func LeaveWithMercDown(s MercState, crowd bool) bool { return crowd && s.Known && s.Owned && !s.Alive }
