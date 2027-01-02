@@ -158,7 +158,7 @@ func (d *duel) PortalTrip(ctx context.Context) error {
 	return nil
 }
 
-func (d *duel) BossSurvival(pct int) func() {
+func (d *duel) BossSurvival(pct, _ int) func() {
 	d.tuned = append(d.tuned, pct)
 	d.chickenAt = pct
 	return func() { d.chickenAt = d.baseChicken }

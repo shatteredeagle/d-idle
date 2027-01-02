@@ -84,6 +84,7 @@ type Fighter struct {
 	imu           sync.RWMutex                  // guards ignores: IsIgnored runs on the ether goroutine, the fight loop writes (reach.go)
 	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
 	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
+	stagedFinish  atomic.Int32                  // the row's noRetreatBossPct: a boss seen under it is not worth a portal-early trip (SetStaged)
 	stagedLine    atomic.Int32                  // the live boss run's chicken line from its encounter row, 0 when no boss run is live (SetStaged)
 	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
 	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
@@ -364,7 +365,20 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if line := int(f.stagedLine.Load()); line > 0 && f.e.Tune.Boss.Behaviour != 0 {
 		// a live boss run: the same ladder, with the encounter row's leave line in place of the field line (no write to the shared knob)
 		in.Staged = true
-		in.Tune.ChickenPct, in.Tune.ChickenHellPct = line, line
+		if !f.hardcore.Load() {
+			in.Tune.ChickenPct, in.Tune.ChickenHellPct = line, line // the row line replaces the field line, Hell included (owner, review question 6)
+		} else {
+			// hardcore is unbuilt and its rows carry no modes.hardcore line: the hero keeps the higher of the row and its mode line
+			in.Tune.ChickenPct, in.Tune.ChickenHellPct = max(in.Tune.ChickenPct, line), max(in.Tune.ChickenHellPct, line)
+		}
+		if fin := int(f.stagedFinish.Load()); fin > 0 && pct(p.Life, p.MaxLife) >= line {
+			for _, h := range hs {
+				if h.Boss && h.LifePct < fin {
+					in.BossFinish = true // the row's finish-the-boss rule (boss.bossNearlyDead): no portal-early trip
+					break
+				}
+			}
+		}
 	}
 	in.Quest = f.questCrowd.Load()
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(t.CrowdAdjacent))
@@ -542,6 +556,9 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 // run is live. The survival ladder stays on either way and reads the line (card stagedladder); it is also the switch of the
 // retreat line (SetStagedYield).
 func (f *Fighter) SetStaged(chickenPct int) { f.stagedLine.Store(int32(chickenPct)) }
+
+// SetStagedFinish gives the row's noRetreatBossPct for the live boss run (0: none, and after the run).
+func (f *Fighter) SetStagedFinish(bossPct int) { f.stagedFinish.Store(int32(bossPct)) }
 
 // SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the profile's
 // safety rule is then read through SafetyRule.ForMode. Rows without a modes.hardcore block are unchanged.
