@@ -113,8 +113,4 @@ func (r Row) Float(names ...string) float64 {
 // Bool is true for any non-zero integer cell.
 func (r Row) Bool(names ...string) bool { return r.Int(names...) != 0 }
 
-// Empty reports whether the row has no non-empty cell in column names[0]
-// (rows with a blank key column are separators, e.g. the "Expansion" row).
-func (r Row) Empty(name string) bool { return r.Str(name) == "" }
-
 func itoa(n int) string { return strconv.Itoa(n) }

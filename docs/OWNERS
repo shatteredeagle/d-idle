@@ -160,6 +160,7 @@ backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8
 backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md  credit-runner  srconfirm
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
+cmd/d2bot/  credit-runner  deadfn1
 cmd/d2bot/  credit-runner  dtdead-m4
 cmd/d2bot/  credit-runner  dtlabprod
 cmd/d2bot/adapters.go  credit-runner  tslogescape
@@ -174,8 +175,10 @@ cmd/d2bot/mercwire.go  credit-runner  dtmove-mercwire
 cmd/d2bot/mercwire.go  credit-runner  dtown-merc
 cmd/d2bot/pointswire.go  credit-runner  barbpoints
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
+cmd/d2cheat/  credit-runner  deadfn1
 cmd/d2ddet/  credit-runner  jnllean-lab
 cmd/d2ddet/wirecheck.go  credit-runner  d2dorphans
+cmd/d2dview/  credit-runner  deadfn1
 cmd/d2scenario/  credit-runner  jnllean-lab
 cmd/d2scenario/body.go  credit-runner  corpsebody
 cmd/d2scenario/body_test.go  credit-runner  corpsebody
@@ -185,7 +188,9 @@ cmd/d2scenario/run.go  credit-runner  corpsebody
 cmd/d2scenario/run.go  live-agent  gsmode
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
+cmd/d2soak/  credit-runner  deadfn1
 cmd/d2soak/minutelines_test.go  credit-runner  tslogsoakparse
+cmd/didlebundle/  credit-runner  deadfn1
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
 cmd/effcfg/main.go  credit-runner  classhash
@@ -228,6 +233,7 @@ docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/contracts/merc-policy.md  credit-runner  dtdead-m4
 docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
+docs/d2d-backend.md  credit-runner  deadfn1
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
 docs/decisions.md  credit-runner  epicrule
@@ -249,6 +255,7 @@ docs/manatrip4.md  credit-runner  manatrip4
 docs/merc-wire.md  credit-runner  dtdead-m4
 docs/merc.md  credit-runner  dtdead-m4
 docs/nightmare-campaign.md  credit-runner  dtdead-m6
+docs/oog.md  credit-runner  deadfn1
 docs/operator.md  credit-runner  provedocs-b
 docs/palfix.md  credit-runner  dtdead-m7
 docs/pause.md  credit-runner  dxpausemenu
@@ -327,7 +334,9 @@ docs/upstream/srhash2-pack.md  credit-runner  srhash2
 docs/upstream/srhash3-pack.md  credit-runner  srhash3
 docs/wiring.md  credit-runner  dtdead-m4
 internal/admit/admit_test.go  live-agent  cave1
+internal/agency/  credit-runner  deadfn1
 internal/agency/testdata/agreement.json  credit-runner  assassinmana
+internal/api/  credit-runner  deadfn1
 internal/attempt/attempt.go  credit-runner  attemptcause
 internal/attempt/attempt_test.go  credit-runner  attemptcause
 internal/boss/  credit-runner  census2-bot
@@ -345,6 +354,7 @@ internal/boss/run.go  credit-runner  dtmove-bosslife
 internal/boss/survival.go  credit-runner  dtmove-bosslife
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
+internal/bot/  credit-runner  deadfn1
 internal/bot/  credit-runner  dtown-build
 internal/bot/  credit-runner  dtstaged-ladder
 internal/bot/  credit-runner  potionwalk
@@ -375,14 +385,12 @@ internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
 internal/bot/goal.go  credit-runner  dtdead-m5
 internal/bot/goal.go  credit-runner  dtmove-chores
 internal/bot/goal.go  credit-runner  voiddoor
-internal/bot/guardfilters.go  credit-runner  dtmove-guard
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/loop.go  credit-runner  dtdead-m1
-internal/bot/loop.go  credit-runner  dtmove-guard
 internal/bot/loop.go  credit-runner  dtown-survival
 internal/bot/merc_test.go  credit-runner  dtdead-m6
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
@@ -404,8 +412,11 @@ internal/bot/routeguard.go  credit-runner  towernomerc
 internal/bot/safetylat.go  credit-runner  reflexdrink
 internal/bot/safetylat_test.go  credit-runner  reflexdrink
 internal/bot/townentry.go  credit-runner  churnmetric
+internal/campaign/  credit-runner  deadfn1
+internal/charsel/  credit-runner  deadfn1
 internal/churnmetric/  credit-runner  churnmetric
 internal/combat/  credit-runner  combatcache
+internal/combat/  credit-runner  deadfn1
 internal/combat/  credit-runner  dtdead-m1
 internal/combat/  credit-runner  dtdead-m3
 internal/combat/  credit-runner  dtown-facts
@@ -444,6 +455,7 @@ internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/classtraits.go  credit-runner  archetypesrc
 internal/d2/classtraits.json  credit-runner  necromerc
 internal/d2/classtraits.json  credit-runner  palmercprayer
+internal/d2dctl/  credit-runner  deadfn1
 internal/d2dctl/client.go  credit-runner  ticksync1
 internal/d2dctl/journal.go  credit-runner  ctlsite
 internal/d2dctl/journal.go  credit-runner  jnlcap
@@ -454,8 +466,15 @@ internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/pacer.go  credit-runner  ticksync1
 internal/d2dmerc/d2dmerc_test.go  credit-runner  dtdead-m4
+internal/d2dsoakstat/  credit-runner  deadfn1
 internal/d2dsrc/items.go  credit-runner  mercstatsrc
 internal/d2dsrc/items_test.go  credit-runner  mercstatsrc
+internal/d2dtown/  credit-runner  deadfn1
+internal/data/  credit-runner  deadfn1
+internal/dbusmini/  credit-runner  deadfn1
+internal/dbusmini/sni/  credit-runner  deadfn1
+internal/decide/  credit-runner  deadfn1
+internal/delivery/  credit-runner  deadfn1
 internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
@@ -478,6 +497,8 @@ internal/env/tuning_route.go  credit-runner  towernomerc
 internal/env/tuning_senses.go  credit-runner  census2-bot
 internal/env/tuning_town.go  credit-runner  ammoexitreview
 internal/env/tuning_town.go  credit-runner  census1-hero
+internal/gclock/  credit-runner  deadfn1
+internal/gear/  credit-runner  deadfn1
 internal/gear/amazonbuildnames_test.go  credit-runner  amazonbuildnames
 internal/gear/gear.go  credit-runner  amazonbuildnames
 internal/gearscore/charms.go  credit-runner  slcharms
@@ -488,6 +509,8 @@ internal/gearscore/weights.json  credit-runner  slcharms
 internal/goals/chain.go  credit-runner  dtdead-m6
 internal/items/  credit-runner  dtdead-m5
 internal/items/  credit-runner  dtown-gear
+internal/launch/  credit-runner  deadfn1
+internal/legit/  credit-runner  deadfn1
 internal/leveler/  credit-runner  census2-bot
 internal/leveler/  credit-runner  dtdead-m5
 internal/leveler/  credit-runner  dtdead-m7
@@ -507,6 +530,7 @@ internal/leveler/score.go  credit-runner  onehandwire
 internal/leveler/shop.go  credit-runner  dtvendor-reserve
 internal/loot/  credit-runner  dtdead-m5
 internal/loot/  credit-runner  dtown-gear
+internal/lootrules/  credit-runner  deadfn1
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/  credit-runner  dtdead-m4
 internal/merc/  credit-runner  dtown-merc
@@ -514,6 +538,7 @@ internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
+internal/nav/  credit-runner  deadfn1
 internal/nav/act2datacheck_test.go  credit-runner  act2datacheck
 internal/nav/padseed_test.go  live-agent  padseeddrill
 internal/plandata/act2datacheck_test.go  credit-runner  act2datacheck
@@ -585,8 +610,10 @@ internal/points/autoalloc_test.go  credit-runner  barbpoints
 internal/points/store.go  credit-runner  barbpoints
 internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/quest/  credit-runner  dtdead-m4
+internal/questboard/  credit-runner  deadfn1
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/readiness/  credit-runner  dtdead-m6
+internal/resource/  credit-runner  deadfn1
 internal/resource/  credit-runner  dtdead-m3
 internal/resource/  credit-runner  dtown-facts
 internal/resource/  credit-runner  dtown-survival
@@ -597,6 +624,8 @@ internal/resource/attack_test.go  credit-runner  manatrip4
 internal/resource/castguard.go  credit-runner  portalcast
 internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
+internal/saves/  credit-runner  deadfn1
+internal/scenario/  credit-runner  deadfn1
 internal/scenario/bodydeath.go  credit-runner  corpsebody
 internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
@@ -611,10 +640,12 @@ internal/scenario/setup.go  credit-runner  genlabel
 internal/scenario/setup_test.go  credit-runner  genlabel
 internal/supply/profiles.json  credit-runner  act2thawing
 internal/supply/profiles.json  credit-runner  slresupkeep
+internal/task/  credit-runner  deadfn1
 internal/task/  credit-runner  dtdead-m6
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc
+internal/town/  credit-runner  deadfn1
 internal/town/  credit-runner  dtdead-m5
 internal/town/  credit-runner  dtown-facts
 internal/town/  credit-runner  dtown-trip
@@ -635,12 +666,16 @@ internal/town/portalverb.go  credit-runner  portalio
 internal/town/rebuy_weapon_test.go  credit-runner  gstablesskip
 internal/town/shop.go  credit-runner  dtown-gear
 internal/town/shop.go  credit-runner  dtvendor-reserve
+internal/town/sim/  credit-runner  deadfn1
 internal/town/sim/input.go  credit-runner  beltgridclick
 internal/town/sim/sim.go  credit-runner  beltgridclick
 internal/town/supplypolicy.json  credit-runner  ammoexitreview
+internal/vaultkeep/  credit-runner  deadfn1
 internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
+internal/watch/  credit-runner  deadfn1
 internal/watch/mercapi_test.go  credit-runner  dtdead-m4
+internal/watch/palfeed/  credit-runner  deadfn1
 release/gates.json  credit-runner  ammoexitreview
 release/gates.json  credit-runner  dtdead-m5
 release/gates.json  credit-runner  dtdead-m7

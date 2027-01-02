@@ -2,7 +2,6 @@ package agency
 
 import (
 	"fmt"
-	"sort"
 	"strings"
 
 	"d2lod-bot/internal/danger"
@@ -77,20 +76,4 @@ func Judge(m *power.Model, tab *danger.Table, hero power.Hero, pl Plan, diff str
 	v.Line = fmt.Sprintf("%s act %d: %s (%d safe, %d risky, %d too hard of %d zones; hardest %s; %s)",
 		strings.ToUpper(diff[:1])+diff[1:], act, v.Word, v.Safe, v.Risky, v.TooHard, v.Zones, v.Hardest, est)
 	return v, nil
-}
-
-// Acts lists the acts the table has zones for at diff, ascending.
-func Acts(tab *danger.Table, diff string) []int {
-	seen := map[int]bool{}
-	for _, z := range tab.Zones {
-		if z.Diff == diff {
-			seen[z.Act] = true
-		}
-	}
-	var out []int
-	for a := range seen {
-		out = append(out, a)
-	}
-	sort.Ints(out)
-	return out
 }

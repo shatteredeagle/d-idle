@@ -113,10 +113,8 @@ type Clock struct{}
 func (Clock) Now() time.Time        { return Now() }
 func (Clock) Sleep(d time.Duration) { Sleep(d) }
 
-func K() float64                             { return Default.K }
 func D(d time.Duration) time.Duration        { return Default.D(d) }
 func Now() time.Time                         { return Default.Now() }
-func Since(t time.Time) time.Duration        { return Default.Since(t) }
 func Sleep(d time.Duration)                  { Default.Sleep(d) }
 func After(d time.Duration) <-chan time.Time { return Default.After(d) }
 func NewTimer(d time.Duration) *time.Timer   { return Default.NewTimer(d) }

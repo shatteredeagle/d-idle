@@ -104,11 +104,3 @@ const (
 	GoRecommended GoAt = "recommended" // default: Auto goes when Comfortable
 	GoFloor       GoAt = "floor"       // Auto goes when Ready
 )
-
-// enough reports whether band b is enough to go under policy g.
-func (g GoAt) enough(b Band) bool {
-	if g == GoFloor {
-		return b == Ready || b == Comfortable
-	}
-	return b == Comfortable
-}

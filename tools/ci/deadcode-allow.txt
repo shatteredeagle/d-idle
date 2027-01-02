@@ -1,0 +1,47 @@
+# Accepted deadcode findings, one `path: func` per line (no line numbers). Advisory report:
+# tools/ci/deadcode.sh; how to add a line: docs/process/dead-code-report.md. A trailing
+# ` # reason` is allowed and required for a kept function that is not simply waiting for deletion.
+# Seeded 2027-01-05: the 103 functions `deadcode -test ./...` (x/tools v0.54.0) reported on main
+# minus the 61 that branch agent/deadfn1 deletes. Delete a line when the function is deleted.
+cmd/d2bot/mercwire_test.go: lutSnap
+cmd/d2bot/mercwire_test.go: rogueWithGear
+cmd/d2input/main.go: cmdErr.Error
+cmd/didlebundle/layout.go: FindLayout
+internal/boss/act1.go: NeedsLayoutRead
+internal/buildfile/rules.go: DataRules.Skill
+internal/buildfile/rules.go: DataRules.StartStats
+internal/campaign/band.go: Readiness.withWall
+internal/cheat/cheat.go: Do
+internal/cheat/ledger.go: Cheated
+internal/currency/registry.go: Load
+internal/d2dmesh/node.go: Node.Name
+internal/d2dreplay/launch_pool.go: DefaultPoolFile
+internal/d2dreplay/lock_linux.go: TakeLock
+internal/d2dtown/adapter.go: hoverBelt.BeltPut
+internal/d2dtown/adapter.go: hoverBelt.MoveGold
+internal/dbusmini/conn.go: Conn.EmitPropertiesChanged
+internal/gclock/gclock.go: After
+internal/gclock/gclock.go: Clock.Now
+internal/gclock/gclock.go: Clock.Sleep
+internal/gclock/gclock.go: D
+internal/gear/gear.go: UsableSkills
+internal/input/client.go: IsHelperDown
+internal/input/client.go: IsNoWindow
+internal/input/repairverbs.go: AsMenuChooser
+internal/launch/helper.go: Helper.Supervise
+internal/launch/install.go: Installer.logf
+internal/launch/instance.go: StartInstance
+internal/launch/instance.go: gamePIDs
+internal/launch/settings.go: RegAddArgs
+internal/launch/wrapper.go: InstallGlideWrapper
+internal/launch/wrapper.go: RemoveGlideWrapper
+internal/mem/proc.go: FindGames
+internal/saves/saves.go: DirPaths.SaveDir
+internal/scenario/hero/tables.go: LevelMana
+internal/sentinel/server.go: Runner.Mux
+internal/setup/steps.go: TablesDirFor
+internal/town/merc.go: isMercClass
+internal/town/rebuy.go: Town.clvl
+internal/watch/loadoutui.go: MountLoadoutPage
+internal/watch/pointsui.go: MountPointsPage
+internal/watch/policysheet.go: PolicyVisibleRows

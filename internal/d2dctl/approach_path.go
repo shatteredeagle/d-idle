@@ -199,13 +199,6 @@ func lineFree(free func(x, y int) bool, a, b [2]float64, clear int) bool {
 	return true
 }
 
-func abs(v int) int {
-	if v < 0 {
-		return -v
-	}
-	return v
-}
-
 // routeCells is the length (cells) of the polyline from (fx,fy) through the waypoints.
 func routeCells(fx, fy float64, wps [][2]float64) float64 {
 	d := 0.0
