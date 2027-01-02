@@ -31,8 +31,23 @@ owns:
   - "internal/readiness/"
   - "data/questboard/"
   - "data/darklaunch/"
+  - "internal/task/"
+  - "internal/bot/plan.go"
+  - "internal/bot/plan_test.go"
+  - "internal/bot/merc_test.go"
+  - "internal/bot/actgate.go"
+  - "internal/bot/routeguard.go"
+  - "internal/bot/fix2_test.go"
+  - "internal/bot/brokeroute_test.go"
+  - "internal/goals/chain.go"
+  - "docs/difficulty.md"
+  - "docs/nightmare-campaign.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "dtgolden/dtpairrows neutral-pair proof (AC #2) is the lab lane; only items M6-1, M6-2, M6-8, M6-15 of the worklist were handled, M6-3..M6-14 are live (see result)"
+result: "merged, not verified live. Deleted: Plan.DifficultyFor (M6-1) and task.ReadyForNext (M6-2), both with no non-test reader (callers only in tests; cmd/d2bot taskChain uses the runner gate, EntryLevel and NextDifficulty stay); tests re-pointed at EntryLevel, nmsim model keeps its own zmsReady (EntryLevel + leveler.ResistGate). M6-8 knob notes in refusal.json/resume.json edited (no test or tool reads note text). M6-15 retired-knob names removed from 7 comments. Left: M6-3..M6-14 (live per worklist). Counts before/after: decisionbudget K 552, D 2233, S sites 10, L 564 unchanged (main baseline file already stale at L 562); Go lines -100 net; no knob or config change so config_hash unmoved."
+evidence: "go vet + go test -p 1 internal/bot task goals questboard env; tools/preflight-local.sh"
 ---
 
 ## Description

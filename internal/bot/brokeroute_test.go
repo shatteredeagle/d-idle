@@ -10,7 +10,7 @@ import (
 )
 
 // GA6188 (seed 6188): a hero with no scroll and no gold is refused the road kit's portal for as long as it stays broke. The
-// broke waiver (route.brokeWaiveMin, retired 2026-12-28) is gone: no wait lifts the refusal. Two classes.
+// broke waiver is gone: no wait lifts the refusal. Two classes.
 func TestBrokeHeroStaysRefusedForTheScroll(t *testing.T) {
 	const farOasis, lair3 = 43, 64
 	const refusal = "no town portal for the act2_maggot_lair road"
