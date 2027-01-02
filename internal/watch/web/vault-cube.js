@@ -1,4 +1,4 @@
-// The vault's Horadric Cube (cards cubeui and vaultcubedrawer; docs/design/vault-tabs-2026-11-28.md sections 12 and 12.1, v1
+// The vault's Horadric Cube (cards cubeui and vaultcubedrawer; docs/design/vault-tabs-design.md sections 12 and 12.1, v1
 // section 8; the approved wireframe is the card's wireframe key). It hangs on vault.js through 'd2:vault-tabs': its buttons go
 // into the tab bar's controls box (detail.ctl, data-ctl cube and recipes), its panel into the page's cube slot (detail.cubeSlot:
 // right of the vault grid on a wide window, under it on a phone, never over vault cells), and its drags go through the page's

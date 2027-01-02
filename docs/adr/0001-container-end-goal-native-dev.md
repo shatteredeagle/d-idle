@@ -1,5 +1,5 @@
 ---
-status: accepted, partly superseded by 0015 (container deferred until Gate A passes; native dev path stands); end goal amended by 0032 (stand-alone app per OS, the container is a second packaging)
+status: accepted, partly superseded by 0015 (container deferred until Gate A passes; native dev path stands); end goal amended by 0032 (stand-alone app per OS, the container is a second packaging); container deferral lifted for the tester build by 0017 D3; the no Windows-native port line superseded by 0032 D2
 date: 2026-10-29
 decision-makers: user (decisions made in conversation), coordinator
 ---

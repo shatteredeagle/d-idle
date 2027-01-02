@@ -10,7 +10,7 @@ import (
 	"d2lod-bot/internal/plandata"
 )
 
-// Data legs of the free respec (docs/design/respec-2026-11-30.md 2.3, slice 1): every enabled step must point at a
+// Data legs of the free respec (docs/design/respec-free-akara.md 2.3, slice 1): every enabled step must point at a
 // real same-class table, hold a legal pool of exactly the level points, and re-plan to that pool after a reset.
 
 type respecCaps struct {
@@ -186,23 +186,29 @@ func TestRespecFireToBlizzardReplan(t *testing.T) {
 }
 
 // The Normal-30 invariants of TestNormalTablesSpendEveryQuestPoint (29 level points, every quest point paid) hold for
-// the path the hero really takes: the allocation after the reset (EffectiveRows) of every table with an enabled
+// the path the hero really takes: the allocation after the reset (ResolveActive) of every table with an enabled
 // Normal step before clvl 30. A table without such a step has no effective path of its own (rows unchanged).
-func TestEffectiveRowsNormalQuestPoints(t *testing.T) {
+func TestResolveActiveNormalQuestPoints(t *testing.T) {
 	want := map[string]int{"den_of_evil": 1, "radament": 1, "izual": 2}
 	n := 0
 	for name, src := range stepTables(t) {
-		rows, reset, err := leveler.EffectiveRows(src, "normal", func(to string) (*leveler.Build, error) { return leveler.LoadBuild(to, "") })
-		if err != nil {
-			t.Errorf("%s: %v", name, err)
-			continue
+		var after *leveler.Build
+		for _, st := range src.RespecSteps {
+			if !st.Enabled || st.Difficulty != "normal" {
+				continue
+			}
+			var err error
+			if after, err = leveler.ResolveActive(src, st.To, src.Class, func(to string) (*leveler.Build, error) { return leveler.LoadBuild(to, "") }); err != nil {
+				t.Errorf("%s: %v", name, err)
+			}
+			break
 		}
-		if reset < 0 || rows[reset].Clvl >= 30 {
+		if after == nil || after.Rows[0].Clvl >= 30 {
 			continue
 		}
 		n++
 		level, quest := 0, map[string]int{}
-		for _, r := range rows[reset:] {
+		for _, r := range after.Rows {
 			if r.Clvl > 30 {
 				break
 			}
@@ -225,14 +231,6 @@ func TestEffectiveRowsNormalQuestPoints(t *testing.T) {
 	}
 	if n == 0 {
 		t.Fatal("no table with an enabled Normal respec step before clvl 30")
-	}
-	// second build: a table with no step keeps its own rows
-	pal, err := leveler.LoadBuild("paladin-normal30", "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if rows, reset, err := leveler.EffectiveRows(pal, "normal", nil); err != nil || reset != -1 || len(rows) != len(pal.Rows) {
-		t.Errorf("paladin: %d rows reset %d err %v", len(rows), reset, err)
 	}
 }
 

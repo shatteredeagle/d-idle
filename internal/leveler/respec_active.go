@@ -7,7 +7,7 @@ import (
 
 // ResolveActive is the one place that turns "source table + hero's activeTable" into the table to plan against. Every
 // table pick (Leveler.buildFor, the allocator wire, the Points page) goes through it, so none of them reads a table
-// name without asking whether a free respec moved the hero (docs/design/respec-2026-11-30.md section 3.2).
+// name without asking whether a free respec moved the hero (docs/design/respec-free-akara.md section 3.2).
 //
 // active "" returns src unchanged (a build without respec, or a respec not taken, is untouched). Otherwise src must
 // carry a step whose `to` is active, else it is an error that names both (never a silent fall back to src: that would

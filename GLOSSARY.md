@@ -11,11 +11,11 @@ The product name: the idle-game layer on top of the bot (upgrades and prestige a
 _Avoid_: using it for the repo name; the module is `d2lod-bot`.
 
 **Game.exe backend**:
-The original game under Wine on the worker host, read through `/proc/pid/mem` and driven by input injection (the `d2input` helper). It is the acceptance target. Lives in `internal/mem`, `internal/input`, `docs/d2-1.14d-memory.md`.
+The original game under Wine on the worker host, read through `/proc/pid/mem` and driven by input injection (the `d2input` helper). It is the fidelity oracle (ADR 0009, ADR 0015 amended 2026-11-04; older wording: the acceptance target). Lives in `internal/mem`, `internal/input`, `docs/d2-1.14d-memory.md`.
 _Not to be confused with_: the d2d backend.
 
 **d2d backend**:
-A native reimplementation of D2 (psi29a/d2decomped, GPL) driven over its control socket by `internal/d2dsrc` and `internal/d2dinput`. ADR 0002: likely primary, gated on proof. Results from it are tagged V-d2d and are not acceptance results. See `docs/d2d-backend.md`, `docs/adr/0002-d2d-primary-backend-gated.md`.
+A native reimplementation of D2 (psi29a/d2decomped, GPL) driven over its control socket by `internal/d2dsrc` and `internal/d2dinput`. ADR 0002 (superseded by ADR 0009): the d2d backend is the product and the development backend; fidelity is judged by per-rule differentials (ADR 0023). Results from it are tagged V-d2d and are not acceptance results. See `docs/d2d-backend.md`, `docs/adr/0002-d2d-primary-backend-gated.md`.
 _Not to be confused with_: Game.exe backend.
 
 **d2d**:
@@ -67,11 +67,11 @@ The 4 GB headless box agents work on; whole-repo tests go to the worker host. `A
 A long unattended bot run judged by numbers, driven by `tools/soak/soak24.sh` and `cmd/d2soak`. `docs/soak24.md`, spec `soak-gates`.
 
 **G1**:
-The 2 h original-game soak gate (stability, progression, belt, kill recovery). Passed on the harness at attempt 18 except kill injection. `docs/review-strategy.md`, `docs/g1-log.md`, spec `soak-gates`.
+(Retired name for the 2 h Game.exe soak, ADR 0013. The name G1 is now the release gate: earned Andariel kills on the shipping engine, runner-judged, Earned only, docs/decisions.md Current truth.) The 2 h original-game soak gate (stability, progression, belt, kill recovery). Passed on the harness at attempt 18 except kill injection. `docs/review-strategy.md`, `docs/g1-log.md`, spec `soak-gates`.
 _Not to be confused with_: G2, the 24 h soak, or the d2d fidelity gate.
 
 **G2**:
-The 8 h original-game run (profile m24), a stability and economy soak, not a progression soak, until Andariel and Act 2 work. `docs/plan/plan-v2.md` s5, spec `soak-gates`.
+(Retired name for the 8 h Game.exe run, ADR 0013. G2 is now a release gate: the shipped-config 8 h soak, ADR 0037, `release/gates.json`; the release gates G1 to G8 are listed there.) The 8 h original-game run (profile m24), a stability and economy soak, not a progression soak, until Andariel and Act 2 work. `docs/plan/plan-v2.md` s5, spec `soak-gates`.
 _Not to be confused with_: G1.
 
 **24 h soak**:
@@ -84,7 +84,7 @@ Soak judging profiles: m1 for the 2 h gate (XP floor off), m24 for long runs. `c
 One numbered G1 or G2 run in `docs/g1-log.md` (append-only); numbers there are the history.
 
 **d2d fidelity gate**:
-The replicated soak on lockstep d2d versus the original-game baseline, pass when each gated metric is within 20 percent. `docs/d2d-soak.md`, `docs/d2d-fidelity.md`, spec `fidelity-gate`.
+The replicated soak on lockstep d2d versus the original-game baseline, pass when each gated metric is within 20 percent (the A:B verdict is replaced by per-rule differentials, ADR 0023; the contract stays as record). `docs/d2d-soak.md`, `docs/d2d-fidelity.md`, spec `fidelity-gate`.
 _Not to be confused with_: G1 and G2 (those run on the original game).
 
 **fidelity**:
@@ -156,7 +156,7 @@ A property that must hold on every run whatever the axes: no hang past the stall
 How well a sound run plays: XP/h, kills/h, time to a boss. Judged only on runs that kept the **invariants**. Not the same as **power / danger / readiness** (the in-game risk model).
 
 **Gate A**:
-The game.exe acceptance rung after the d2d gate ladder: 2 h, then 8 h, then 24 h on a hidden game.exe lane, fresh uncheated character, `writes after start: 0`. Passing it is the project's done (G-A). ADR 0015.
+The 24 h unattended d2d run of the Done-means bullet (docs/decisions.md Current truth): a fresh earned character, `writes after start: 0`, Andariel dead and Act 2 entered. The ADR 0015 game.exe wording is history; "done" is the T5 bar (ADR 0016).
 _Not to be confused with_: Gate 0 to 3, which run on d2d and judge stability.
 
 **acceptance run**:
@@ -227,7 +227,7 @@ The supply set required before a field trip or boss (healing potions, mana for c
 Policy that a fresh character does the Den of Evil before anything else and takes the skill point. ADR 0004, spec `early-game-policy`.
 
 **honest play**:
-Running a character without cheats and with only earned gear; the baselines are an honest-play Sorceress clvl 11 to 14. `docs/d2d-soak.md`.
+Running a character without cheats and with only earned gear (= Earned, see CHEATED); the baselines are an honest-play Sorceress clvl 11 to 14. `docs/d2d-soak.md`.
 
 **knob**:
 A tunable bot parameter with a dotted key and range (`group.name`). Defaults live in `docs/knobs.md` (generated from `internal/env/tuning_*.go`).
@@ -242,7 +242,7 @@ A unit of bot work held by the goal manager (level to N, quest, runs). `internal
 `resource.recoveryKitGate`: while recovery runs with no healing potion or no town portal scroll, recovery farms only the near-town fields (Blood Moor, Cold Plains) and the navigator prices dungeon mouths. See **kit**. `docs/kitgate.md`.
 
 **chicken exit**:
-Leaving the game when life falls to `combat.chickenPct` (25 percent, Normal and Nightmare). Not the same as the flee of `resource.fleeLifePct`, which only breaks away from hostiles when there is no potion and no portal. `docs/knobs.md`.
+Leaving the game when life falls to the chicken threshold `combat.chickenPct` (value in docs/knobs.md; it follows SoloLeveling, docs/decisions.md 2027-01-02 Q15). Not the same as the flee of `resource.fleeLifePct`, which only breaks away from hostiles when there is no potion and no portal. `docs/knobs.md`.
 
 **fresh game**:
 A game the bot starts itself (`newGameRun`, e.g. `freshGameToLevel`, the **stall ladder**); per-game memory (cleared areas, sweep kills, buff need, step area) is dropped through `forgetGame`, as for any new game. Spec `bot-loop`, `docs/bot-small.md`.
@@ -318,7 +318,7 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
 **SOLID**:
-A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`.
+A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per class per pin per set of fresh seeds (a new pin draws a fresh set; earned evidence on an older pin stays valid unless a per-class impact note finds signs the later changes may affect it; a config-hash change alone does not invalidate it; docs/decisions.md 2026-12-20 line, amended 2026-12-27), runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and (superseded 2027-01-01, see the end of this entry) it spoke for the first release through a runner-judged `official.*` row; it now speaks only for the smoke bar and arena readiness, through the certification rule, never for G1 or the release check. Labels and claim wording: `docs/process/labels-and-claims.md`.
 
 ### Agents and process
 
@@ -388,7 +388,7 @@ One game: Wine prefix, Game.exe, `d2input` helper (port 47012+N) and character. 
 _Not to be confused with_: a d2d instance (own socket per instance).
 
 **throwaway characters**:
-Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Necki, Amazi, Druki, Assi, Barby: the only ones that may be cheated, offline, via the ledger. `AGENTS.md`.
+Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Necki, Amazi, Druki, Assi, Barby: the only ones that may receive setup writes (generated or impossible setups), offline, via the ledger. `AGENTS.md`.
 
 **Soaky**:
 The Sorceress used for most G1 attempts (clvl 11 to 14, not cheated, damaged history); the d2d baseline character. `docs/d2d-soak.md`, `docs/BACKLOG.md`.
@@ -498,13 +498,13 @@ a scripted style of answering used in tests; known profiles and holdouts generat
 the list in ADR 0016 of set-aside ideas, opened only if the user says the game is not fun.
 
 **Mark (Raven's Mark)**:
-The per-character currency: a stackable custom item (registry id `mark`) the hero carries; d.idle mode only. Carried marks can be lost with the hero; banking turns them into **Tally**. `docs/research/metacurrency-design.md`.
+The per-character currency: a stackable custom item (registry id `mark`) the hero carries; d.idle mode only. Carried marks can be lost with the hero; banking turns them into **Tally**. `docs/research/metacurrency-design.md`. (Retired currency, ADR 0046; the Parked list of ADR 0046 holds the open successor questions.)
 
 **Tally**:
-The account-wide currency (registry id `tally`): banked worth in an append-only ledger per profile ("account" means per profile). Never lost; spent on ladder upgrades. See **Mark**, **Bank**.
+(RETIRED by ADR 0046, 2026-12-27; history only.) The account-wide currency (registry id `tally`): banked worth in an append-only ledger per profile ("account" means per profile). Never lost; spent on ladder upgrades. See **Mark**, **Bank**.
 
 **Bank**:
-The town action that removes a stack of marks (a cube recipe at first) and credits the observed loss to the Tally ledger.
+The town action that removes a stack of marks (a cube recipe at first) and credits the observed loss to the Tally ledger. (RETIRED with Tally, history only.)
 
 **Registry**:
 The data table of currencies (id, scope, name, source, sink, storage, conversion). One worth unit, several scopes and forms; a new currency is a row, not code (ADR 0016, Amendment 2026-11-06).
@@ -541,10 +541,10 @@ Added 2026-12-03 (card trueup) from the cited ADRs and docs; the loop terms were
 one town-to-town trip of the hero, reported as a Report card. ADR 0018.
 
 **Report card**:
-the summary of one Expedition: zone, length, cost, return, closest call, firsts and tally; shown first on the return screen. ADR 0018.
+the summary of one Expedition: zone, length, cost, return, closest call, firsts and tally; shown first on the return screen. ADR 0018. (tally is a retired currency, ADR 0046; the Parked list of ADR 0046 holds the open successor questions.)
 
 **Charter**:
-a tally price for an order above the zone's range; a price, never a wall. Without `approve` the order is refused with `charter-needed` and the hero's warning (docs/tally-strip.md).
+a tally price for an order above the zone's range; a price, never a wall. Without `approve` the order is refused with `charter-needed` and the hero's warning (docs/tally-strip.md). (retired currency, ADR 0046; the Parked list of ADR 0046 holds the open successor questions.)
 
 **Policy sheet**:
 the player's standing chore and stance choices, one sheet per hero, set at hero creation and changeable any time; suboptimal choices are allowed, chores are not questions. ADR 0018, ADR 0019.
@@ -553,7 +553,7 @@ the player's standing chore and stance choices, one sheet per hero, set at hero 
 the Act 1 firsts (areas, monsters, champions, uniques) and their discovery questions; a first can unlock a Senses tier. ADR 0018.
 
 **Pact**:
-an opt-in challenge or difficulty rule paid in the meta layer (tally multiplier, Hall titles, cosmetics); never grants vanilla XP or loot, off in measured runs. ADR 0019.
+an opt-in challenge or difficulty rule paid in the meta layer (tally multiplier, Hall titles, cosmetics); never grants vanilla XP or loot, off in measured runs. ADR 0019. (tally multiplier retired, ADR 0046; the Parked list of ADR 0046 holds the open successor questions.)
 
 **Senses**:
 the view-only information tiers of the side-panel minimap (map, enemy dots, bars and names, elite markers), unlocked through a data-driven ladder (docs/senses-unlock.md). ADR 0019.
@@ -564,11 +564,23 @@ scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates 
 **SETUP-EQUIPPED**:
 the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
 
+**CHEATED** (redefined 2027-01-01, owner):
+a run that counts for nothing because it was tampered (a gameplay write after the start, or the write count unknown), or its setup is impossible, or its setup handed over the quantity under test. A generated, realistic setup on a clean run is not CHEATED. The original run-integrity meaning is ADR 0014; the setup split is in docs/decisions.md, section 2027-01-01. A run whose write count is unknown, or that has no `runstart` marker, is tampered. Older texts that say "uncheated" (ADR 0015, 0016, Done means) mean Earned: a clean run on an earned setup.
+
+**Generated** (setup class, 2027-01-01, owner):
+a hero whose setup was written by setup verbs and passes the mechanical realism check (legit audit, `herokit.py validate`, the ADR 0033 gear tier). On a clean run it is evidence for what its scenario measures, except a quantity the setup itself handed over (generated gold cannot speak about economy). Setup classes: fresh, played, generated, impossible. `docs/process/test-heroes.md`.
+
+**Tampered** (run integrity, 2027-01-01, owner):
+a run with any gameplay write after the start, or with an unknown write count. Its opposite is a clean run. A tampered run is CHEATED and counts for nothing.
+
+**Setup class mapping** (2027-01-01, owner, audit answer Q24):
+provenance classes of docs/process/test-heroes.md map to setup classes once: played-clone and lab-played are "played"; created splits into "fresh" (normal creation, no writes), "generated" (setup writes that pass the realism check) or "impossible". Ledger tags: EARNED for fresh and played, SETUP-EQUIPPED for a fixed gear tier, CHEATED for impossible or tampered, the code tags every pre write CHEATED until the lane-lab split card lands.
+
 **Unverified**:
-the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
+the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED runs (tampered, impossible or handed-over setup), an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
 
 **Verified**:
-the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`.
+the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`. Since 2027-01-01 it also covers a clean run on a generated setup, shown as "Verified" with the setup named (audit answer Q1f).
 
 **Earned**:
 the run label (play) for a clean run on a fresh hero or an EARNED-chain save, no premade item set, items only from play, and the bot equips by a scored comparison (`resource.gearDecisions` and `leveler.gearScore`). Measures overall balance and human-like timings; reported with intervals; the standalone-app claim also needs it. `docs/process/run-labels.md`.

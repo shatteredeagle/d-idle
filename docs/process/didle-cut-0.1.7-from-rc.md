@@ -1,6 +1,6 @@
 # Cutting d.idle 0.1.7 from the 0.1.6 rc code (2026-12-10)
 
-> status: analysis, docs only, nothing tagged, pushed or run. Tags: V = read or run this session (file, script or read-only `gh api`), S = derived from V lines, U = not shown. Target: classic 1.14d (no D2R facts). Owner decision 2026-12-10: stable 0.1.7 = the 0.1.6 rc contents (bot commit `1767faa24`, d2d `e882f88bd`, config hash `bfaf8094fdc6`) with only version 0.1.7, seq 8, channel stable and the notes changed. Companion: `docs/process/didle-promote-rc-to-stable.md`.
+> status: history. 0.1.7 and 0.1.8 were cut; the current cut list is cut-0.1.11-checklist.md. Original: analysis, docs only, nothing tagged, pushed or run. Tags: V = read or run this session (file, script or read-only `gh api`), S = derived from V lines, U = not shown. Target: classic 1.14d (no D2R facts). Owner decision 2026-12-10: stable 0.1.7 = the 0.1.6 rc contents (bot commit `1767faa24`, d2d `e882f88bd`, config hash `bfaf8094fdc6`) with only version 0.1.7, seq 8, channel stable and the notes changed. Companion: `docs/process/didle-promote-rc-to-stable.md`.
 
 ## Short answer
 

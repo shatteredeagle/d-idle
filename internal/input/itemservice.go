@@ -3,7 +3,7 @@ package input
 import "fmt"
 
 // CapItemService is the capability of a fork build with the item service verbs (item imbue, socket, personalize,
-// reward-state: docs/design/imbue-socket-ui-2026-12-07.md section 10): the one-time item rewards (Charsi's imbue, Larzuk's
+// reward-state: docs/design/imbue-socket-ui.md section 10): the one-time item rewards (Charsi's imbue, Larzuk's
 // sockets, Anya's name) spent as the client's own messages without the NPC dialog, and the rewards' quest bits read.
 // Ordinary input; no game memory is written. A backend without the name has no such verb, and the dialogue flow stays.
 const CapItemService = "input.item-service"

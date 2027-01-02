@@ -23,7 +23,6 @@ type MercTuning struct {
 	ReviveReserveClvl    int // clvl band edge between the two
 	RehireRatio          int // [dark-launch] rehire a bare dead merc when the revive quote is at least this x the hire quote; 0 = off
 	QuoteMaxAgeHours     int // a read revive quote is reused for this many game hours while the merc level is unchanged; 0 = no age limit
-	LeaveGapSec          int // a merc-down leave (portal or retreat step) is offered at most once per this many seconds; 0 = every tick
 	Enabled              int // 1: the bot runs the merc policy (revive, guard input, status); 0: Game.exe and d2d behave as before
 	Auto                 int // 1: the bot claims, hires and revives the mercenary by itself; 0: only the player's orders act (card mercplayer)
 	AutoHire             int // 1: the bot hires and rehires the mercenary by itself (a later unlock); 0: hiring stays the player's
@@ -40,7 +39,7 @@ type MercTuning struct {
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 12, ReviveGoldMult: 1, StopDeathsPerHour: 12, StopGoldMult: 1, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ReviveKitPct: 100, QuickDeathSec: 120, QuickDeathCap: 3, BackoffMin: 10, ReviveAfterKit: 1, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ReviveKitPct: 100, QuickDeathSec: 120, QuickDeathCap: 3, BackoffMin: 10, ReviveAfterKit: 1, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
 }
 
 func mercKnobs() []Knob {
@@ -85,8 +84,6 @@ func mercKnobs() []Knob {
 			Desc: "[dark-launch] A dead merc that wears no gear is replaced by a new hire when the revive quote is at least this many times the hire quote and the offered level is within 1 of his; unknown quote, level or gear means revive. 0 (default) = revive only. Ships dark because no hire-window reader is wired in production and town.Hire picks the menu line by a fixed index, so with a dead merc it could click Resurrect (docs/research/merc-revive-economics-2026-12-02.md section 6); the proposed on value is 3."},
 		{Key: "merc.quoteMaxAgeHours", Label: "Merc quote max age", Unit: "h", Default: 4, Min: 0, Max: 48, NoHandicap: true,
 			Desc: "The revive price read from the Kashya menu is used for the gold farm trigger and the revive bar for this many game hours while the merc level is unchanged; after that, or at a new level, the next visit reads it again. The level formula is only the fallback before any quote was read. 0 = never stale."},
-		{Key: "merc.leaveGapSec", Label: "Merc-down leave gap", Unit: "s", Default: 5, Min: 0, Max: 60, NoHandicap: true,
-			Desc: "With the merc down in a crowd the fighter leaves (town portal or a retreat step) at most once per this many seconds (Kolbot: one merc trip per 5 s); the boss scripts that switch the merc watch off (Andariel) never leave for the merc. 0 = every safety tick."},
 		{Key: "merc.auto", Label: "Merc automatic care", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the bot hires and revives the mercenary by itself (lab and measured runs, and the packaged app once Andariel is dead on Normal: the earned automation auto_merc). 0: the packaged app's start state, the mercenary is the player's: the bot does not hire, rehire or revive, and does not detour to earn gold for it; the Revive button acts on the player's order only. The free Blood Raven Rogue is claimed by the bot whatever this says (owner 2026-12-14); the Claim row stays for a claim not yet made. The reader and the status stay on (merc.enabled). A hero that already employs a mercenary keeps him; nothing dismisses him (the game has no dismiss). Owner decision 2026-12-10; docs/research/merc-player-managed-spec-2026-12-10.md."},
 		{Key: "merc.autoHire", Label: "Merc automatic hire", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,

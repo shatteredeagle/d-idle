@@ -5,6 +5,8 @@ decision-makers: user (popup answers to the five decisions of docs/research/dire
 ---
 # 0017: Direction for the next two weeks: find the fun first
 
+> Status note (2027-01-01): the two-week find-the-fun window ended; D2 (questions queue for the return) is narrowed by ADR 0034 items 2 and 4 (the fade is withdrawn; the return-screen question stays); D1 to D5 otherwise history.
+
 Amends [ADR 0015](0015-goals-acceptance-on-game-exe.md) and [ADR 0016](0016-automation-ladder.md) on the ranking of work and on when the Gate 2 waves run. Their product and acceptance text stands.
 
 ## Context and Problem Statement

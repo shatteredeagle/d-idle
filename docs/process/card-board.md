@@ -11,7 +11,7 @@ The user approves, defers or rejects proposed and deferred change cards from a p
 - `tools/cards-decisions.sh ack ID` marks a decision as acted on; `clear ID` removes it (the user can decide again).
 - The same data is at `GET /api/cards/decisions` on the board (JSON map by card id), the full card list at `GET /api/cards`.
 
-Meaning: `approve` = launch when a slot is free; `defer` = keep queued; `reject` = archive the card. A card the dispatcher already
+Meaning: `approve` = launch; `defer` = keep queued; `reject` = archive the card. A card the dispatcher already
 runs (status not proposed or deferred, with a `docs/OWNERS` line) is read-only on the page and refuses decisions.
 
 Storage: `decisions.jsonl` (append-only log) and `current.json` (latest per card) in the board's state directory under `cards/`.

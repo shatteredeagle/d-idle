@@ -8,7 +8,7 @@ Tags: V verified in code or tests, U unverified (no live game used).
 - Floors: `combat.EntryGate` act floor (V code) raised by the boss table in `internal/task/nightmare.go` (docs/difficulty.md 2.2, R). Hell act 1 entries use the dungeon floor 75 (U guess for Burial Grounds). Kit-less floors are dropped (the floors are far above them).
 - Wrong difficulty: `Campaign.Plan` returns Stuck while the world's difficulty differs; the bot switches before planning (`ensureDifficulty`, goal difficulty).
 - goals: the templates default `Params.Difficulty` to nightmare/hell (conflicting values are rejected), so `bot.ensureDifficulty` starts the new game via `Cycler.NewGame(diff)`. Only hook in `internal/bot`: labels in `campaignActs`.
-- Switch after Baal: `task.NextDifficulty(cur, baalDone)` and `task.ReadyForNext(next, clvl)` are pure helpers; nothing calls them yet (Acts 4/5 and Baal nodes do not exist in master, so no Eve of Destruction signal). A goal chain "normal_all -> nightmare_all" is for the manager/UI to create when `NextDifficulty` is non-empty. U: the new-game dialog offers the next difficulty only once the character beat Baal (docs/progression/difficulty.md 3).
+- Switch after Baal: `task.NextDifficulty(cur, baalDone)` and `task.EntryLevel(next)` are pure helpers; nothing calls them yet (Acts 4/5 and Baal nodes do not exist in master, so no Eve of Destruction signal). A goal chain "normal_all -> nightmare_all" is for the manager/UI to create when `NextDifficulty` is non-empty. U: the new-game dialog offers the next difficulty only once the character beat Baal (docs/progression/difficulty.md 3).
 - Between quests the level step is answered by `progression-<difficulty>.json` (test: every floor is at or below the top `leave_clvl` of that file).
 
 ## Auto-chaining the next difficulty (NEXTDIFF)
@@ -16,7 +16,7 @@ Tags: V verified in code or tests, U unverified (no live game used).
 When a `normal_all` or `nightmare_all` campaign goal with `Params.Chain` completes (all quests done, Baal killed), the
 goal manager (`internal/goals/chain.go`) queues the next difficulty:
 
-- `task.NextDifficulty(cur, true)` names it, `task.ReadyForNext(next, clvl)` gates it (clvl read from the runner status).
+- `task.NextDifficulty(cur, true)` names it, the runner's readiness gate (floor `task.EntryLevel(next)`) gates it.
 - Ready: one `nightmare_all` / `hell_all` campaign goal (Chain stays on, so Hell follows Nightmare; `hell_all` ends the chain).
 - Not ready: a `reach_level` goal to `task.EntryLevel(next)` (in the finished difficulty) first, then the campaign goal.
 - Idempotence: the created ids are stored in the finished goal's `nextIds` (persisted in the goals file). A goal with

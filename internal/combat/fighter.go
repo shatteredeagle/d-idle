@@ -84,9 +84,9 @@ type Fighter struct {
 	imu           sync.RWMutex                  // guards ignores: IsIgnored runs on the ether goroutine, the fight loop writes (reach.go)
 	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
 	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
-	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	stagedFinish  atomic.Int32                  // the row's noRetreatBossPct: a boss seen under it is not worth a portal-early trip (SetStaged)
+	stagedLine    atomic.Int32                  // the live boss run's chicken line from its encounter row, 0 when no boss run is live (SetStaged)
 	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
-	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
 	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	drinks        []Drink    // the last few drinks with their tier (escapelog.go, dmu)
@@ -112,7 +112,6 @@ type Fighter struct {
 	portalCast    PortalCast
 	casts         []castRec
 	walking       atomic.Bool  // the bot is on a travel or quest walk (SetWalking)
-	bandErrLogged atomic.Bool  // the bandhealth lookup error was logged once (bandTune)
 	portalActAt   atomic.Int64 // clock nanos when a TownPortal action began and has not ended (PortalInFlight), 0: none
 	arr           arrivalState // area change tracking for the arrival crowd rule (arrival.go)
 	questCrowd    atomic.Bool  // a player-started quest chunk runs (SetQuestCrowd)
@@ -170,6 +169,8 @@ type Fighter struct {
 	packDrinkBackoff time.Time            // no pack drink before this (packdrink.go, diagMu)
 	obsLogged        bool                 // the obs dps line was written for this fight (obslog.go, diagMu)
 	evidAt           map[string]time.Time // last evidence line per rule and outcome (evidence.go, diagMu)
+	lastVerdict      SafetyAction         // the verdict of the last logged decision, so a change to none is logged once (decisionlog.go, diagMu)
+	lastIn           SafetyInput          // the input of the last decision, for the line a later stage writes (decisionlog.go, diagMu)
 }
 
 type resEntry struct {
@@ -299,12 +300,17 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 // safetyAs is Safety for a named emitter: the guard polls it, the fight loop asks it through safetyFor. The name only
 // reaches the log lines; the decision does not read it.
 func (f *Fighter) safetyAs(emitter string, snap *d2.Snapshot) SafetyAction {
-	return f.softNoLeave(snap, f.safety(emitter, snap))
+	a := f.safety(emitter, snap)
+	b := f.softNoLeave(snap, a)
+	if b != a {
+		f.noteDecisionAfter(emitter, snap, b, "soft-no-leave")
+	}
+	return b
 }
 
 // softNoLeave is the softcore rule of card softleave (owner decision 2026-12-18, restating the 2026-12-14 boss-room reflex):
 // a softcore hero never leaves the game while a town portal tome or scroll with a usable cast is in the pack, whatever made
-// the portal unusable (nothing hostile in the fight radius, the portal back-off after failed tries, a staged run). It asks
+// the portal unusable (nothing hostile in the fight radius, the portal back-off after failed tries). It asks
 // for the portal; during the back-off it fights on instead of repeating the clicks. Hardcore keeps the leave.
 func (f *Fighter) softNoLeave(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 	if a != Chicken || f.hardcore.Load() || f.portalItem(snap) == nil {
@@ -350,9 +356,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		Tune:       t,
 	}
 	prof := f.profileFor(p)
-	in.Tune = f.safetyRule(prof).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
-	in.Tune = f.bandTune(in.Tune, p.Level, p.Difficulty)
-	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = prof.Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -362,7 +366,20 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	in.Softcore = !f.hardcore.Load()
 	in.Walking = f.walking.Load()
-	in.Staged = f.staged.Load() && f.e.Tune.Boss.Behaviour != 0
+	if f.Staged() {
+		// a live boss run: the same ladder, with the encounter row's leave line (stagedTune) in place of the field line
+		in.Staged = true
+		in.Tune = f.stagedTune(in.Tune)
+		line := int(f.stagedLine.Load())
+		if fin := int(f.stagedFinish.Load()); fin > 0 && pct(p.Life, p.MaxLife) >= line {
+			for _, h := range hs {
+				if h.Boss && h.LifePct < fin {
+					in.BossFinish = true // the row's finish-the-boss rule (boss.bossNearlyDead): no portal-early trip
+					break
+				}
+			}
+		}
+	}
 	in.Quest = f.questCrowd.Load()
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(t.CrowdAdjacent))
 	in.Arrival = f.arrivalCrowd(p, hs)
@@ -380,12 +397,12 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
+	if snap.Inventory != nil && !f.portalBackedOff() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	if t.LeaveTime != 0 {
-		in.LeaveNeedSec = f.safetyRule(prof).leaveNeedSec()
-		in.LeaveLossPerSec = f.lifeLossRate(p, now, f.safetyRule(prof).leaveMinSpanOf())
+		in.LeaveNeedSec = prof.Safety.leaveNeedSec()
+		in.LeaveLossPerSec = f.lifeLossRate(p, now, prof.Safety.leaveMinSpanOf())
 		in.Hostile = len(hs) > 0
 	}
 	a := leaveTimeDecide(in, Decide(in))
@@ -412,21 +429,20 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(emitter, why, in)
 	}
-	f.noteDecision(emitter, in, a)
 	if a != SafetyNone {
+		f.noteDecision(emitter, in, a, snap, "")
 		return a
-	}
-	if b := f.mercDownLeave(snap, in); b != SafetyNone {
-		return b
 	}
 	// Amplify Damage / Iron Maiden on us: drink early, or leave when nothing is left to drink
 	if in.InFight && CurseRetreat(p, t.CurseRetreatPct) {
 		switch {
 		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
 			f.noteDrinkWhy(DrinkLife, "curse-retreat", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkLife, snap, "curse-retreat")
 			return DrinkLife
 		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
 			f.noteDrinkWhy(DrinkRejuv, "curse-retreat", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkRejuv, snap, "curse-retreat")
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && in.HasPortal:
 			// card leavetime: the cast goes through the guard and its one waiver; exposed, the fight goes on (a pack potion
@@ -434,6 +450,7 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 			if t.LeaveTime != 0 && in.exposedCast() {
 				break
 			}
+			f.noteDecision(emitter, in, TownPortal, snap, "curse-retreat")
 			return TownPortal
 		}
 	}
@@ -446,9 +463,11 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 		}
 		if d.Drink == resource.PotionMana {
 			f.noteDrinkWhy(DrinkMana, "potion-policy", DrinkSrcRunner)
+			f.noteDecision(emitter, in, DrinkMana, snap, "potion-policy")
 			return DrinkMana
 		}
 	}
+	f.noteDecision(emitter, in, SafetyNone, snap, "")
 	return SafetyNone
 }
 
@@ -538,38 +557,20 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	return nil
 }
 
-// SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
-// boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
-func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+// SetStaged says a boss run with its staging portal is live and gives the encounter row's chicken line (percent); 0 says no boss
+// run is live. The survival ladder stays on either way and reads the line (card stagedladder); it is also the switch of the
+// retreat line (SetStagedYield).
+func (f *Fighter) SetStaged(chickenPct int) { f.stagedLine.Store(int32(chickenPct)) }
 
-// SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the profile's
-// safety rule is then read through SafetyRule.ForMode. Rows without a modes.hardcore block are unchanged.
+// SetStagedFinish gives the row's noRetreatBossPct for the live boss run (0: none, and after the run).
+func (f *Fighter) SetStagedFinish(bossPct int) { f.stagedFinish.Store(int32(bossPct)) }
+
+// SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the hardcore exit
+// rule and the staged chicken line read it.
 func (f *Fighter) SetHardcore(on bool) { f.hardcore.Store(on) }
 
 // Hardcore reports the mode last given to SetHardcore (false until then).
 func (f *Fighter) Hardcore() bool { return f != nil && f.hardcore.Load() }
-
-// bandTune applies the level and difficulty row of the bandhealth table (card bandhealth). An unknown level or
-// difficulty keeps the tuning as it is and logs the named error once.
-func (f *Fighter) bandTune(t env.CombatTuning, clvl int, diff d2.Difficulty) env.CombatTuning {
-	out, err := BandedTuning(t, clvl, diff)
-	if err != nil && f.bandErrLogged.CompareAndSwap(false, true) {
-		f.log().Warn("bandhealth: keeping the combat knobs", "err", err)
-	}
-	return out
-}
-
-// safetyRule is the profile's safety rule for the hero's mode. A broken hardcore block cannot happen after load
-// (validateSafety runs ForMode at load); if it does the plain rule stays.
-func (f *Fighter) safetyRule(p *Profile) *SafetyRule {
-	if !f.hardcore.Load() {
-		return p.Safety
-	}
-	if r, err := p.Safety.ForMode("hardcore"); err == nil {
-		return r
-	}
-	return p.Safety
-}
 
 // SetBoard says a board boss run owns the fight (set by the runner around the boss script, docs/journal.md "Path"): a boss
 // kill logged while it is set carries path=board, otherwise path=leveler (the leveler's plain clear met the boss).
@@ -583,12 +584,27 @@ func (f *Fighter) killPath() string {
 	return "leveler"
 }
 
-// SetMercWatch switches the merc-down leave rule (mercDownLeave) on or off; a boss script with MercWatchOff turns it off for
-// its run (card mercchores).
-func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
+// SetMercWatch is a no-op since card mercchurn removed the merc-down leave rule (a dead merc no longer changes the crowd
+// rule); the caller in cmd/d2bot/boss.go goes with it (request to the bot lane).
+func (f *Fighter) SetMercWatch(on bool) {}
 
 // Staged reports SetStaged.
-func (f *Fighter) Staged() bool { return f.staged.Load() }
+func (f *Fighter) Staged() bool { return f.stagedLine.Load() > 0 && f.e.Tune.Boss.Behaviour != 0 }
+
+// stagedTune is t with the live boss run's chicken line (SetStaged): the row line replaces the field line, Hell included (owner,
+// review question 6), and hardcore keeps the higher of the row and its mode line. t unchanged when no boss run is live.
+func (f *Fighter) stagedTune(t env.CombatTuning) env.CombatTuning {
+	line := int(f.stagedLine.Load())
+	if line <= 0 || f.e.Tune.Boss.Behaviour == 0 {
+		return t
+	}
+	if f.hardcore.Load() {
+		t.ChickenPct, t.ChickenHellPct = max(t.ChickenPct, line), max(t.ChickenHellPct, line)
+	} else {
+		t.ChickenPct, t.ChickenHellPct = line, line
+	}
+	return t
+}
 
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {

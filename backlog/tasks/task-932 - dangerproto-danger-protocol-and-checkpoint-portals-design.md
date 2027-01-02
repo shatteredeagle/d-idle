@@ -15,7 +15,7 @@ priority: medium
 ordinal: 434000
 card: "dangerproto"
 owns:
-  - "docs/design/danger-protocol-2026-11-25.md"
+  - "docs/design/danger-protocol.md"
 exclusive: []
 contracts: []
 result: "design doc written from code and the SME answer; not verified live (latency measurement left as a checklist)"

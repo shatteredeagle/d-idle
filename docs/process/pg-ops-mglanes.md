@@ -2,6 +2,8 @@
 
 > status: current, rolled out 2026-11-21 (warn-only for one day, then enforced). Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` section 4.5; owner decisions Q5 and Q9 of ADR 0027. The code lives in the private ops repo (builder lane wrapper and the builder status tool); this page describes it by role, with the numbers an agent needs.
 
+> Note 2027-01-02 (owner, Orrery pilot, docs/decisions.md): until the Orrery cutover `labrun` is the fallback; the destination is `lab submit`. The `labrun` and `tools/labmac.sh` commands below are the labrun-era form.
+
 ## What an agent sees
 
 | rule | value | what happens over it |

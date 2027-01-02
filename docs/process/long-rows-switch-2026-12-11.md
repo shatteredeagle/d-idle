@@ -2,6 +2,8 @@
 
 > status: proposal, switch built but OFF (card TASK-67500). Context: [paladin-recert-plan-2026-12-11.md](paladin-recert-plan-2026-12-11.md) section on the 510 versus 600 to 900 minute blocker.
 
+> Superseded in part 2027-01-01 (owner, q2): there is no night window, so option 1 and the ANDY_I_HAVE_OWNER_GO switch are moot; the 600 wall-minute row cap still needs an owner statement. Code guards in andyrecert.sh stay until the guard card lands.
+
 ## Where the limits live (V: read in the tree)
 - 08:30 end: `tools/provingground/andyrecert.sh` `window_epochs` (`ANDY_WIN_END`, default 08:30; `ANDY_END_EPOCH` is the test override) and `run_one` kills a run at that epoch (`pt_timeout`, RUN.txt `ttl window end, not a try`). `tools/night.sh drain` sets the agentrun ttl to 08:35. `tools/linuxsoak-launch.sh` (soaks, not recert) refuses a soak ending after `SOAK_WIN_END` (08:30).
 - 600 minute row cap: `tools/provingground/scenarios/levelfresh.json` row `level.fresh-andariel-b-recert`, `budget.wall_min` 600 (with `virtual_min` 4000); the runner stops at `wall_min + 15` (`cmd/d2scenario/run.go`). Data only.

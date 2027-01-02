@@ -1,11 +1,11 @@
 ---
-status: accepted, amended by ADR 0020 (2026-11-19: item 6, the player spends every skill point)
+status: accepted, amended by ADR 0020 (2026-11-19: item 6, the player spends every skill point); item 6 amended 2026-11-19 by 0020 and again 2026-11-30 (skills never locked); item 3 amended by 0036; tally currency retired by 0046
 date: 2026-11-07
 decision-makers: user (popup answers on docs/research/fun-ideas.md, 2026-11-07)
 ---
 # 0018: d.idle's loop is the Expedition Ledger; Act 1 content is the Codex; carry-over is a Hall of Fame first
 
-> status: item 6 amended 2026-11-30 (user): skills are never locked by quests, bosses or finds (Skills.txt level and prerequisites only); the unlock events now gate the automation words for a skill, see docs/skill-unlocks.md.
+> status: item 6 amended 2026-11-30 (user): skills are never locked by quests, bosses or finds (Skills.txt level and prerequisites only); the unlock events now gate the automation words for a skill, see docs/skill-unlocks.md. Items 1 and 2 (tally credit, charters paid in tally only): tally retired by ADR 0046; charters open (ADR 0046 Parked: a gold price or drop them).
 
 Amends [ADR 0016](0016-automation-ladder.md) items 10, 15, 16 and 17 (fade, worth unit, pace, altar) and builds on [ADR 0017](0017-direction-fun-first-2026-11-07.md), whose direction decisions D1 to D5 stand. The design and its sources are in [research/fun-ideas.md](../research/fun-ideas.md) (sections 3 to 5, 9, 11 to 13).
 
@@ -38,6 +38,6 @@ ADR 0017 ranked work fun-first and asked for a design base. The direction review
 User popups, 2026-11-07. Source for the class facts: [research/class-early-game.md](../research/class-early-game.md) (veteran estimate, not measured).
 
 1. **World-generic first, class overlay second.** The loop's world layer is class-free: Corpsefire at the Den as the early goal, waypoint milestones, the Act 1 firsts, the tally events. Unlock schedules and must-stay-free lists, chore defaults (potion mix, repair, ammo, summon upkeep, aura and buff, town triggers), charm tiers, pacing by zone and first-skill tables are per-class data in `internal/plandata` / `internal/combat/classdata`, never Go literals (AGENTS.md build flexibility).
-2. **Default test class: Paladin.** The first friend session and the two-week playtest default to the Paladin; the Sorceress stays for engine tests. The first-run wizard lists the classes that have a normal30 leveling table (read from data), Paladin preselected; the friend picks.
+2. **Default test class: Paladin.** The first friend session and the two-week playtest default to the Paladin; the Sorceress stays for engine tests. The first-run wizard lists the classes that have a normal30 leveling table (read from data), Paladin preselected; the friend picks. (HISTORY, owner 2027-01-01, audit answer Q4.)
 
 Consequences: the Sorceress has no normal30 table (card sorcnormal30 builds it); per-class cards classunlocks, classchores, classcharm (amends TASK-135/136 notes), classpacing (measured early-game timing; feeds the return screen's recommended-level table in TASK-131), wizardclass and paladinsmoke (live smoke of the loop on a Paladin) carry the work. Every pacing number in the research doc stays a logged target until classpacing measures it.

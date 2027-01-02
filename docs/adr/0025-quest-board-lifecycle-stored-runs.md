@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; item 1 knob `quests.boardSM` and the dual-write removed 2026-11-29 (docs/questboard.md); item 6 knob name `quests.handinIdleMin` no longer exists (UNVERIFIED which key carries the 30 minutes); item 4 park-and-ask and item 10 Needs-you read through ADR 0034 and decisions.md 2027-01-01 Q22
 date: 2026-11-21
 decision-makers: user (popups, Fable review 2026-11-21, quest board)
 ---

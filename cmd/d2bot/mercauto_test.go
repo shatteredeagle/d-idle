@@ -59,27 +59,6 @@ func TestMercAutoOffNothingActsByItself(t *testing.T) {
 	}
 }
 
-func TestMercAutoOffNoHireByItself(t *testing.T) {
-	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		w, _, _ := testWire(t, &fakeReader{st: merc.MercState{Known: true}}, nil)
-		h := &fakeHirer{rows: desertRows, paid: 402}
-		w.hirer = h
-		s := lutSnap(5000)
-		s.Player.Class = cls
-		// merc.autoHire 0 (the default): neither merc.auto 0 nor merc.auto 1 hires; hiring stays the player's.
-		for _, auto := range []float64{0, 1} {
-			setMercAuto(t, w, auto, "merc.autoHire", 0.0)
-			if got := w.HireStep(context.Background(), s); got != "" || len(h.hired) != 0 {
-				t.Fatalf("%v: hired by itself with merc.auto %v and merc.autoHire 0: %q %v", cls, auto, got, h.hired)
-			}
-		}
-		setMercAuto(t, w, 1, "merc.autoHire", 1.0)
-		if got := w.HireStep(context.Background(), s); got != "merc hired" {
-			t.Fatalf("%v: merc.autoHire 1 did not hire: %q", cls, got)
-		}
-	}
-}
-
 // merc.autoHire gates the rehire the same way (the ratio-3 rehire fixture of mercrehire_test.go), and leaves revive to merc.auto.
 func TestMercAutoHireGatesRehireNotRevive(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {

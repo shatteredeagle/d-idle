@@ -22,7 +22,7 @@ owns:
   - "internal/watch/vaultapi.go"
   - "internal/watch/web/vault.js"
   - "internal/watch/web/vault.json"
-  - "docs/design/bulk-identify-2026-11-18.md"
+  - "docs/design/bulk-identify.md"
   - "internal/loot/vault.go"
   - "cmd/d2bot/vaultkeep.go"
   - "internal/env/tuning_identify.go"

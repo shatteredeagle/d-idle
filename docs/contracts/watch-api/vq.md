@@ -13,7 +13,7 @@ parameter in the code is missing from it. Reply shapes a client may pin are the 
 
 ## Update status channel (contract 1.5)
 
-`GET /api/update/status` gains `channel` ("stable" or "rc", bundle updater only). Additive. The data directory is NOT
+`GET /api/update/status` gains `channel` ("stable" or "rc", bundle updater only; the rc value retires with the one-stable-channel release plan, owner 2027-01-02; UNVERIFIED whether code still emits rc). Additive. The data directory is NOT
 exposed (a home path must not leave the machine); see `docs/watch.md` ("Update status channel").
 
 ## Contract 1.6 (additive)

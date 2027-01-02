@@ -4,6 +4,8 @@
 
 You are the lead of the ui lane. Work in this lane's worktree and start the session at its root (from a subdirectory this file does not load).
 
+Knob freeze (owner 2027-01-02, AGENTS.md Doc rules, docs/decisions.md section 2027-01-02): no new knob, profile override or threshold in this lane unless the same change deletes at least one; the card result gives the count before and after.
+
 ## What this lane owns
 - The paths whose lane is `ui` in `tools/lanes/lanes.tsv` (longest prefix wins). `python3 -I tools/lanes/check.py --list ui` prints every file; it is long, pipe it to `head`.
 - Dart and Flutter live under `ui/` and nowhere else (ADR 0038). The Go module does not change for the UI.

@@ -96,7 +96,9 @@ func (r *Runner) tripVerdict(s *d2.Snapshot) resource.Trip {
 			trip = resource.Trip{Go: true, Method: resource.ByWalk, Reason: "empty quiver, ammo affordable"}
 		}
 	}
-	return r.askTrip(s, in, rt, trip)
+	trip = r.askTrip(s, in, rt, trip)
+	r.noteTripVerdict(in, trip)
+	return trip
 }
 
 // askTrip is point t1.town.trigger (docs/t0-slice.md): the policy's verdict is the answer until the ladder (when on)
@@ -429,18 +431,14 @@ func (m *mercState) observe(mc d2.Merc, inTown bool, now time.Time) bool {
 	return m.known
 }
 
-// mercWanted says what the merc chore would do now: "hire", "revive" or "" (nothing). Pure apart from the clock; with the
+// mercWanted says what the merc chore would do now: "hire" or "" (nothing). Pure apart from the clock; with the
 // ladder installed the legacy verdict is put to point t2.mercenary (askMerc) after the merc lock is released.
 func (r *Runner) mercWanted(s *d2.Snapshot) string {
 	what := r.mercLegacy(s)
 	if what == "" {
 		return ""
 	}
-	merc := "none"
-	if what == "revive" {
-		merc = "dead"
-	}
-	if !r.askMerc(s, merc) {
+	if !r.askMerc(s) {
 		return ""
 	}
 	return what
@@ -477,15 +475,15 @@ func (r *Runner) mercLegacy(s *d2.Snapshot) string {
 // askMerc is point t2.mercenary (docs/t0-slice.md), asked only where the legacy gate already says hire or revive: the
 // gate is the answer until the ladder, when installed, learns a rule; a learned wait postpones the action (the chore
 // asks again after its retry pause), a learned hire never creates one the gold or the town does not allow. merc is the
-// key's state: none (never seen) or dead.
-func (r *Runner) askMerc(s *d2.Snapshot, merc string) bool {
+// key's state: none (never seen).
+func (r *Runner) askMerc(s *d2.Snapshot) bool {
 	l := ladder.Active()
 	if l == nil {
 		return true
 	}
 	in := r.resInput(s)
 	kit := ladder.KitFor(in.HasTP, in.Belt.HP+in.Belt.RV+in.Belt.PackHP+in.Belt.PackRV)
-	hire, err := l.MercHire(ladder.HeroFrom(s.Player), merc, kit, true)
+	hire, err := l.MercHire(ladder.HeroFrom(s.Player), "none", kit, true)
 	if err != nil {
 		l.Fault(err)
 		return true

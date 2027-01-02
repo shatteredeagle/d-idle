@@ -135,7 +135,7 @@ type Settings struct {
 	Rev    int  `json:"rev,omitempty"`
 	// Auto is the one Auto-spend switch (nil in a file written before the merge: AutoOn then reads the old pair).
 	Auto *bool `json:"autoSpend,omitempty"`
-	// Free Akara respec (docs/design/respec-2026-11-30.md section 3; the game's quest flag is read, never written).
+	// Free Akara respec (docs/design/respec-free-akara.md section 3; the game's quest flag is read, never written).
 	// ActiveTable is the respec target table the hero follows after the reset ("" = the locked or configured source);
 	// FreeRespecs maps a difficulty to "done" or "missed" (absent = unused); RespecIntent is written before the first
 	// click and cleared when the spend phase starts, so a crash resumes. Respecs above stays the PAID gold counter and
@@ -298,19 +298,6 @@ func (s *Store) SetAutoSpend(on bool, rev int, now time.Time) (out Settings, cha
 		err = ErrStale
 	}
 	return out, changed, err
-}
-
-// ClearBuild is what a paid respec does (the respec card calls it after the game took the refund): the build and the
-// lock go, the hero's respec count goes up by one.
-func (s *Store) ClearBuild(now time.Time) error {
-	_, err := s.update(func(c *Settings) bool {
-		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = "", false, 0, time.Time{}, now, ""
-		c.Plan, c.PlanAtLevel = "", 0
-		c.ActiveTable, c.RespecIntent = "", nil // FreeRespecs stays: the game's token of that difficulty is spent
-		c.Respecs++
-		return true
-	})
-	return err
 }
 
 // safeName keeps a hero name usable as a file stem; anything else gives "".

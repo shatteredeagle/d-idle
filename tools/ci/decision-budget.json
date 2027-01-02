@@ -1,0 +1,257 @@
+{
+ "D": {
+  "groups": {
+   "boss": {
+    "boolean": 55,
+    "exclude": [],
+    "files": 2,
+    "globs": [
+     "internal/boss/encounters.json",
+     "internal/boss/scriptlines.json"
+    ],
+    "leaves": 365,
+    "numeric": 310
+   },
+   "classdata_other": {
+    "boolean": 10,
+    "exclude": [
+     "internal/combat/classdata/profiles.json"
+    ],
+    "files": 6,
+    "globs": [
+     "internal/combat/classdata/*.json"
+    ],
+    "leaves": 198,
+    "numeric": 188
+   },
+   "classdata_profiles": {
+    "boolean": 47,
+    "exclude": [],
+    "files": 1,
+    "globs": [
+     "internal/combat/classdata/profiles.json"
+    ],
+    "leaves": 727,
+    "numeric": 680
+   },
+   "decide": {
+    "boolean": 48,
+    "exclude": [],
+    "files": 7,
+    "globs": [
+     "internal/decide/*.json"
+    ],
+    "leaves": 293,
+    "numeric": 245
+   },
+   "diffready": {
+    "boolean": 4,
+    "exclude": [],
+    "files": 1,
+    "globs": [
+     "internal/diffready/*.json"
+    ],
+    "leaves": 58,
+    "numeric": 54
+   },
+   "loadout": {
+    "boolean": 0,
+    "exclude": [],
+    "files": 4,
+    "globs": [
+     "data/loadout/*.json"
+    ],
+    "leaves": 52,
+    "numeric": 52
+   },
+   "modevars": {
+    "boolean": 0,
+    "exclude": [],
+    "files": 1,
+    "globs": [
+     "data/modevars/*.json"
+    ],
+    "leaves": 12,
+    "numeric": 12
+   },
+   "plandata": {
+    "boolean": 12,
+    "exclude": [],
+    "files": 5,
+    "globs": [
+     "internal/plandata/actgates.json",
+     "internal/plandata/admission.json",
+     "internal/plandata/farm-runs.json",
+     "internal/plandata/povertyfarm.json",
+     "internal/plandata/runs.json"
+    ],
+    "leaves": 424,
+    "numeric": 412
+   },
+   "questboard": {
+    "boolean": 0,
+    "exclude": [],
+    "files": 3,
+    "globs": [
+     "data/questboard/readiness.json",
+     "data/questboard/refusal.json",
+     "data/questboard/resume.json"
+    ],
+    "leaves": 29,
+    "numeric": 29
+   },
+   "survival": {
+    "boolean": 1,
+    "exclude": [],
+    "files": 1,
+    "globs": [
+     "internal/survival/params.json"
+    ],
+    "leaves": 64,
+    "numeric": 63
+   },
+   "town_supplypolicy": {
+    "boolean": 1,
+    "exclude": [],
+    "files": 1,
+    "globs": [
+     "internal/town/supplypolicy.json"
+    ],
+    "leaves": 9,
+    "numeric": 8
+   }
+  },
+  "rule": "numeric plus boolean leaves of the listed files, keys source/note/evidence* skipped",
+  "total": 2231
+ },
+ "K": {
+  "count": 551,
+  "pattern": "^\\|\\s*([a-z][A-Za-z0-9]*\\.[A-Za-z0-9_.]+)\\s*\\|",
+  "rule": "distinct keys of KNOB_ROW rows between the knobdump markers of docs/knobs.md"
+ },
+ "L": {
+  "arm_default_pins": 531,
+  "arm_overrides": 1487,
+  "by_design": 18,
+  "dark": 13,
+  "ledger_rows": 31,
+  "rule": "status dark or by_design in data/darklaunch/*.json; arm_default_pins = scalar knob overrides in arm and scenario JSON whose value equals the docs/knobs.md default (arm_overrides is all of them, info only)",
+  "total": 562
+ },
+ "S": {
+  "literals": {
+   "globs": "internal/<package>/*.go, tests excluded",
+   "packages": {
+    "boss": 125,
+    "bot": 268,
+    "combat": 239,
+    "leveler": 81,
+    "loot": 38,
+    "nav": 161,
+    "resource": 58,
+    "town": 95
+   },
+   "regex": "^\\s*(?:const\\s+)?[A-Za-z_]\\w*\\s*:?=\\s*-?\\d",
+   "total": 1065
+  },
+  "sites": [
+   {
+    "count": 18,
+    "globs": [
+     "internal/**/*.go",
+     "cmd/**/*.go"
+    ],
+    "name": "bot_decides_gear_calls",
+    "note": "call sites of the gate and of its wrapper botGear() in internal/town (20 in review M5; the bare BotDecidesGear() call gives 9 because town wraps it); the dot and the skipped func lines exclude the definitions",
+    "regex": "\\.(?:BotDecidesGear|botGear)\\(\\)"
+   },
+   {
+    "count": 23,
+    "globs": [
+     "internal/**/*.go",
+     "cmd/**/*.go"
+    ],
+    "name": "board_legacy_calls",
+    "note": "",
+    "regex": "\\bboardLegacy\\(\\)"
+   },
+   {
+    "count": 20,
+    "globs": [
+     "internal/combat/*.go"
+    ],
+    "name": "combat_abandon_chicken_portal_returns",
+    "note": "emit sites of the leave verdicts",
+    "regex": "\\breturn\\s+(?:TownPortal|Chicken|CrowdAbandon|CrowdRetreat)\\b"
+   },
+   {
+    "count": 22,
+    "globs": [
+     "internal/combat/*.go"
+    ],
+    "name": "combat_drink_returns",
+    "note": "emit sites of the drink verdicts",
+    "regex": "\\breturn\\s+(?:DrinkLife|DrinkMana|DrinkRejuv)\\b"
+   },
+   {
+    "count": 33,
+    "globs": [
+     "internal/**/*.go",
+     "cmd/**/*.go"
+    ],
+    "name": "drink_line_references",
+    "note": "named threshold: the drink line",
+    "regex": "\\bDrinkLifePct\\b"
+   },
+   {
+    "count": 20,
+    "globs": [
+     "internal/bot/*.go",
+     "internal/resource/*.go"
+    ],
+    "name": "gold_basis_stashgold_refs",
+    "note": "where purse plus stash is derived (review M2 section 6, six bases)",
+    "regex": "\\bStashGold\\b"
+   },
+   {
+    "count": 36,
+    "globs": [
+     "internal/**/*.go"
+    ],
+    "name": "healing_count_derivations",
+    "note": "healing-count derivations (review M2: one counter wanted)",
+    "regex": "\\bbeltAndInv\\(|\\.Healing\\(\\)|\\bhealingOf\\("
+   },
+   {
+    "count": 18,
+    "globs": [
+     "internal/merc/*.go",
+     "cmd/d2bot/*.go"
+    ],
+    "name": "merc_revive_bar_refs",
+    "note": "merc revive bars",
+    "regex": "\\b(?:ReviveReserve\\w*|RevivePursePct)\\b"
+   },
+   {
+    "count": 6,
+    "globs": [
+     "internal/**/*.go",
+     "cmd/**/*.go"
+    ],
+    "name": "select_build_calls",
+    "note": "",
+    "regex": "\\bSelectBuild\\("
+   },
+   {
+    "count": 29,
+    "globs": [
+     "internal/bot/*.go"
+    ],
+    "name": "to_town_calls_bot",
+    "note": "Town.ToTown call sites incl. method values (29 in review M2). A regex with a paren after ToTown( finds only 17, because 12 sites pass the method as a value (r.do(..., r.d.Town.ToTown)); comments are stripped",
+    "regex": "\\bTown\\.ToTown\\b"
+   }
+  ]
+ },
+ "version": 1
+}

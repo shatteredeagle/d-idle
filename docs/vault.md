@@ -1,6 +1,6 @@
 # Ethereal Vault store (internal/vault) and its file formats
 
-> status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold shop and the main-tab filter; the item-count capacity, the count-at-capacity reveal and the ETHER capacity steps described below are replaced. Current rules: [docs/contracts/vault-tabs.md](contracts/vault-tabs.md), design [docs/design/vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md). Until `loot.vaultTabs` is built and on, this page describes the running store.
+> status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold shop and the main-tab filter; the item-count capacity, the count-at-capacity reveal and the ETHER capacity steps described below are replaced. Current rules: [docs/contracts/vault-tabs.md](contracts/vault-tabs.md), design [docs/design/vault-tabs-design.md](design/vault-tabs-design.md). Until `loot.vaultTabs` is built and on, this page describes the running store.
 
 > status: the knob `loot.vault` was graduated 2026-11-28 (card ledexec): the vault is on by default wherever the backend has the vault verbs and never in a measured run (D2BOT_RUN). Read "loot.vault 1" below as the default.
 
@@ -65,7 +65,7 @@ Order: `Keep` (keepq) -> `BeginKeep` -> game create -> `CompleteKeep`. After a r
 
 ## Tabs: positions, unit records, the shelf (card tabstore, TASK-1204; knob `loot.vaultTabs` (0), dark)
 
-> status: STORE BUILT offline (V: `go test ./internal/vault`, `go test ./cmd/d2bot -run OpsVault`); nothing calls the new operations yet (placer: card tabplace, recorder: tabwire, API: tabapi, page: tabui). Not run live. Design: [design/vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md) sections 4 to 7.
+> status: STORE BUILT offline (V: `go test ./internal/vault`, `go test ./cmd/d2bot -run OpsVault`); nothing calls the new operations yet (placer: card tabplace, recorder: tabwire, API: tabapi, page: tabui). Not run live. Design: [design/vault-tabs-design.md](design/vault-tabs-design.md) sections 4 to 7.
 
 - **The knob.** `loot.vaultTabs` (default 0, `[dark-launch]`, row `data/darklaunch/loot.vaultTabs.json`) is read live through `Options.Tabs` (`vaultHome.setTabs` in `cmd/d2bot`, off with `D2BOT_RUN`). Off: the item-count vault exactly as before; `Move`, `Place`, `AddAt` with a position, `SetTab`, `OrderTabs` answer `ErrTabsOff`. Replay does NOT depend on the knob: a log written with tabs on reads the same with tabs off (positions kept in memory, count capacity and dedupe back for new adds).
 - **Position.** A record (`Rec.At`, `*vault.At`) is either `{tab, x, y, w, h}` on a grid tab (kind `main` or `plain`; an affinity tab is a plain tab with `aff` and `afftier`; `w`, `h` the footprint, stored so replay needs no game table) or `{tab, slot}` on a currency tab (any other kind: its currency id from `data/vault/tabs.json`, e.g. `gems`, `runes`; slot = the item's base code). Kinds are the ones `internal/vaultplace` reads, so a store tab converts to a placer tab through its JSON. `At == nil` is UNPLACED: the record is on the remove-only shelf ("Old vault"), `Filter{Tab: vault.ShelfTab}`, `Store.Unplaced()`. A position is vault-side only: not in the bytes, the hash, the create key or any compare.

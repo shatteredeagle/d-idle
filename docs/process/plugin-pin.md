@@ -1,5 +1,7 @@
 # Matt Pocock skills plugin: pin
 
+> status: current pin as of 2026-10-30; re-check before relying.
+
 Pinned (V, read from `~/.claude/plugins/installed_plugins.json` 2026-10-30): plugin `mattpocock-skills@claude-plugins-official`, version **1.3.1**, gitCommitSha `49dd158d1076134a641b33efb035946536778336`, installed 2026-10-30, scope user, cache `~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1` (read-only for agents). Review of the plugin: `matt-pocock-skills-fit.md`.
 
 ## Why no settings edit was made
@@ -17,4 +19,4 @@ Findings from the Claude Code docs (code.claude.com plugins/install, loading, ma
 3. Alternative that touches nothing per marketplace: env `DISABLE_AUTOUPDATER=1` (turns off every auto-update, documented), in the `env` block of settings.json.
 4. Updating later is deliberate: review the CHANGELOG diff, then `claude plugin update mattpocock-skills@claude-plugins-official`, and record the new version and sha here.
 
-Anything the user-run skills write into this repo is reviewed like any other change; a version bump changes skill text, so re-read `docs/process/matt-pocock-skills-fit.md` sections 2 and 6 first.
+Anything the user-run skills write into this repo is reviewed like any other change; a version bump changes skill text, so re-read `docs/archive/process/matt-pocock-skills-fit.md` sections 2 and 6 first.

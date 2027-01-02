@@ -15,7 +15,7 @@ priority: medium
 ordinal: 324000
 card: "bulkid-design"
 owns:
-  - "docs/design/bulk-identify-2026-11-18.md"
+  - "docs/design/bulk-identify.md"
 exclusive: []
 contracts: []
 result: "Design doc docs/design/bulk-identify-2026-11-18.md: flow, identify.* knobs, filter table, Cain trip, UI, slices B1-B5, live drill. Docs only, not run live."

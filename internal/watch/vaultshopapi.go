@@ -9,7 +9,7 @@ import (
 	"d2lod-bot/internal/vaultkeep"
 )
 
-// The vault tab shop on the page's API (card tabshop, docs/design/vault-tabs-2026-11-28.md section 9.3; ADR 0029 amended
+// The vault tab shop on the page's API (card tabshop, docs/design/vault-tabs-design.md section 9.3; ADR 0029 amended
 // 2026-11-28). GET /api/vault/shop lists the offers with their prices from data/vault/tabs.json (only {locked:true}
 // before the reveal ladder row vaultshop opens); POST /api/vault/shop {buy, tab?, currency?, key, confirm?, price?}
 // places one order paid from the STASH gold, on the answer listener's gate. The key makes the POST idempotent: the same

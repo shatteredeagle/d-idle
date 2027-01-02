@@ -286,7 +286,6 @@ func (f *Fighter) KeepSummons(ctx context.Context) (int, error) {
 			if snap, err = f.read(ctx); err != nil {
 				return casts, err
 			}
-			p = snap.Player
 		}
 		if done, err := f.castSummon(ctx, snap, nd, sp, corpse); err != nil {
 			return casts, err

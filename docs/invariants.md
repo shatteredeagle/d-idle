@@ -41,6 +41,8 @@
 Not yet rows (need the reflex lane, P3): safety latency (verdict to potion) and cancellation latency.
 
 ## Hard counters (card autorevert1)
+A run that kills the boss but trips a Hard invariant is RED, is read as a bot defect and does not count toward G1 (owner popup 2026-12-24 13:23 kept the potion-not-drunk invariant as is; accepted audit recommendation Q19, docs/decisions.md section 2027-01-01).
+
 Rows with `Hard: true` (potion-not-drunk, life-zero-alive, refusal-storm, xp-frozen, mode-no-exit, corpse-unresolved, no-combat-profile, build-drift, call-stall) are what the flip watcher reverts on. `GET /api/explain` and `d2bot ops status --why` carry `invariants`: per row `name`, `hard`, `count` (lifetime of the process), `since` (first tick of this process, so a restart shows as a new since), `first`, `last`. V: `go test -run InvariantCounters ./internal/bot`. Tool and rule: docs/process/dark-launch.md.
 
 ## Oracle use

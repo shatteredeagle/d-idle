@@ -1,7 +1,7 @@
 ---
 id: TASK-21700
 title: 'hcarena: hardcore Andariel arena row, trigger.mode hardcore writes the operator field, A/A seeds registered'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'
@@ -36,7 +36,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "merge c6573fee55 on origin/main changed files under the card owns (git diff --name-only c6573fee55^1 c6573fee55); drift.py code D before; board-drift-1229d"
-result: "merged, not verified live: open box needs a live or lab run (Live: hardcore character created through the OOG flow, flag read back, A/A cell run in the night window (lab s); closed by board-drift-1229d after a git check of the merge. Earlier result: DEFERRED (owner 2026-12-20): hardcore is outside the Act 1 earned-run priorities; reopen after Act 1 is green for all classes. Merged, never run live."
+result: "Deferred by the owner 2026-12-20 (verify walk-through); the board-drift-1229d bulk commit moved it back to Verify in error. Not verified live."
 partial: true
 partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---

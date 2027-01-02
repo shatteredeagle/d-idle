@@ -1,6 +1,8 @@
 # Putting 0.1.5 on the Neo for the update drill (owner steps)
 
-> status: PROCESS, companion to [update-drill-neo.md](update-drill-neo.md) (its "Before you start" step 1). Docs only; nothing here was run on a Neo.
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; pinned to 0.1.5; the current drill page is docs/process/update-drill-neo.md.
+
+> status: drill DONE 2026-12-11, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md); the page stays as the repeatable procedure; release-state facts below are as of 2026-12-10. Original status: PROCESS, companion to [update-drill-neo.md](update-drill-neo.md) (its "Before you start" step 1). Docs only; nothing here was run on a Neo.
 > Tags: V = read in the repo or from `gh release view` (read-only, 2026-12-10), U = not verified on a Neo.
 
 ## What the facts say

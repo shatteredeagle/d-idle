@@ -174,13 +174,6 @@ func (c *Conn) Name() string { return c.name }
 // Done is closed when the connection ends.
 func (c *Conn) Done() <-chan struct{} { return c.done }
 
-// Err is why the connection ended (nil while open or after Close).
-func (c *Conn) Err() error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.err
-}
-
 func (c *Conn) Close() error {
 	c.closing.Do(func() { close(c.done) })
 	return c.rwc.Close()
@@ -305,12 +298,6 @@ func (c *Conn) NameOwner(ctx context.Context, name string) (string, error) {
 func (c *Conn) Export(path ObjectPath, ifaces ...*Iface) {
 	c.mu.Lock()
 	c.objects[path] = ifaces
-	c.mu.Unlock()
-}
-
-func (c *Conn) Unexport(path ObjectPath) {
-	c.mu.Lock()
-	delete(c.objects, path)
 	c.mu.Unlock()
 }
 

@@ -1,5 +1,7 @@
 # Round 4: deploy readiness of main for the 06:30 EST canary autodeploy (2026-11-28)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; the 2026-11-28 deploy verdict.
+
 **VERDICT: GO** for code tree `6e37fec73` (candidate head `cb6cbe67a`), deployed over `42bd6d967`. Conditional: see line 4.
 1. Nothing found that can wipe or corrupt the Doofer save, kill the hero by a new code path with certainty, or crash-loop the bot. No blocker.
 2. The save repair cannot fire on this deploy: the canary has no `savebackups/` folder yet (V, listed in the container), and repair needs a valid backup. The first start only begins writing backups.

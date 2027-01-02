@@ -2,6 +2,8 @@
 
 > status: proposal. Script `tools/lab-mac-runner-launchd.sh` and its offline test exist; nothing has run on the lab Mac. Context: `docs/process/lab-mac-runner.md` ("What actually runs today", section 3.4).
 
+> status: superseded 2026-12-27 by ghmac-ui-mac-2026-12-27.md (applied as #30, 6a6cc669f3): job ui-mac runs on the hosted macos-15 runner again; this page is history and the upgrade path only.
+
 Tags. V: verified, with the source named (the coordinator's report of 2026-12-15 counts as "V, reported"; the author ran nothing on the Mac). U: unverified. Every macOS behaviour below is U unless marked V.
 
 ## Goal

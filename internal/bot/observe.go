@@ -388,13 +388,6 @@ func (r *Runner) gameEvent() *gameGone {
 	return r.ob.gone
 }
 
-// markProgress tells the watchdog the bot is getting somewhere.
-func (r *Runner) markProgress() {
-	r.obMu.Lock()
-	r.ob.bump(r.e.Clock.Now())
-	r.obMu.Unlock()
-}
-
 // armWatchdog is kept as the per-action hook: it only records disarm times for the diagnostics.
 func (r *Runner) armWatchdog(on bool) {}
 

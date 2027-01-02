@@ -1,6 +1,6 @@
 # Lane queue plan: a ui-only class and a per-lane red hold
 
-> status: plan, implemented in the private ops repo behind a flag that is OFF (card laneq, TASK-74488; ops branch `agent/laneq-ops`, activation recipe `docs/process/laneq-activation.md` there). The card's entry criteria are NOT met on 2026-12-24 (the ui pilot record says go, the ui job has been green for two weeks, the owner promoted it to a required check): the flag stays off until they are. Lanes: [ADR 0044](../adr/0044-lanes-first-revision.md), manifest `tools/lanes/lanes.tsv`.
+> status: plan; the red hold chosen 2026-12-27 is class-scoped (option B); this lane-scoped plan is the earlier design (UNVERIFIED which is deployed). Implemented in the private ops repo behind a flag that is OFF (card laneq, TASK-74488; ops branch `agent/laneq-ops`, activation recipe `docs/process/laneq-activation.md` there). The card's entry criteria are NOT met on 2026-12-24 (the ui pilot record says go, the ui job has been green for two weeks, the owner promoted it to a required check): the flag stays off until they are. Lanes: [ADR 0044](../adr/0044-lanes-first-revision.md), manifest `tools/lanes/lanes.tsv`.
 
 ## Why
 The merge queue is serial and a red main holds every entry. With lanes a red ui job should not hold a bot merge, and a ui-only branch should run the ui gate instead of the whole-repo Go gates. Both changes are in the ops repo (`tools/merge_classify.py`, `tools/mergeq.py`, `tools/merge.sh`); this repo only carries the plan.

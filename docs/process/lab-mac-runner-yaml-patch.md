@@ -2,6 +2,8 @@
 
 > status: ready for the owner to apply. Verified offline on a scratch copy (see "Checks run"); not applied anywhere. Design and threat model: `docs/process/lab-mac-runner.md` (card runnerdoc).
 
+> status: superseded 2026-12-27 by ghmac-ui-mac-2026-12-27.md (applied as #30, 6a6cc669f3): job ui-mac runs on the hosted macos-15 runner again; this page is history and the upgrade path only.
+
 `.github/workflows/*.yml` is applied by the owner only. This file is the exact text. The patch touches job `ui-mac` of `.github/workflows/didle-release.yml` and nothing else: `runs-on` and one CocoaPods step. `timeout-minutes: 45`, `continue-on-error: true`, `permissions: contents: read`, the `if:` line and every other line stay. `ffmpeg-mac` stays on `macos-15`, and so do `ui-linux`, `mac`, `mac-sign` and every other job: only `ui-mac` holds no secret and has no dependent job, so only it may name the lab Mac.
 
 ## Order

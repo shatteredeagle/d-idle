@@ -25,8 +25,8 @@ A lane session (`claude -n lane-<lane>`) or the coordinator session runs interac
 2. Rate limit: at most `LANESUP_MAX_RESTARTS` (3) restarts per rolling hour. The next one is refused, the loop stops, and the reason is written to the handoff. Every launch appends one dated line `supervisor(<lane>): ...` to the handoff.
 3. Permission mode: the script never sets or widens it and never adds `--dangerously-skip-permissions`. The owner passes flags in `CLAUDE_ARGS` (whitespace separated, default empty) when starting the supervisor. A respawned session has nobody to answer a permission prompt, so choose the mode once; a mode that prompts will sit at the prompt until you attach.
 4. A tick cannot start it (a capped session cannot tick). The owner starts the supervisor once per session; after that the loop keeps it alive. The coordinator's boot prompt recreates the tick and weekly crons, which die with the old session.
-6. Reset: `supervise.sh reset <lane>` clears the launch counter and a stale pid, stop or restart file, refuses while the loop is alive, and logs a handoff line. The rate-limit STOPPED line names it. Use it after fixing the cause of repeated exits, then `start` again.
 5. Processes: the loop runs directly on the pane's or terminal's tty (no agentrun, no setsid), and so does claude: the loop starts it with an explicit `<&0` and signals only its own child pid (`/exit` through the multiplexer when there is one, then TERM, then KILL). Reason (V, 2026-12-16 trial): under `agentrun.sh` (setsid, stdin `/dev/null`) interactive claude exits at once with "stdin is not a terminal". Registry and `agentreap.sh` do not cover claude any more; stop and the time cap use the child pid. No pkill, killall or kill of foreign pids.
+6. Reset: `supervise.sh reset <lane>` clears the launch counter and a stale pid, stop or restart file, refuses while the loop is alive, and logs a handoff line. The rate-limit STOPPED line names it. Use it after fixing the cause of repeated exits, then `start` again.
 
 ## Lane labels (card lanetag)
 The owner's d.idle column and sidebar read two terminal labels: `lane.card` (the card the lane works on) and `lane.waiting` (what it waits on, free text). The lane lead sets them, nobody else:
@@ -64,7 +64,7 @@ tools/lanes/supervise.sh start --dry-run ops   # print the plan, change nothing
 Attach to look at a session with the multiplexer (workspace `lane-<lane>`). Tuning variables are listed in the script header; all are optional.
 
 ## After a worker-host reboot (runbook)
-There is no `tools/lanes/bootstrap.sh`; the steps are these, from a fresh worktree, never from the long-lived main checkout (it goes stale):
+Use `tools/lanes/bootstrap.sh` first (docs/process/reboot-runbook.md). The manual steps below are the fallback, from a fresh worktree, never from the long-lived main checkout (it goes stale):
 1. `git fetch origin && git worktree add <wt-base>/<name> -b agent/<name> origin/main`, then work and run the scripts from there.
 2. `LANESUP_APP_BIN` must be set. Sources, first hit wins: the process environment (the d2-lanewatch unit sets it in its `Environment=`), the tree's `local.env`, the coordinator checkout's `local.env` (`supervise.sh` reads that one too, because a fresh worktree has no gitignored `local.env`). Put `LANESUP_APP_BIN=<app>` in `local.env` (template: `local.env.example`) so the post-reboot check stops warning.
 3. `LANESUP_APP_BIN=<app> tools/lanes/supervise.sh start --dry-run <lane>`, then `start <lane>` per lane.

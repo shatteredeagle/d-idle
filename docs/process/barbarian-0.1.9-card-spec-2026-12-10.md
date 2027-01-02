@@ -2,6 +2,8 @@
 
 > status: superseded in part 2026-12-27: G1 evidence is no longer invalidated automatically by a config-hash change; the impact note decides (docs/decisions.md 2026-12-20 line, amended 2026-12-27).
 
+> Superseded 2027-01-01 (Q4): the Barbarian skill order follows SoloLeveling; rows 78-81 and D4 are history.
+
 > status: spec, docs only, nothing run live, no data edited. One executable spec that merges five research notes: veteran rows [barb-level-plan-proposal](../research/barb-level-plan-proposal-2026-12-10.md) (VET), [barb-sololeveling-read](../research/barb-sololeveling-read-2026-12-10.md) (SOLO), [class-audit-barbarian](../research/class-audit-barbarian-2026-12-10.md) (AUDIT, cards BA1 to BA10), [neo-barb-stall](../research/neo-barb-stall-2026-12-10.md) (NEO), `levelplan-sources-2026-12-10.md` (LPS, on branch `agent/lpsources`, not yet on main, read there). Tags: **V** read or run in this checkout this session (file or command named), **S** taken from one of the five notes (named), **U** unverified. Classic 1.14d, no D2R facts.
 
 ## 0. Summary and five things the notes did not say

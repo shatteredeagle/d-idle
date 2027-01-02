@@ -2,7 +2,9 @@
 
 > status: written 18:30 EST 2026-12-10 for a fresh session or the watchdog copy. Distilled from the running log `~/.cache/tick/ready-queue.md` (RQ, outside the repo), `~/.cache/tick/status.sh`, today's memory files, `git log origin/main`, `tools/mergeq.sh list` and the four docs named below. Tags: V = read or run by me at 18:30 EST from the cited source; S = taken from RQ or another doc; U = not re-verified. Classic 1.14d only. Docs only; nothing run live.
 
-Sources: night runbook `docs/process/night-runbook-2026-12-10.md` (NR); `docs/process/didle-0.1.8-group1-status-2026-12-10.md` (G1S); `docs/process/cut-0.1.7-evidence-collection-2026-12-10.md` (ECOL); `docs/probes/held-integration-2026-12-10.md` (HELD). Memory = `~/.claude/memory/<file>.md`.
+> History (2026-12-10). Window text (ADR 0027 as first written; ADR 0037 item 3 moved it to 00:00 to 08:30 unlimited) is superseded 2027-01-01 (owner): the worker host is open all day.
+
+Sources: night runbook `docs/process/night-runbook.md` (NR); `docs/process/didle-0.1.8-group1-status-2026-12-10.md` (G1S); `docs/process/cut-0.1.7-evidence-collection-2026-12-10.md` (ECOL); `docs/probes/held-integration-2026-12-10.md` (HELD). Memory = `~/.claude/memory/<file>.md`.
 
 ## 1. The goal and the owner's standing rules
 

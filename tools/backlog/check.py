@@ -70,7 +70,7 @@ SERVES_FIXED = {"evidence", "infra", "bot-pilot", "upstream"}  # plus player:<ou
 # verify_by: one or two verification methods, docs/process/verify-methods.md section C. Stage 1: unknown values fail, a missing key only WARNs.
 VERIFY_BY_PLAIN = {"none", "unit-only", "scenario-new", "arm-assert", "live-arm", "soak", "ui", "ops-run", "hardware", "owner", "proven", "reopen", "unsure"}
 VERIFY_BY_ID = {"oracle", "scenario", "drill"}  # written <kind>:<id>; the id is only shape-checked in stage 1
-PLAY_PREFIXES = ("internal/bot", "internal/combat", "internal/nav", "internal/town", "internal/pickit", "internal/plan", "internal/game")  # live-checks-policy-2026-12-21.md
+PLAY_PREFIXES = ("internal/bot", "internal/combat", "internal/nav", "internal/town", "internal/pickit", "internal/plan", "internal/game")  # live-checks-policy.md
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 

@@ -1,6 +1,6 @@
 # Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222)
 
-> status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of [docs/design/combat-loadout-2026-11-28.md](../design/combat-loadout-2026-11-28.md) ("proven completely", demo build priority). Result: the demo build is NOT proven completely; no promotion rows were written (P2 not started). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/paladinproof/`), or in the repo data named; S = read in another doc; U = unverified.
+> status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of [docs/design/combat-loadout.md](../design/combat-loadout.md) ("proven completely", demo build priority). Result: the demo build is NOT proven completely; no promotion rows were written (P2 not started). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/paladinproof/`), or in the repo data named; S = read in another doc; U = unverified.
 
 ## 1. The build under proof (V, read from the data)
 

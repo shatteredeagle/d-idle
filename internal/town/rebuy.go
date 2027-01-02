@@ -605,7 +605,7 @@ func (t *Town) foundGear(s *d2.Snapshot) (slots []gearSlot, units []d2.Unit) {
 		weapon := g.slot == "rArm"
 		cur, filled := 0, slotFilled(s.Inventory, g.body)
 		if filled && weapon {
-			// Town owns the launcher (leveler.ChooseGear never swaps a worn bow): a better one of the same ammo family is worn.
+			// Town owns the launcher (leveler.ChooseGearFor never swaps a worn bow): a better one of the same ammo family is worn.
 			if u := t.launcherUpgrade(s, g); u != nil {
 				slots, units = append(slots, g), append(units, *u)
 			}

@@ -53,7 +53,7 @@ type Build struct {
 	// RespecPool is the data's post-respec allocation (documentation for a future respec flow; the planner ignores it).
 	RespecPool []SkillPts
 	// RespecSteps are the free-respec steps the data can act on (at most one per difficulty): only a step with a `to`
-	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-2026-11-30.md).
+	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-free-akara.md).
 	RespecSteps []RespecStep
 	// Class is the class this table is for (lower case; ParseBuild rejects a file without one).
 	Class string
@@ -65,9 +65,6 @@ type Build struct {
 	// Ammo is the ammunition path of the table's weapon line ("bow": arrows in a quiver, "javelin": a thrown stack,
 	// "" for none). Data, so a new launcher or thrown table gets its town restock without a Go change.
 	Ammo string
-	// LadderOnly names runewords the table's gear and stat targets assume that cannot be made offline (ladder-only in
-	// 1.14d, docs/points.md). They are tagged, not removed: the table is data the player may follow with other gear.
-	LadderOnly []string
 	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
 	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
 	Unproven bool
@@ -93,7 +90,6 @@ type rawBuild struct {
 	Combat      string   `json:"combat"`
 	Ammo        string   `json:"ammo"`
 	Hotkeys     []Hotkey `json:"hotkeys"`
-	LadderOnly  []string `json:"ladder_only"`
 	Unproven    bool     `json:"unproven"`
 	StartSkills []string `json:"start_skills"`
 	Rows        []struct {
@@ -142,7 +138,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven, StartSkills: rb.StartSkills}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, Unproven: rb.Unproven, StartSkills: rb.StartSkills}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
@@ -202,13 +198,10 @@ var buildFiles = map[string]string{
 	"barbarian_warcry_endgame90":       "build-barbarian_warcry_endgame90.json",
 }
 
-// tableMeta is the self-description a plandata build table may carry: Selector is its `--build` name, EndgameFor and
-// DefaultForClass name a class (audit S4). registerDataTables only fills what the Go maps below leave empty, so
-// no existing class changes its default or endgame table.
+// tableMeta is the self-description a plandata build table may carry: Selector is its `--build` name (audit S4).
+// registerDataTables only fills names the Go maps below leave empty.
 type tableMeta struct {
-	Selector        string `json:"selector"`
-	EndgameFor      string `json:"endgame_for"`
-	DefaultForClass string `json:"default_for_class"`
+	Selector string `json:"selector"`
 }
 
 func init() { registerDataTables(plandata.FS) }
@@ -231,12 +224,6 @@ func registerDataTables(fsys fs.FS) {
 			continue
 		}
 		buildFiles[m.Selector] = e.Name()
-		if c := strings.ToLower(m.EndgameFor); c != "" && endgameBuild[c] == "" {
-			endgameBuild[c] = m.Selector
-		}
-		if c := strings.ToLower(m.DefaultForClass); c != "" && defaultBuild[c] == "" && gear.DefaultBuild(c) == "" {
-			defaultBuild[c] = m.Selector
-		}
 	}
 }
 

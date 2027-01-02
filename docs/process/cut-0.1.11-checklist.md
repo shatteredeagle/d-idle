@@ -2,9 +2,13 @@
 
 > status: checklist, docs only (card rel0111prep, TASK-75967), written 2026-12-27 from origin/main `72405e3dbe`. Nothing here was tagged, pushed, published or dispatched; no workflow ran; the game was not touched. Tags: V = read or run in this session (source named), S = secondary (a doc or card), U = not checked. Last tag: `didle-v0.1.10` (2026-12-15, commit `adab1db810`). Method of the prior cuts: [cut-0.1.8-plan](cut-0.1.8-plan-2026-12-10.md), [cut-0.1.7-owner-checklist](cut-0.1.7-owner-checklist-2026-12-11.md); the mechanics are in [self-update-didle](../self-update-didle.md).
 
+> Q23 (owner 2027-01-02): DROP the rc channel; there is one stable channel. Release pages should say rc is being dropped; the plan card is with lane-ops, workflow changes are owner patch files. Until that lands, the rc text below describes today's release flow (decisions.md late-recorded 2026-12-27 line: option B, label "preview", wire value rc).
+
+> Superseded 2027-01-02 (rcdrop answers): 0.1.12 is the first stable release; waivers are per tag in `release.json`; a STALE or MISSING class blocks the release (no rc exemption); G6 and G8 are never waivable; only the owner tests. Rule 4's "does not block rc" and section 3's "rc only warns" are history for 0.1.11. ui-mac runs on the hosted macos-15 runner again since 2026-12-27, so the `labmac-1` and `DIDLE_UI_PACK` steps here are superseded (UNVERIFIED whether `DIDLE_UI_PACK` is still read).
+
 ## Owner steps, in order (the short list; the sections below carry the detail)
 
-1. Choose the channel (rc recommended).
+1. Choose the channel (rc chosen and published 2026-12-27, option B label 'preview'; rc is being dropped, Q23 banner above).
 2. Decide the Andariel gate G1 (section 0b: 8 of 10 earned kills for each of the seven default-build classes; a waiver is the owner's call).
 3. Start the `labmac-1` runner and set the repository variable `DIDLE_UI_PACK=true`.
 4. Add a required reviewer on the environment `app-release` (none today: a `didle-v*` tag signs unattended).
@@ -28,7 +32,7 @@
 These rules are final; the checklist below follows them.
 1. **Per class, not aggregate.** All SEVEN classes that have a SoloLeveling default build need 8 of 10 earned Andariel kills EACH, on fresh seeds, runner-judged. It is not 5 of 10 (that was the 0.1.9 reading) and not a pooled count over classes. "Earned" is `docs/process/run-labels.md` section 1: a clean run (runner GREEN or RED, zero writes after the start observed, a registered seed, a clean tree, the commit on origin/main), a fresh hero, items from play, `gearDecisions` 1 and `gearScore` 1.
 2. **The evidence pin.** The commit the evidence ran on (the pin) may differ from the tagged commit only by non-code files: docs, notes, the version bump, `release/release.json`, `ui/pubspec.yaml`. Nothing that changes the config hash or touches any Go or data path. The pin is main after the decision-log merges and is the release candidate commit.
-3. **Principle.** A new version does not by default clear previous evidence; it does only when there are signs the class may be affected (`docs/decisions.md` line 273, as amended in card g1decision on branch agent/g1decision, not merged when this was written; cite it by card, then by line once merged).
+3. **Principle.** A new version does not by default clear previous evidence; it does only when there are signs the class may be affected (the 2026-12-20 G1 line of docs/decisions.md, amended 2026-12-27; it was line 273 when this was written).
 
 4. **Per-class state: MET, STALE or MISSING** (owner decision 2026-12-27). MET: earned evidence plus an impact note saying it stands. STALE: the class was cleared once on an older pin and its impact note (`docs/probes/g1-impact-<class>-<date>.md`) holds the line `verdict: must be re-run`. STALE does NOT block channel rc (the gate check and `data/seeds/check.py` print it and warn) and BLOCKS channel stable (`tools/didle-gate-check.sh` exits 1; `python3 -I data/seeds/check.py --channel stable` exits 1). MISSING: no evidence, unchanged. Every STALE class gets one low-priority re-run backlog card so it is not forgotten (the lead of the owning lane files it when the note is written; it closes when the re-run lands a new MET). The gate check reads the state from `release/gates.json` G1 `classes` (files, optional `marker`, optional `impact_note`); the entry that records Paladin STALE and the other six classes MISSING is `docs/process/g1-stale-gates.patch` (the owner or the coordinator applies it: `git apply docs/process/g1-stale-gates.patch`; `release/gates.json` is protected). Paladin today: 10 of 10 earned at pin `cf5d8010d9`, impact note verdict "must be re-run", so STALE.
 Gate file: `release/gates.json` entry G1 and a probe doc line `GATE G1: MET` under `docs/probes/`. Both are protected paths: the owner or the coordinator applies them, an agent does not. The app version for the window (`ui/pubspec.yaml` to `0.1.11+1`) is card uipubver (TASK-75969, branch agent/uipubver).
@@ -47,7 +51,7 @@ NOT EDITED here; the owner or coordinator decides what to change. Line numbers r
 - `GLOSSARY.md` line 321 ("8 of 10 fresh seeds per class, one attempt per code version").
 - `data/seeds/heldout.json` line 16 (`"attempts": "one attempt per code version"`), `data/seeds/check.py` line 81 (code that REJECTS a second attempt: "a release result is one attempt per code version (attempts: 1)") and `data/seeds/test_check.py` line 6 (the test fixture with that wording). A second attempt cannot be recorded until this code changes.
 - `docs/process/variable-control.md` line 22 (first-release pass rule, one attempt per code version).
-- `release/gates.json`: the `config_hash` note and the hash-bound evidence it implies; hash-bound evidence statements in `docs/probes/andariel-gate-readiness-2026-12-10.md` line 103 and `docs/process/barbarian-0.1.9-card-spec-2026-12-10.md` line 137 (a hash-moving change invalidates all earlier evidence). Also `docs/decisions.md` line 273 (2026-12-20, "one attempt per code version") is the line card g1decision amends.
+- `release/gates.json`: the `config_hash` note and the hash-bound evidence it implies; hash-bound evidence statements in `docs/probes/andariel-gate-readiness-2026-12-10.md` line 103 and `docs/process/barbarian-0.1.9-card-spec-2026-12-10.md` line 137 (a hash-moving change invalidates all earlier evidence). Also the 2026-12-20 G1 line of `docs/decisions.md` (amended 2026-12-27; it was line 273 when this was written; 2026-12-20, "one attempt per code version") is the line card g1decision amends.
 
 ## 1. State today (answers a to e)
 
@@ -144,7 +148,7 @@ Legend: A = an agent (branch, no publishing), O = the owner, W = the workflow (r
 15. Notes: paste `docs/releases/0.1.11.md` as the body; fix its status line; remove anything not true after steps 9 to 14.
 
 **Phase 8: OWNER GO 2 (publish)**
-16. O: tick "pre-release" when the channel is rc (0.1.10 was published with the pre-release flag OFF, V `gh release view`; the manifest still says rc and stable installs refuse it either way, S self-update-didle "Tag", but the flag is the visible signal), then press Publish. Nothing publishes itself.
+16. O: tick "pre-release" when the channel is rc (and check isPrerelease on the published release, the pubcheck publish-time check) (0.1.10 was published with the pre-release flag OFF on 2026-12-27, V `gh release view`; a later reading in the decisions.md rcdrop line says it is a prerelease: re-check with `gh release view` before relying, UNVERIFIED which is true now; the manifest still says rc and stable installs refuse it either way, S self-update-didle "Tag", but the flag is the visible signal), then press Publish. Nothing publishes itself.
 
 **Phase 9: after publish (O and agents)**
 17. O: on a real rc install of 0.1.10 run `didle --update --check` and the update (Settings, Updates, Check now); this is G5 (command block: cut-0.1.7-owner-checklist section 1, adapted to the 0.1.10 install). Write the result into `docs/probes/` as the gate evidence.

@@ -135,8 +135,7 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	return &w
 }
 
-// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (graduated
-// 2026-12-04, knob route.manaKitFit deleted; a class with no percent keeps the flat count). Both World builders call it: the task World (fillRoute) decides the gate
+// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (a class with no percent keeps the flat count). Both World builders call it: the task World (fillRoute) decides the gate
 // and writes the log line, guardWorld serves the orders guard and the facts (probe docs/probes/mana-kit-fit-2026-12-04.md).
 func (r *Runner) fillManaKit(w *task.World, p *d2.Player) {
 	if p == nil {
@@ -608,7 +607,7 @@ type supplyPlanner interface {
 const kitProfile = "monastery_road"
 
 // kitPlanOn: the guards and the shop read the supply plan at stage 2 of town.plan, and always under the quest board
-// (quests.board 1; its state machine is always on since quests.boardSM graduated 2026-11-29). The guard's constants ask for more healing than a belt with a mana column holds, so a
+// (quests.board 1; its state machine is always on). The guard's constants ask for more healing than a belt with a mana column holds, so a
 // chores trip ended one potion short and the chunk was parked (Proving Ground boardsmrun, hold.restock); the plan is
 // clamped to what the hero can carry and names the line it cannot close.
 func (r *Runner) kitPlanOn() bool { return r.e.Tune.Town.Plan >= 2 || r.questBoardOn() }

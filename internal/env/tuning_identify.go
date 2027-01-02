@@ -1,6 +1,6 @@
 package env
 
-// IdentifyTuning holds the bulk identify knobs (docs/design/bulk-identify-2026-11-18.md section 3).
+// IdentifyTuning holds the bulk identify knobs (docs/design/bulk-identify.md section 3).
 type IdentifyTuning struct {
 	Policy         int // IdentifyManual, IdentifyCainFree (default), IdentifyScrolls, IdentifyNever
 	MinValue       int // policy 2: skip items whose estimated sell value is below this (0: no bar)

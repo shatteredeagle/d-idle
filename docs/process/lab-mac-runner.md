@@ -2,6 +2,8 @@
 
 > status: design decided (owner, 2026-12-15, all defaults); scripts built and tested offline (card runnerscripts, TASK-74579), hardened after an independent review (card runnerharden, TASK-74581), NOT run on the lab Mac. Deliverable 1 of 4; the others are the label check `tools/ci/runner_labels.py` (TASK-74574), the setup and remove scripts (section 6), and the YAML patch doc (TASK-74577).
 
+> status: superseded 2026-12-27 by ghmac-ui-mac-2026-12-27.md (applied as #30, 6a6cc669f3): job ui-mac runs on the hosted macos-15 runner again; this page is history and the upgrade path only.
+
 > What runs today is the quick runner, not the hardened scripts: see "What actually runs today" after the owner decisions.
 
 Tags. V: read by the author on 2026-12-15 in the cited page or file. U: not verified. Every statement about the lab Mac itself is U unless it cites a repo file: nobody has looked at the machine for this card. Sources are the links `[Sn]` (list at the end). Names: "the lab Mac" is the machine, `RUNNER_HOST` its ssh alias (a parameter, never written down), `ghrunner` the new runner user, "the lab account" the existing macOS account that the lab tooling (`tools/labmac.sh`, labrun) uses, "the head box" the machine the coordinator runs on.
