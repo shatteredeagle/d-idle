@@ -204,6 +204,7 @@ data/darklaunch/  credit-runner  dtdead-m6
 data/darklaunch/town.ammoFirst.json  credit-runner  ammoexitreview
 data/darklaunch/town.ammoMeleeExit.json  credit-runner  ammoexitreview
 data/doorbench/variants.json  credit-runner  arenarow
+data/doorbench/variants.json  credit-runner  doorweapon
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
 data/questboard/  credit-runner  dtdead-m6
@@ -628,11 +629,15 @@ internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
+internal/scenario/doorbench.go  credit-runner  doorweapon
+internal/scenario/doorbench_test.go  credit-runner  doorweapon
+internal/scenario/earned.go  credit-runner  doorweapon
 internal/scenario/runlabel.go  live-agent  gsmode
 internal/scenario/runlabel_test.go  live-agent  gsmode
 internal/scenario/scenario.go  credit-runner  corpsebody
 internal/scenario/scenario.go  credit-runner  genlabel
 internal/scenario/setup.go  credit-runner  corpsebody
+internal/scenario/setup.go  credit-runner  doorweapon
 internal/scenario/setup.go  credit-runner  genlabel
 internal/scenario/setup_test.go  credit-runner  genlabel
 internal/supply/profiles.json  credit-runner  act2thawing
@@ -727,6 +732,7 @@ tools/provingground/armsdb_test.py  credit-runner  armsdbfollow
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
+tools/provingground/doorbench_test.sh  credit-runner  doorweapon
 tools/provingground/exp/launch.sh  credit-runner  sidecarreap
 tools/provingground/exp/report.py  credit-runner  reportfix
 tools/provingground/exp/report_test.py  credit-runner  reportfix
