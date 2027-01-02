@@ -21,10 +21,10 @@ import (
 // second), and on a field start the bot holds it, so the runner cannot poll `monsters` from the side. The bot therefore talks
 // to a relay (this file) on a second socket; the relay forwards every command and reply unchanged and reads the bot's own
 // `monsters`, `debug players` replies and its log file. Between two of the bot's commands it sends, once each: (1) when the
-// board has started the boss run and the boss is listed, ONE `debug mon set <id> maxlife <pool> life <pool x boss_life_pct>`
+// board has started the boss run and the boss is listed, ONE `debug mon set <id> maxlife <pool> life <pool x boss_life_pct> dmg 1 1`
 // (the boss reads as boss_life_pct percent, with a pool large enough to survive the arena hero, bossPoolFactor); (2) when
-// hero_life_pct is set, the fighter is staged and the boss stands near the hero, one `debug hit <n>` (the hero to that life
-// percent). Both are SETUP-class writes of a generated proof: ledgered with the reason below, never by the bot (the bot's
+// hero_life_pct is set, the fighter is staged and the boss stands near the hero, one `debug stat 7 <n>` (the hero's maximum life raised to that life
+// percent, a rise of the maximum and not a hit). Both are SETUP-class writes of a generated proof: ledgered with the reason below, never by the bot (the bot's
 // command journal, and so `writes after start`, does not see them). `debug mon set` needs an offline --no-save game (V live).
 const bossSetReason = "SETUP: trigger.boss_life_pct: a generated proof row puts the named superunique at a low life percent (and the hero at a set life percent) once the bot's fight has begun"
 
@@ -48,6 +48,10 @@ func planOf(t scenario.Trigger) *bossSetPlan {
 // the boss reads as nearly dead (LifePct 12) and lives long enough to be fought.
 const bossPoolFactor = 40
 
+// bossDmg is the boss's blow (A1, A2, S1) after the write: the hero's own fall in life is not what this row tests, and a boss that
+// keeps hitting keeps the portal cast guard's observed damage high (HitWindow, 5 s), which refuses the cast on both trees.
+const bossDmg = 1
+
 // exchangeFn sends one line to the game and returns the payload lines and the status rest of its reply.
 type exchangeFn func(line string) (lines []string, rest string, err error)
 
@@ -56,7 +60,7 @@ type exchangeFn func(line string) (lines []string, rest string, err error)
 type bossSet struct {
 	plan     bossSetPlan
 	ledger   func(verb, reply string)
-	gate     func() bool                    // nil: always open; the relay's gate is the bot log's `quest board: starting chunk` line (the boss write)
+	gate     func() bool                    // nil: always open; the relay's gate is the bot log's `quest board: starting chunk` or `boss start` line (the boss write)
 	staged   func() bool                    // nil: always true; the relay's is a staged `combat decision` line in the bot log (the hero write)
 	hero     func() (x, y float64, ok bool) // nil: distance not checked; the relay reads it from the bot's `debug players` replies
 	bossDone bool
@@ -66,7 +70,7 @@ type bossSet struct {
 	Log      []string
 }
 
-// The boss write waits for the bot's log to say the board started the boss run (`quest board: starting chunk`); a write keyed on the
+// The boss write waits for the bot's log to say the board started the boss run (`quest board: starting chunk` on the old tree, `boss start` kind run on main); a write keyed on the
 // boss's life alone fired in a town-return walk, before any boss run, and the hero died (V live, runs 3 and 4). The hero write
 // waits for the fighter to be staged (a `combat decision` line with staged=true: the boss-finish rule exists only in a staged
 // run, Fighter.Staged) and for the boss to stand within nearCells of the hero (the fighter's FightRadius is 22 subtiles, about
@@ -111,13 +115,13 @@ func (b *bossSet) after(monsters []string, do exchangeFn) bool {
 		if !b.bossDone {
 			b.bossDone = true
 			pool := m.HP.Max * bossPoolFactor
-			b.send(fmt.Sprintf("debug mon set %d maxlife %d life %d", m.Unit, pool, pool*b.plan.BossLifePct/100), do)
+			b.send(fmt.Sprintf("debug mon set %d maxlife %d life %d dmg %d %d", m.Unit, pool, pool*b.plan.BossLifePct/100, bossDmg, bossDmg), do)
 			b.heroDone = b.plan.HeroLifePct <= 0
 			return true
 		}
 		if (b.staged == nil || b.staged()) && b.near(m) {
 			b.heroDone = true
-			b.hitHero(do)
+			b.setHeroLife(do)
 			return true
 		}
 	}
@@ -135,24 +139,27 @@ func (b *bossSet) send(line string, do exchangeFn) (string, bool) {
 	return reply, err == nil && !strings.HasPrefix(rest, "err")
 }
 
-// hitHero reads the hero's life (a read, not a write) and hits it down to HeroLifePct with the game's own hurt path.
-func (b *bossSet) hitHero(do exchangeFn) {
+// setHeroLife reads the hero's life (a read, not a write) and raises its MAXIMUM life until the current life is HeroLifePct percent
+// of it (`debug stat 7`, 24.8 fixed point, docs/cheats.md). Not a hit: the fighter's hit trail (resource.HitTrail) counts every
+// fall of current life over 5 s as damage taken and the portal cast guard then refuses the cast on both trees (V live, runs 8 to
+// 11: `combat early portal skipped gate=cast-blocked` after a `debug hit`), which is what hid the boss-finish rule.
+func (b *bossSet) setHeroLife(do exchangeFn) {
 	lines, rest, err := do("state")
 	if err != nil {
 		b.Log = append(b.Log, "state: "+err.Error())
 		return
 	}
 	cur, ok := d2dctl.ParseKV(strings.Join(append(lines, rest), " ")).Pair("life")
-	if !ok || cur.Max <= 0 {
+	if !ok || cur.Max <= 0 || cur.Cur <= 0 {
 		b.Log = append(b.Log, "state: life not read")
 		return
 	}
-	dmg := cur.Cur - cur.Max*b.plan.HeroLifePct/100
-	if dmg <= 0 || dmg >= cur.Cur {
-		b.Log = append(b.Log, fmt.Sprintf("hero life %d/%d already at or under %d percent: no hit", cur.Cur, cur.Max, b.plan.HeroLifePct))
+	max := cur.Cur * 100 / b.plan.HeroLifePct
+	if max <= cur.Max {
+		b.Log = append(b.Log, fmt.Sprintf("hero life %d/%d already at or under %d percent: no write", cur.Cur, cur.Max, b.plan.HeroLifePct))
 		return
 	}
-	b.send(fmt.Sprintf("debug hit %d", dmg), do)
+	b.send(fmt.Sprintf("debug stat 7 %d", max*256), do)
 }
 
 // bossRelay is the socket relay between the bot and the d2d (one bot connection at a time, like the game's own control client).
@@ -358,7 +365,8 @@ func (w *logWatch) scan() {
 	w.off += int64(i + 1)
 	for _, l := range bytes.Split(b[:i], []byte("\n")) {
 		switch {
-		case bytes.Contains(l, []byte(`"msg":"quest board: starting chunk`)): // V live: on main and on the tree before stagedfix (the `boss start` record is newer)
+		case bytes.Contains(l, []byte(`"msg":"quest board: starting chunk`)), // V live: the tree before stagedfix logs this line only
+			bytes.Contains(l, []byte(`"msg":"boss start"`)) && bytes.Contains(l, []byte(`"kind":"run"`)): // V live: main logs this record instead
 			w.start = true
 		case w.start && bytes.Contains(l, []byte(`"msg":"combat decision"`)) && bytes.Contains(l, []byte(`"staged":true`)):
 			w.stagedOn = true

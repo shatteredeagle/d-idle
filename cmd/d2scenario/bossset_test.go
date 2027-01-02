@@ -55,7 +55,7 @@ func TestBossSetWritesTheBossOnceTheBoardStartedThenTheHeroWhenStaged(t *testing
 	if !b.after([]string{fallen, andyHurt}, s.do) {
 		t.Fatal("the boss listed after the start must be written")
 	}
-	if want := "debug mon set 4 maxlife 40960 life 4915"; len(s.sent) != 1 || s.sent[0] != want { // 12 percent of 40 times 1024
+	if want := "debug mon set 4 maxlife 40960 life 4915 dmg 1 1"; len(s.sent) != 1 || s.sent[0] != want { // 12 percent of 40 times 1024
 		t.Fatalf("sent %v, want %q", s.sent, want)
 	}
 	if b.after([]string{andyHurt}, s.do) || len(s.sent) != 1 {
@@ -65,7 +65,7 @@ func TestBossSetWritesTheBossOnceTheBoardStartedThenTheHeroWhenStaged(t *testing
 	if !b.after([]string{andyHurt}, s.do) {
 		t.Fatal("staged and near: the hero is hit")
 	}
-	want := []string{"debug mon set 4 maxlife 40960 life 4915", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
+	want := []string{"debug mon set 4 maxlife 40960 life 4915 dmg 1 1", "state", "debug stat 7 204800"} // 200 life at 25 percent: a maximum of 800 (x256)
 	if strings.Join(s.sent, "|") != strings.Join(want, "|") {
 		t.Fatalf("sent %v, want %v", s.sent, want)
 	}
@@ -100,7 +100,7 @@ func TestBossSetNoHitWhenHeroAlreadyLow(t *testing.T) {
 	b.after([]string{andyHurt}, s.do)
 	b.after([]string{andyHurt}, s.do)
 	for _, l := range s.sent {
-		if strings.HasPrefix(l, "debug hit") {
+		if strings.HasPrefix(l, "debug stat") {
 			t.Errorf("hit sent: %v", s.sent)
 		}
 	}
@@ -202,7 +202,7 @@ func TestBossRelayWritesAfterTheMonstersReply(t *testing.T) {
 	ask("ping")
 	c.Close()
 	log := r.Stop()
-	want := []string{"debug players", "monsters", "ping", "monsters", "debug mon set 4 maxlife 40960 life 4096", "ping", "monsters", "ping", "monsters", "state", "debug hit 70", "ping"}
+	want := []string{"debug players", "monsters", "ping", "monsters", "debug mon set 4 maxlife 40960 life 4096 dmg 1 1", "ping", "monsters", "ping", "monsters", "state", "debug stat 7 85248", "ping"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}
