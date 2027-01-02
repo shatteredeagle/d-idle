@@ -171,8 +171,8 @@ cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/ladder.go  credit-runner  autopayerwire
 cmd/d2bot/mercwire.go  credit-runner  dtdead-m4
-cmd/d2bot/mercwire.go  credit-runner  dtmove-mercwire
 cmd/d2bot/mercwire.go  credit-runner  dtown-merc
+cmd/d2bot/mercwire.go  credit-runner  mercdead2
 cmd/d2bot/pointswire.go  credit-runner  barbpoints
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault
 cmd/d2cheat/  credit-runner  deadfn1
@@ -254,6 +254,8 @@ docs/knobs.md  credit-runner  dtdead-m5
 docs/manatrip4.md  credit-runner  manatrip4
 docs/merc-wire.md  credit-runner  dtdead-m4
 docs/merc.md  credit-runner  dtdead-m4
+docs/merc.md  credit-runner  mercdead2
+docs/mercdead2.md  credit-runner  mercdead2
 docs/nightmare-campaign.md  credit-runner  dtdead-m6
 docs/oog.md  credit-runner  deadfn1
 docs/operator.md  credit-runner  provedocs-b
@@ -350,8 +352,6 @@ internal/boss/encounters.json  credit-runner  andydoorpotions
 internal/boss/encounters.json  credit-runner  drustartband-bot
 internal/boss/encounters.json  credit-runner  slapproach
 internal/boss/encounters.json  credit-runner  slbossflatdef
-internal/boss/run.go  credit-runner  dtmove-bosslife
-internal/boss/survival.go  credit-runner  dtmove-bosslife
 internal/bot  credit-runner  pgfight
 internal/bot/  credit-runner  census2-bot
 internal/bot/  credit-runner  deadfn1
@@ -385,14 +385,13 @@ internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
 internal/bot/goal.go  credit-runner  dtdead-m5
 internal/bot/goal.go  credit-runner  dtmove-chores
 internal/bot/goal.go  credit-runner  voiddoor
-internal/bot/guardfilters.go  credit-runner  dtmove-guard
+internal/bot/goal_drink_sites_test.go  credit-runner  dtmove-chores
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/loop.go  credit-runner  dtdead-m1
-internal/bot/loop.go  credit-runner  dtmove-guard
 internal/bot/loop.go  credit-runner  dtown-survival
 internal/bot/merc_test.go  credit-runner  dtdead-m6
 internal/bot/minute_signals_test.go  credit-runner  tslogescape
@@ -534,6 +533,7 @@ internal/loot/  credit-runner  dtdead-m5
 internal/loot/  credit-runner  dtown-gear
 internal/lootrules/  credit-runner  deadfn1
 internal/lootrules/starter.json  credit-runner  amazonjunkbow
+internal/merc  credit-runner  mercdead2
 internal/merc/  credit-runner  dtdead-m4
 internal/merc/  credit-runner  dtown-merc
 internal/merc/auraplan.go  credit-runner  palmercprayer

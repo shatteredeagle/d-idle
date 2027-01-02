@@ -408,10 +408,7 @@
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
-| dtmove-guard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/guardfilters.go` | - |
-| dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
-| dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go` | - |
-| dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
+| dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/`<br>`tools/ci/decision-budget.json`<br>`tools/ci/decisionbudget.py`<br>`docs/process/decision-files.md`<br>`docs/chickenpct.md` | - |
@@ -434,6 +431,7 @@
 | epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
 | epicrule | proposed | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
+| mercdead2 | proposed | - | `internal/merc`<br>`cmd/d2bot/mercwire.go`<br>`docs/merc.md`<br>`docs/mercdead2.md` | - |
 | deadfn1 | in-progress | - | `cmd/d2bot/`<br>`cmd/d2cheat/`<br>`cmd/d2dview/`<br>`cmd/d2soak/`<br>`cmd/didlebundle/`<br>`internal/agency/`<br>`internal/api/`<br>`internal/bot/`<br>`internal/campaign/`<br>`internal/charsel/`<br>`internal/combat/`<br>`internal/d2dctl/`<br>`internal/d2dsoakstat/`<br>`internal/d2dtown/`<br>`internal/data/`<br>`internal/dbusmini/`<br>`internal/dbusmini/sni/`<br>`internal/decide/`<br>`internal/delivery/`<br>`internal/gclock/`<br>`internal/gear/`<br>`internal/launch/`<br>`internal/legit/`<br>`internal/lootrules/`<br>`internal/nav/`<br>`internal/questboard/`<br>`internal/resource/`<br>`internal/saves/`<br>`internal/scenario/`<br>`internal/task/`<br>`internal/town/`<br>`internal/town/sim/`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`internal/watch/palfeed/`<br>`docs/oog.md`<br>`docs/d2d-backend.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -478,14 +476,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- bee257b806 01-02 01:32 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
-- 2d12d883d1 01-02 01:29 `Merge branch 'main' into dtlogmerc` (-)
-- 3ed4c398a3 01-02 01:27 `Merge agent/deadcodeexp: Merge branch 'main' into deadcodeexp` (deadcodeexp)
-- cb4020217d 01-02 01:25 `Merge branch 'main' into deadcodeexp` (-)
-- 3feb1cdcb0 01-02 01:22 `Merge agent/deadcodeci: Merge branch 'main' into deadcodeci` (deadcodeci)
-- 3b044a48e0 01-02 01:18 `Merge branch 'main' into deadcodeci` (-)
-- 113ac4ccf6 01-02 00:53 `Merge agent/deadfn1: Merge branch 'main' into deadfn1` (deadfn1)
-- 44c35198e9 01-02 00:50 `Merge branch 'main' into deadfn1` (-)
-- fe1362c878 01-02 00:43 `Merge agent/bossset: Merge branch 'main' into bossset` (bossset)
-- 480c3d7910 01-02 00:39 `Merge branch 'main' into bossset` (-)
+- f3a4bc22c7 01-02 03:34 `Merge agent/mercdead2: Merge branch 'main' into mercdead2` (mercdead2)
+- c47d979b99 01-02 03:32 `Merge branch 'main' into mercdead2` (-)
+- e54a8160ae 01-02 03:27 `Merge agent/deadm1: Merge branch 'main' into deadm1` (deadm1)
+- aef5572532 01-02 03:25 `Merge branch 'main' into deadm1` (-)
+- 2923c6553d 01-02 03:19 `Merge agent/dtmovemerc: Merge branch 'main' into dtmovemerc` (dtmovemerc)
+- 44fa220f95 01-02 03:17 `Merge branch 'main' into dtmovemerc` (-)
+- 6c4c6a9ab7 01-02 03:12 `Merge agent/dtmovelife: Merge branch 'main' into dtmovelife` (dtmovelife)
+- 34ed85deb1 01-02 03:10 `Merge branch 'main' into dtmovelife` (-)
+- 6ee32178bb 01-02 03:04 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
+- ad0fc27386 01-02 03:02 `Merge branch 'main' into deadm4` (-)
 <!-- statusgen:end -->

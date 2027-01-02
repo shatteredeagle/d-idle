@@ -522,20 +522,6 @@ func (r *Runner) do(ctx context.Context, c control, st State, activity string, t
 	return false
 }
 
-// walkHomeNoScroll: the walk to town (a Resupplying step outside town) with no portal scroll and no tome must not be
-// cancelled by a portal or crowd-abandon verdict. Nothing can carry it out, so each cancel only restarted the walk
-// (ToTown, walkChainToTown, "context canceled" every ~10 s among 24 to 26 hostiles, 2026-11-26). Drinks and the chicken
-// exit still cancel. Knob bot.typedOutcome 0: as before.
-func (r *Runner) walkHomeNoScroll(st State, a SafetyAction, snap *d2.Snapshot) bool {
-	if r.e.Tune.Bot.TypedOutcome == 0 || st != StateResupplying || snap.Player.InTown() {
-		return false
-	}
-	if a != SafetyTownPortal && a != SafetyCrowdAbandon {
-		return false
-	}
-	return !r.hasPortalSource(snap)
-}
-
 // gatedWait is the answer to a gate refusal: show why, and wait a moment so the loop does not spin.
 func (r *Runner) gatedWait(ctx context.Context, err error) {
 	msg := err.Error()
@@ -1302,12 +1288,6 @@ func (r *Runner) guardRegister(ctx context.Context, cancel context.CancelCauseFu
 	})
 }
 
-// portalInFlight asks the fighter whether a town portal cast it began is still under way.
-func (r *Runner) portalInFlight() bool {
-	pf, ok := r.d.Fighter.(interface{ PortalInFlight() bool })
-	return ok && pf.PortalInFlight()
-}
-
 // guardOnce is one look of the guard; true when it cancelled the action (the guard is then finished).
 func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, st State) bool {
 	{
@@ -1476,18 +1456,6 @@ func (r *Runner) replanCause(snap *d2.Snapshot, st State) string {
 		}
 	}
 	return ""
-}
-
-// safetyDue rate-limits repeats of the same drink so a potion cooldown does not turn into an interrupt storm.
-func (r *Runner) safetyDue(a SafetyAction, now time.Time) bool {
-	const gap = 800 * time.Millisecond
-	r.obMu.Lock()
-	defer r.obMu.Unlock()
-	if a == r.ob.lastSafety && now.Sub(r.ob.lastSafetyAt) < gap && a != SafetyTownPortal && a != SafetyChicken {
-		return false
-	}
-	r.ob.lastSafety, r.ob.lastSafetyAt = a, now
-	return true
 }
 
 // safeToPause: in town, or nothing hostile within the clear radius.
