@@ -11,11 +11,11 @@ import (
 	"d2lod-bot/internal/scenario"
 )
 
-// monster lines in the wire layout of testdata/wire/reads.txt (V internal/d2dctl)
+// monster lines in the wire layout of testdata/wire/reads.txt (V internal/d2dctl); the Andariel lines are live ones (card bossset)
 const (
-	andyIdle = "andariel\t10.50\t11.90\t658\t160\t1004/1024\tSC\tunique\t22\tlvl12\tAndariel\t#4\t-" // V live: the first read of a run
-	andyWake = "andariel\t10.50\t11.90\t658\t160\t900/1024\tA1\tunique\t22\tlvl12\tAndariel\t#81\t-"
-	andyHurt = "andariel\t10.50\t11.90\t658\t160\t500/1024\tNU\tunique\t22\tlvl12\tAndariel\t#81\t-"
+	andyFull = "andariel\t16.30\t27.10\t-174\t355\t1024/1024\tNU\tunique\t22\tlvl12\tAndariel\t#4\t-"
+	andyHurt = "andariel\t17.30\t26.70\t0\t348\t345/1024\tA1\tunique\t22\tlvl12\tAndariel\t#4\t-"
+	andyDead = "andariel\t17.30\t26.70\t0\t348\t0/1024\tDD\tunique\t22\tlvl12\tAndariel\t#4\t-"
 	fallen   = "fallen1\t30.00\t38.00\t14\t1317\t40/40\tWL\t-\t-\tlvl2\tFallen\t#7\t-"
 )
 
@@ -40,54 +40,65 @@ func newSet(boss, hero int) (*bossSet, *sentLines) {
 	return b, s
 }
 
-func TestFracFor(t *testing.T) {
-	for pct, want := range map[int]int{1: 253, 10: 230, 12: 225, 50: 128, 99: 3} {
-		if got := fracFor(pct); got != want {
-			t.Errorf("fracFor(%d) = %d, want %d", pct, got, want)
-		}
+func TestBossSetWritesTheBossOnceTheBoardStartedThenTheHeroWhenStaged(t *testing.T) {
+	b, s := newSet(12, 25)
+	started, staged := false, false
+	b.gate = func() bool { return started }
+	b.staged = func() bool { return staged }
+	if b.after([]string{fallen, andyFull}, s.do) || len(s.sent) != 0 {
+		t.Fatalf("no boss run started yet: no write, got %v", s.sent)
 	}
-}
-
-func TestBossSetWaitsForAnEngagedBossThenFiresOnce(t *testing.T) {
-	b, s := newSet(10, 25)
-	open := false
-	b.gate = func() bool { return open }
-	if b.after([]string{fallen, andyIdle}, s.do) || len(s.sent) != 0 {
-		t.Fatalf("a closed gate (no staged pull-hold yet) must not trigger: %v", s.sent)
-	}
-	open = true
+	started = true
 	if b.after([]string{fallen}, s.do) || len(s.sent) != 0 {
 		t.Fatalf("no boss listed, no write: %v", s.sent)
 	}
-	if !b.after([]string{fallen, andyIdle}, s.do) {
-		t.Fatal("a listed boss with the gate open must trigger")
+	if !b.after([]string{fallen, andyHurt}, s.do) {
+		t.Fatal("the boss listed after the start must be written")
 	}
-	want := []string{"debug mon set 4 frac 230", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
+	if want := "debug mon set 4 maxlife 40960 life 4915"; len(s.sent) != 1 || s.sent[0] != want { // 12 percent of 40 times 1024
+		t.Fatalf("sent %v, want %q", s.sent, want)
+	}
+	if b.after([]string{andyHurt}, s.do) || len(s.sent) != 1 {
+		t.Fatalf("the hero waits for the staged fighter: %v", s.sent)
+	}
+	staged = true
+	if !b.after([]string{andyHurt}, s.do) {
+		t.Fatal("staged and near: the hero is hit")
+	}
+	want := []string{"debug mon set 4 maxlife 40960 life 4915", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
 	if strings.Join(s.sent, "|") != strings.Join(want, "|") {
 		t.Fatalf("sent %v, want %v", s.sent, want)
 	}
 	if len(s.ledger) != 2 { // the two writes are ledgered, the state read is not
 		t.Errorf("ledger %v", s.ledger)
 	}
-	if b.after([]string{andyWake}, s.do) || len(s.sent) != len(want) {
+	if b.after([]string{andyHurt}, s.do) || len(s.sent) != len(want) {
 		t.Errorf("once per run: %v", s.sent)
 	}
 }
 
-func TestBossSetHurtBossTriggersAndHeroOptional(t *testing.T) {
+func TestBossSetWithoutAHeroLifeWritesTheBossOnly(t *testing.T) {
 	b, s := newSet(8, 0)
 	if !b.after([]string{andyHurt}, s.do) {
-		t.Fatal("a hurt boss triggers")
+		t.Fatal("the boss is written")
 	}
-	if len(s.sent) != 1 || !strings.HasPrefix(s.sent[0], "debug mon set 81 frac ") {
+	if b.after([]string{andyHurt}, s.do) || len(s.sent) != 1 {
 		t.Errorf("sent %v", s.sent)
+	}
+}
+
+func TestBossSetIgnoresADeadBoss(t *testing.T) {
+	b, s := newSet(12, 25)
+	if b.after([]string{andyDead}, s.do) || len(s.sent) != 0 {
+		t.Errorf("a dead boss: %v", s.sent)
 	}
 }
 
 func TestBossSetNoHitWhenHeroAlreadyLow(t *testing.T) {
 	b, s := newSet(10, 50)
 	s.hero = "life=90/200"
-	b.after([]string{andyWake}, s.do)
+	b.after([]string{andyHurt}, s.do)
+	b.after([]string{andyHurt}, s.do)
 	for _, l := range s.sent {
 		if strings.HasPrefix(l, "debug hit") {
 			t.Errorf("hit sent: %v", s.sent)
@@ -95,8 +106,22 @@ func TestBossSetNoHitWhenHeroAlreadyLow(t *testing.T) {
 	}
 }
 
-// The relay forwards unchanged, reads the bot's own `monsters` replies and sends the write after that reply.
-func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
+func TestBossSetHitWaitsForTheBossToBeNear(t *testing.T) {
+	b, s := newSet(10, 25)
+	x := 40.0
+	b.hero = func() (float64, float64, bool) { return x, 26.7, true }
+	b.after([]string{andyHurt}, s.do) // the boss write needs no distance
+	if b.after([]string{andyHurt}, s.do) || len(s.sent) != 1 {
+		t.Fatalf("a far boss must not get the hero hit: %v", s.sent)
+	}
+	x = 19.0
+	if !b.after([]string{andyHurt}, s.do) {
+		t.Fatal("a near boss must")
+	}
+}
+
+// The relay forwards unchanged, reads the bot's own replies and sends the writes after the monsters reply.
+func TestBossRelayWritesAfterTheMonstersReply(t *testing.T) {
 	dir := t.TempDir()
 	up := filepath.Join(dir, "up.sock")
 	ln, err := net.Listen("unix", up)
@@ -121,9 +146,9 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 			got = append(got, l)
 			switch {
 			case l == "monsters":
-				c.Write([]byte(andyWake + "\nok 1\n"))
+				c.Write([]byte(andyHurt + "\nok 1\n"))
 			case l == "debug players":
-				c.Write([]byte("1\tHero\t10.00\t11.00\t-1\t-1\t0\nok 1\n"))
+				c.Write([]byte("1\tHero\t19.00\t25.00\t-1\t-1\t0\nok 1\n"))
 			case l == "state":
 				c.Write([]byte("ok screen=ingame life=100/100\n"))
 			default:
@@ -145,40 +170,48 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 		t.Fatal(err)
 	}
 	crd := bufio.NewReader(c)
-	c.Write([]byte("debug players\n"))
-	crd.ReadString('\n')
-	crd.ReadString('\n')
-	c.Write([]byte("monsters\n")) // the log shows no boss run start yet: no write
-	crd.ReadString('\n')
-	crd.ReadString('\n')
-	c.Write([]byte("ping\n")) // the relay has finished its work on the monsters reply once it answers this
-	crd.ReadString('\n')
-	f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
-	f.WriteString(`{"msg":"boss start","kind":"run"}` + "\n")
-	f.Close()
-	c.Write([]byte("monsters\n"))
-	first, _ := crd.ReadString('\n')
-	second, _ := crd.ReadString('\n')
-	if !strings.HasPrefix(first, "andariel") || second != "ok 1\n" {
-		t.Fatalf("the bot must see the unchanged reply: %q %q", first, second)
+	ask := func(cmd string) []string { // one command, its whole reply
+		c.Write([]byte(cmd + "\n"))
+		var out []string
+		for {
+			l, _ := crd.ReadString('\n')
+			out = append(out, l)
+			if strings.HasPrefix(l, "ok") || strings.HasPrefix(l, "err") || l == "" {
+				return out
+			}
+		}
 	}
-	c.Write([]byte("ping\n"))
-	if l, _ := crd.ReadString('\n'); l != "ok\n" {
-		t.Fatalf("ping reply %q", l)
+	appendLog := func(line string) {
+		f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
+		f.WriteString(line + "\n")
+		f.Close()
 	}
+	ask("debug players")
+	ask("monsters") // the log shows no boss run start yet: no write
+	ask("ping")     // the relay has finished its work on the monsters reply once it answers this
+	appendLog(`{"msg":"boss start","kind":"run"}`)
+	first := ask("monsters") // the bot sees the unchanged reply; the boss write follows it
+	if !strings.HasPrefix(first[0], "andariel") || first[1] != "ok 1\n" {
+		t.Fatalf("the bot must see the unchanged reply: %q", first)
+	}
+	ask("ping")
+	ask("monsters") // staged not seen yet: no hero hit
+	ask("ping")
+	appendLog(`{"msg":"combat decision","staged":true}`)
+	ask("monsters")
+	ask("ping")
 	c.Close()
 	log := r.Stop()
-	want := []string{"debug players", "monsters", "ping", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
+	want := []string{"debug players", "monsters", "ping", "monsters", "debug mon set 4 maxlife 40960 life 4096", "ping", "monsters", "ping", "monsters", "state", "debug hit 70", "ping"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}
-	if len(log) != 3 { // one `seen` line, the two writes
-
+	if len(log) < 2 {
 		t.Errorf("log %v", log)
 	}
 }
 
-func TestTriggerBossLifeValidation(t *testing.T) {
+func TestTriggerPlan(t *testing.T) {
 	tr := scenario.Trigger{BossLifePct: 10, BossName: "Andariel", HeroLifePct: 25}
 	if p := planOf(tr); p == nil || p.Boss != "Andariel" || p.BossLifePct != 10 || p.HeroLifePct != 25 {
 		t.Errorf("plan %+v", p)

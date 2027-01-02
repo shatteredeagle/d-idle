@@ -17,13 +17,15 @@ import (
 	"d2lod-bot/internal/scenario"
 )
 
-// Card bossset: the timed boss-life write of trigger.boss_life_pct. The d2d takes ONE control client, and on a field start
-// the bot holds it, so the runner cannot poll `monsters` from the side (V docs: run.go runField). The bot therefore talks to a
-// relay (this file) on a second socket; the relay forwards every command and reply unchanged, reads the replies of the bot's
-// own `monsters` commands, and at the first one that shows the named boss within nearCells of the hero after the bot's log says the board started the boss run it sends, between two of the
-// bot's commands, ONE `debug mon set <id> frac <n>` (the boss's life to boss_life_pct) and, when hero_life_pct is set, one
-// `debug hit <n>` (the hero to that life percent). Both are SETUP-class writes of a generated proof: ledgered with the reason
-// below, once per run, never by the bot (the bot's command journal, and so `writes after start`, does not see them).
+// Card bossset: the timed boss-life write of trigger.boss_life_pct. The d2d takes ONE control client (V: "err busy" for a
+// second), and on a field start the bot holds it, so the runner cannot poll `monsters` from the side. The bot therefore talks
+// to a relay (this file) on a second socket; the relay forwards every command and reply unchanged and reads the bot's own
+// `monsters`, `debug players` replies and its log file. Between two of the bot's commands it sends, once each: (1) when the
+// board has started the boss run and the boss is listed, ONE `debug mon set <id> maxlife <pool> life <pool x boss_life_pct>`
+// (the boss reads as boss_life_pct percent, with a pool large enough to survive the arena hero, bossPoolFactor); (2) when
+// hero_life_pct is set, the fighter is staged and the boss stands near the hero, one `debug hit <n>` (the hero to that life
+// percent). Both are SETUP-class writes of a generated proof: ledgered with the reason below, never by the bot (the bot's
+// command journal, and so `writes after start`, does not see them). `debug mon set` needs an offline --no-save game (V live).
 const bossSetReason = "SETUP: trigger.boss_life_pct: a generated proof row puts the named superunique at a low life percent (and the hero at a set life percent) once the bot's fight has begun"
 
 // bossSetPlan is what the relay does once.
@@ -40,9 +42,11 @@ func planOf(t scenario.Trigger) *bossSetPlan {
 	return &bossSetPlan{Boss: t.BossName, BossLifePct: t.BossLifePct, HeroLifePct: t.HeroLifePct}
 }
 
-// fracFor is the `frac` argument of `debug mon set` (V docs/forkdbg.md: the 256ths already taken off life) that leaves about
-// pct percent of the life.
-func fracFor(pct int) int { return min(255, max(0, (256*(100-pct)+50)/100)) }
+// bossPoolFactor multiplies the boss's maximum life in the boss write: V live (card bossset): the arena hero kills Andariel
+// (1024 life) within about 0.3 wall seconds of the staged fighter coming on, so a boss set to 12 percent of her own life dies
+// before one decision tick. The write therefore sets a maxlife this many times larger and a life of BossLifePct percent of it:
+// the boss reads as nearly dead (LifePct 12) and lives long enough to be fought.
+const bossPoolFactor = 40
 
 // exchangeFn sends one line to the game and returns the payload lines and the status rest of its reply.
 type exchangeFn func(line string) (lines []string, rest string, err error)
@@ -50,32 +54,33 @@ type exchangeFn func(line string) (lines []string, rest string, err error)
 // bossSet is the one-shot decision. It is not safe for concurrent use: the relay calls it from the one goroutine that owns
 // the exchange with the game.
 type bossSet struct {
-	plan   bossSetPlan
-	ledger func(verb, reply string)
-	gate   func() bool                    // nil: always open; the relay's gate is the bot log's `boss start` line
-	hero   func() (x, y float64, ok bool) // nil: distance not checked; the relay reads it from the bot's `debug players` replies
-	done   bool
-	seen   int
-	last   string
-	Log    []string
+	plan     bossSetPlan
+	ledger   func(verb, reply string)
+	gate     func() bool                    // nil: always open; the relay's gate is the bot log's `boss start` line (the boss write)
+	staged   func() bool                    // nil: always true; the relay's is a staged `combat decision` line in the bot log (the hero write)
+	hero     func() (x, y float64, ok bool) // nil: distance not checked; the relay reads it from the bot's `debug players` replies
+	bossDone bool
+	heroDone bool
+	seen     int
+	last     string
+	Log      []string
 }
 
-// The write waits for two things the relay reads without sending anything: the bot's log says the board started the boss run
-// (`boss start` with kind run: V live, card bossset, the fighter is staged from the outer clear on and the boss is dead within
-// two wall seconds of it, so no later phase line is early enough), and the boss stands within nearCells of the hero (the
-// fighter's FightRadius is 22 subtiles, about 4.4 cells, V internal/env/tuning_combat.go; a write earlier than that left the hero
-// with no decision to make, and a write keyed on the boss's life alone fired in a town-return walk, before any boss run, and the
-// hero died: runs 3 and 4). The hero's cell is read from the bot's own `debug players` replies.
+// The boss write waits for the bot's log to say the board started the boss run (`boss start` kind run); a write keyed on the
+// boss's life alone fired in a town-return walk, before any boss run, and the hero died (V live, runs 3 and 4). The hero write
+// waits for the fighter to be staged (a `combat decision` line with staged=true: the boss-finish rule exists only in a staged
+// run, Fighter.Staged) and for the boss to stand within nearCells of the hero (the fighter's FightRadius is 22 subtiles, about
+// 4.4 cells, V internal/env/tuning_combat.go; a hit with nothing in reach left the hero no decision to make). The hero's cell is
+// read from the bot's own `debug players` replies. Both waits read the bot's traffic and send nothing.
 const nearCells = 4.0
 
-// engaged reports the boss is worth the write: named, a unique or superunique, alive. Whether the staged fight is live is the gate.
-func (b *bossSet) engaged(m d2dctl.Monster) bool {
-	if (m.Boss != "unique" && m.Boss != "superunique") || m.Dead() || !strings.Contains(strings.ToLower(m.Name), strings.ToLower(b.plan.Boss)) {
-		return false
-	}
-	if m.HP.Max <= 0 {
-		return false
-	}
+// isBoss reports the line is the named boss, a unique or superunique, alive.
+func (b *bossSet) isBoss(m d2dctl.Monster) bool {
+	return (m.Boss == "unique" || m.Boss == "superunique") && !m.Dead() && m.HP.Max > 0 &&
+		strings.Contains(strings.ToLower(m.Name), strings.ToLower(b.plan.Boss))
+}
+
+func (b *bossSet) near(m d2dctl.Monster) bool {
 	if b.hero == nil {
 		return true
 	}
@@ -83,33 +88,38 @@ func (b *bossSet) engaged(m d2dctl.Monster) bool {
 	return ok && math.Hypot(m.CellX-x, m.CellY-y) <= nearCells
 }
 
-// after is called with the payload lines of one `monsters` reply the bot received. It sends the writes through do when the
-// trigger holds and reports whether it fired. A failed write is logged and the trigger stays spent (one attempt per run).
+// after is called with the payload lines of one `monsters` reply the bot received. It sends the next write through do when its
+// wait is over and reports whether it wrote. A failed write is logged and not repeated (one attempt per run).
 func (b *bossSet) after(monsters []string, do exchangeFn) bool {
-	if b.done || (b.gate != nil && !b.gate()) {
+	if b.heroDone || (b.gate != nil && !b.gate()) {
 		return false
 	}
 	for _, l := range monsters {
 		m, err := d2dctl.ParseMonster(l)
-		if strings.Contains(strings.ToLower(l), strings.ToLower(b.plan.Boss)) && b.seen < 6 && l != b.last {
+		if err != nil || !b.isBoss(m) {
+			continue
+		}
+		if b.seen < 4 && l != b.last {
 			b.seen++ // what the bot's read shows of the boss, so a trigger that never holds can be told from a parse that failed
 			b.last = l
 			hx, hy := -1.0, -1.0
 			if b.hero != nil {
 				hx, hy, _ = b.hero()
 			}
-			b.Log = append(b.Log, fmt.Sprintf("seen (%v, engaged %v, hero %.1f,%.1f): %s", err, err == nil && b.engaged(m), hx, hy, l))
+			b.Log = append(b.Log, fmt.Sprintf("seen (hero %.1f,%.1f): %s", hx, hy, l))
 		}
-		if err != nil || !b.engaged(m) {
-			continue
+		if !b.bossDone {
+			b.bossDone = true
+			pool := m.HP.Max * bossPoolFactor
+			b.send(fmt.Sprintf("debug mon set %d maxlife %d life %d", m.Unit, pool, pool*b.plan.BossLifePct/100), do)
+			b.heroDone = b.plan.HeroLifePct <= 0
+			return true
 		}
-		b.done = true
-		line := fmt.Sprintf("debug mon set %d frac %d", m.Unit, fracFor(b.plan.BossLifePct))
-		b.send(line, do)
-		if b.plan.HeroLifePct > 0 {
+		if (b.staged == nil || b.staged()) && b.near(m) {
+			b.heroDone = true
 			b.hitHero(do)
+			return true
 		}
-		return true
 	}
 	return false
 }
@@ -167,7 +177,8 @@ func startBossRelay(plan bossSetPlan, upstream, listen, ledger, botLog string) (
 		return nil, err
 	}
 	r := &bossRelay{Listen: listen, Upstream: upstream, ln: ln, done: make(chan struct{})}
-	r.set = &bossSet{plan: plan, gate: (&logWatch{path: botLog}).started, hero: r.heroCell, ledger: func(verb, reply string) { appendLedger(ledger, verb, reply) }}
+	w := &logWatch{path: botLog}
+	r.set = &bossSet{plan: plan, gate: w.started, staged: w.stagedSeen, hero: r.heroCell, ledger: func(verb, reply string) { appendLedger(ledger, verb, reply) }}
 	r.wg.Add(1)
 	go r.accept()
 	return r, nil
@@ -310,33 +321,47 @@ func relayExchange(up net.Conn, urd *bufio.Reader, line string) (string, error) 
 	}
 }
 
-// logWatch reads the bot's log file as it grows and remembers that the board started the boss run.
+// logWatch reads the bot's log file as it grows and remembers what the boss write and the hero write wait for.
 type logWatch struct {
-	path string
-	off  int64
-	seen bool
+	path            string
+	off             int64
+	start, stagedOn bool
 }
 
 func (w *logWatch) started() bool {
-	if w.seen {
-		return true
+	w.scan()
+	return w.start
+}
+
+func (w *logWatch) stagedSeen() bool {
+	w.scan()
+	return w.stagedOn
+}
+
+func (w *logWatch) scan() {
+	if w.start && w.stagedOn {
+		return
 	}
 	f, err := os.Open(w.path)
 	if err != nil {
-		return false
+		return
 	}
 	defer f.Close()
 	if _, err := f.Seek(w.off, 0); err != nil {
-		return false
+		return
 	}
 	b, _ := io.ReadAll(f)
-	if i := bytes.LastIndexByte(b, '\n'); i >= 0 { // whole lines only
-		w.off += int64(i + 1)
-		for _, l := range bytes.Split(b[:i], []byte("\n")) {
-			if bytes.Contains(l, []byte(`"msg":"boss start"`)) && bytes.Contains(l, []byte(`"kind":"run"`)) {
-				w.seen = true
-			}
+	i := bytes.LastIndexByte(b, '\n') // whole lines only
+	if i < 0 {
+		return
+	}
+	w.off += int64(i + 1)
+	for _, l := range bytes.Split(b[:i], []byte("\n")) {
+		switch {
+		case bytes.Contains(l, []byte(`"msg":"boss start"`)) && bytes.Contains(l, []byte(`"kind":"run"`)):
+			w.start = true
+		case w.start && bytes.Contains(l, []byte(`"msg":"combat decision"`)) && bytes.Contains(l, []byte(`"staged":true`)):
+			w.stagedOn = true
 		}
 	}
-	return w.seen
 }
