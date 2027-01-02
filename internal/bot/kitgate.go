@@ -94,6 +94,7 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	if c := resource.ManaCapacity(in, resource.FromEnv(*r.e.Tune)); c > 0 && k.minMP > c {
 		k.minMP = c
 	}
+	r.noteTripKit(k)
 	return k, true
 }
 

@@ -116,6 +116,9 @@ def own_old_card(root, mb, f, cards):
 
 DECISIONS = "docs/decisions.md"
 TRUTH_HEAD = re.compile(r"^## Current truth\b")
+# decision-budget exemption lines (tools/ci/decisionbudget.py, docs/process/decision-budget.md rule 6) are owner lines of the guarded
+# Current-truth block: never admitted by the append exception, wherever in the file they are added
+EXEMPT_MARK = re.compile(r"BUDGET-EXEMPT", re.I)
 
 
 def decisions_append_only(root, mb, head):
@@ -125,6 +128,8 @@ def decisions_append_only(root, mb, head):
         diff = git(root, "diff", "-U0", mb, head, "--", DECISIONS)
         text = git(root, "show", "%s:%s" % (head, DECISIONS))
     except RuntimeError:
+        return False
+    if any(l.startswith("+") and not l.startswith("+++") and EXEMPT_MARK.search(l) for l in diff.splitlines()):
         return False
     lines = text.splitlines()
     start = next((i + 1 for i, l in enumerate(lines) if TRUTH_HEAD.match(l)), None)

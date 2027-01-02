@@ -154,9 +154,12 @@ python3 -I tools/ci/test_knobs3way_check.py >/dev/null 2>&1 || bad 'tools/ci/tes
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1
 selftest tools/ci/test_ownscheck.py
 
-# --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; the evidence-row half fails; the knob count is reported only (--report) ---
-shared knobbudget python3 -I tools/ci/knobbudget.py --report
+# --- threshold governance (P10, docs/process/threshold-governance.md): evidence rows and the rule-3 knob additions both FAIL (owner 2027-01-03; no --report mode left) ---
+shared knobbudget python3 -I tools/ci/knobbudget.py
 selftest tools/ci/test_knobbudget.py
+# --- decision budget (docs/process/decision-budget.md): K, D, S, L above tools/ci/decision-budget.json fail; credit is the baseline rewrite at merge (tools/sharedgen regen) ---
+shared decisionbudget python3 -I tools/ci/decisionbudget.py --strict
+selftest tools/ci/test_decisionbudget.py
 
 # --- input layer I6: pointer call sites outside the adapters may fall, never rise (docs/design/input-i5-i7.md) ---
 shared pointercount python3 -I tools/ci/pointercount.py

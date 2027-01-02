@@ -179,7 +179,3 @@ var Act3Order = []string{
 	"act3_intro", "golden_bird", "blade_old_religion", "lam_esen",
 	"khalims_eye", "khalims_brain", "khalims_heart", "blackened_temple", "khalims_will", "guardian", "act3_done",
 }
-
-// Act3Merc is Asheara's Iron Wolf hire. Row choice is U (docs/act3.md section 4).
-var Act3Merc = Handler{Quest: "act3_merc", Name: "Hire the Iron Wolf", Tag: "U",
-	Steps: []Step{{Kind: KHire, Labels: []string{"Cold"}, Tag: "U"}}}

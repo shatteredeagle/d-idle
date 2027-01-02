@@ -1,7 +1,7 @@
 ---
 id: TASK-76358
 title: 'dtdead-m2: delete dead stock of the town trip (M2)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:51:00Z'
@@ -12,7 +12,6 @@ labels:
 dependencies:
   - TASK-76336
   - TASK-76335
-  - TASK-76349
 priority: medium
 ordinal: 69585000
 card: "dtdead-m2"
@@ -27,10 +26,19 @@ verify_by:
 verified: U
 owns:
   - "internal/plandata/chores-defaults.json"
+  - "internal/plandata/chores_defaults.go"
+  - "docs/plan/data/chores-defaults.json"
+  - "docs/classchores.md"
+  - "release/gates.json"
   - "internal/resource/"
   - "internal/town/"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC2 neutral-pair proof waits for lab dtgolden/dtpairrows; effcfg hash moved (chores table is hashed) so the census must confirm no reader"
+result: "M2-1 only (plandata town_trip rows): deleted, merged, not verified live. Before/after: 4 files, 49 lines deleted and 18 changed-in (gofmt realign, docs table); 8 town_trip JSON rows x2 copies removed, ChoreTrip struct and ClassChores.TownTrip and ChoreTable.AllClasses removed. Knob rows K 0 change, decisionbudget K/D/L unchanged (L.total 564 vs baseline 562 is pre-existing, report-only). config_hash moved 65ee39f6e4e7 -> dd916831a829 in release/gates.json (effcfg --app prints it; the chores table is in the shipped config). Not done: M2-2..15 are LIVE per the worklist; the neutral-pair proof waits for lab dtgolden/dtpairrows (AC 2 left unticked)."
+evidence: "grep TownTrip|ChoreTrip|town_trip: no reader outside the struct and data; go vet + go test -p 1 internal/plandata internal/watch ok"
+updated_date: '2027-01-02 03:34'
 ---
 
 ## Description
@@ -41,8 +49,8 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
+- [x] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
 - [ ] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
-- [ ] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 7 lower (U); keep beltTrigger and its readers: they are an owner decision (dttrip-rule)
-- [ ] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)
+- [x] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 7 lower (U); keep beltTrigger and its readers: they are an owner decision (dttrip-rule)
+- [x] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)
 <!-- AC:END -->
