@@ -475,14 +475,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c69e5a169 01-02 12:15 `Merge agent/gearbreak-fix: Merge branch 'main' into gearbreak-fix` (gearbreak-fix)
+- eb011979cd 01-02 12:12 `Merge branch 'main' into gearbreak-fix` (-)
+- f3ce8a8b85 01-02 11:51 `Merge agent/gearlog: Merge branch 'main' into gearlog` (gearlog)
+- b6b96c47ec 01-02 11:49 `Merge branch 'main' into gearlog` (-)
 - 30615eaea6 01-02 11:38 `Merge agent/mercdel1: Merge branch 'main' into mercdel1` (mercdel1)
 - bb08e3a7cd 01-02 11:35 `Merge branch 'main' into mercdel1` (-)
 - de2a744305 01-02 11:23 `Merge agent/mercdel3: Merge branch 'main' into mercdel3` (mercdel3)
 - a92df8be93 01-02 11:20 `Merge branch 'main' into mercdel3` (-)
 - aeaff2183e 01-02 11:15 `Merge agent/lab-cards-2027-01-02: doorbarb5: lab card, Barbarian door bench on the att5 earned saves` (lab-cards-2027-01-02)
 - 5243714de3 01-02 10:59 `Merge agent/mercdel2: Merge branch 'main' into mercdel2` (mercdel2)
-- 3a20241e8d 01-02 10:57 `Merge branch 'main' into mercdel2` (-)
-- cbe8d3cf89 01-02 10:45 `Merge agent/missiledodge-retire: Merge branch 'main' into missiledodge-retire` (missiledodge-retire)
-- 988006c605 01-02 10:42 `Merge branch 'main' into missiledodge-retire` (-)
-- 14f2bf387f 01-02 10:34 `Merge agent/revivehold: Merge branch 'main' into revivehold` (revivehold)
 <!-- statusgen:end -->
