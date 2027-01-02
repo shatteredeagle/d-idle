@@ -24,6 +24,8 @@ owns:
   - "docs/process/worker-capacity.md"
 exclusive: []
 contracts: []
+result: "before: refuse above load1/core 2.0 (fixed); after: above 2.8 per core (about load1 45 on 16 cores), env D2D_LOAD_PER_CORE_MAX. Verified by bash tools/d2dslot-test.sh load (shell test), not live."
+evidence: "bash tools/d2dslot-test.sh load PASS (default 2.8 refuses 3.0/core, 2.5/core admitted past load check, override 1.5 refuses 2.0/core, override 5 admits 4/core); ports PASS"
 ---
 
 ## Description
@@ -34,7 +36,7 @@ Owner rule (2026-12-20/27, 2027-01-01, relayed by the coordinator 2027-01-02): t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/d2dslot.sh refuses on load only above D2D_LOAD_PER_CORE_MAX per core, default 2.8 (about load1 45 on 16 cores), env-overridable; memory, iowait, PSI and idle+nice checks unchanged
-- [ ] #2 tools/d2dslot-test.sh covers default 2.8, the override, and a load of 2.0 to 2.8 per core no longer refused; the header comment and exit-75 message match
-- [ ] #3 docs/process/worker-capacity.md states the new threshold and that it is a machine guard, not a load policy; result line gives before and after thresholds
+- [x] #1 tools/d2dslot.sh refuses on load only above D2D_LOAD_PER_CORE_MAX per core, default 2.8 (about load1 45 on 16 cores), env-overridable; memory, iowait, PSI and idle+nice checks unchanged
+- [x] #2 tools/d2dslot-test.sh covers default 2.8, the override, and a load of 2.0 to 2.8 per core no longer refused; the header comment and exit-75 message match
+- [x] #3 docs/process/worker-capacity.md states the new threshold and that it is a machine guard, not a load policy; result line gives before and after thresholds
 <!-- AC:END -->
