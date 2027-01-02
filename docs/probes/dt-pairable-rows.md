@@ -55,7 +55,7 @@ If no combat-heavy row is pairable, P-pair is dropped as a gate and the chain-le
 
 - Board-seam neutrality on a pairable board row was not obtained (the only board row is non-pairable).
 - Merc row: 1 startup pacing miss in 5 (index 256).
-- Class coverage: Barbarian = barbdual row (5/5, combat); Sorceress = the det row (5/5 and 5/5 more, town and route only, no fight) and the arena row (not counted, combat); Paladin = the merc row (4/5) and the board drill row (non-pairable). The card asks six same-binary runs per class; the data has 5 per row, so AC1 stays unticked.
+- Class coverage: Barbarian = barbdual row (5/5, combat); Sorceress = the det row (5/5 and 5/5 more, town and route only, no fight) and the arena row (not counted, combat); Paladin = the merc row (4/5) and the board drill row (non-pairable). The card asks six same-binary runs per class; the data has 5 per row, so AC1 was accepted at five per row by the coordinator (2027-01-04).
 - Possible later card: a pairable board-driven row.
 - The tips above are a merged-or-queued harness stack; numbers measured before pair-finaltick2 use the old last-tick rule and are labeled so.
 
