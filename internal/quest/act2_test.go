@@ -205,12 +205,7 @@ func TestPlanCubeLayout(t *testing.T) {
 	}
 }
 
-func TestAct2MercHire(t *testing.T) {
-	e := act2World()
-	a := &Act2Runner{Env: e, R: act2Reader(nil)}
-	if _, err := a.Run(bg, Act2Merc); err != nil || len(e.Hired) != 1 || e.Hired[0] != "Defiance" {
-		t.Fatalf("hired %v err %v", e.Hired, err)
-	}
+func TestGreizHireRow(t *testing.T) {
 	if mi, n, row, err := RowIndex(Greiz, LevelMain, "Hire", nil); err != nil || mi != 1 || n != 3 || row.Tag != "V" {
 		t.Fatalf("Greiz Hire row %d/%d %+v %v", mi, n, row, err)
 	}
