@@ -398,7 +398,7 @@ func (a gearAdapter) Equip(ctx context.Context) (bot.GearReport, error) {
 	if err == nil && len(r.Failed) > 0 && len(r.Swaps) == 0 {
 		err = errors.New(r.Failed[0])
 	}
-	return bot.GearReport{Swaps: r.Swaps}, err
+	return bot.GearReport{Swaps: r.Swaps, Worn: r.Worn}, err
 }
 func (a gearAdapter) Shop(ctx context.Context, budget int) (bot.GearReport, error) {
 	r := a.l.Shop(ctx, a.v, budget)

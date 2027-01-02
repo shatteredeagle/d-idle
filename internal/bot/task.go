@@ -732,14 +732,11 @@ func (a taskActs) markBossKilled(name string) {
 	r.loop.task.killed[name] = true
 }
 
-// countOwnExit counts a boss run the hero ended itself (a town portal, a chicken, a town trip) against the boss's
-// ownExitBudget; the run that spends it sets bossSpent so the board parks the chunk. A pause, re-plan or shutdown is no exit.
-func (r *Runner) countOwnExit(name string, budget int, err, cause error) {
-	own := portalOpened(err) || errors.Is(err, ErrLeftGame) ||
-		errors.Is(err, context.Canceled) && OwnExit(cause)
-	if err == nil || !own {
-		return
-	}
+// countOwnExit counts one board slice of a boss chunk that ended by the hero's own exit (an emergency town portal or a
+// death, on the way or in the arena) against the chunk's budget; the slice that spends it sets bossSpent so the board parks
+// the chunk, and the auto-retry rule lifts that park only after a level, body armour or a living merc more. A pause,
+// re-plan or shutdown is no exit.
+func (r *Runner) countOwnExit(name string, budget int) {
 	if r.loop.bossExits == nil {
 		r.loop.bossExits = map[string]int{}
 	}
@@ -775,9 +772,6 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 			return a.tag(err)
 		}
 		defer func() { r.brFinish(ret, context.Cause(ctx)) }()
-	}
-	if n := boss.OwnExitBudget(name); n > 0 && name != boss.NameBloodRaven {
-		defer func() { r.countOwnExit(name, n, ret, context.Cause(ctx)) }()
 	}
 	if td := r.d.Task; td != nil && td.Boss != nil {
 		if hold := r.bossRestartHold(name, r.latest()); hold != nil {

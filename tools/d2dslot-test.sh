@@ -26,6 +26,7 @@ fi
 # `bash tools/d2dslot-test.sh load`: admission refuses slot >= 4 on forced load (D2D_LOAD1) with exit 75 "host busy (load)" and
 # still admits at low load; needs the first 4 slots held, which the test does itself with flock (no d2d).
 if [ "${1:-}" = load ]; then
+	[ -n "${D2DSLOT:-}" ] || SLOT=$(dirname "$0")/d2dslot.sh # the repo copy, not a deployed one
 	T=$(mktemp -d); export HOME=$T D2D_SLOTS=6 D2D_ADMIT_WINDOW=1; fail=0; hp=
 	for n in 0 1 2 3; do f=/tmp/d2d-lab-slot-$n.lock; [ $n = 0 ] && f=/tmp/d2d-lab.lock; flock "$f" sleep 15 & hp="$hp $!"; done
 	sleep 1; nproc=$(nproc)
@@ -34,6 +35,11 @@ if [ "${1:-}" = load ]; then
 	if [ "$(awk '/^MemAvailable:/{print int($2/1048576)}' /proc/meminfo)" -gt 8 ]; then
 		D2D_LOAD1=0 bash "$SLOT" run -w 2 -- true >/dev/null 2>&1 || { echo "FAIL: low load refused"; fail=1; }
 	fi
+	# default 2.8 per core: 2.0 to 2.8 is no longer a load refusal, 3.0 is; the override moves the limit
+	out=$(D2D_LOAD1=$((nproc * 5 / 2)) bash "$SLOT" run -w 2 -- true 2>&1); echo "$out" | grep -q '(load)' && { echo "FAIL: 2.5/core refused on load"; fail=1; }
+	out=$(D2D_LOAD1=$((nproc * 2)) D2D_LOAD_PER_CORE_MAX=1.5 bash "$SLOT" run -w 2 -- echo no 2>&1); rc=$?
+	[ $rc = 75 ] && echo "$out" | grep -q 'host busy (load)' || { echo "FAIL: override 1.5 not refused at 2.0/core ($rc)"; fail=1; }
+	out=$(D2D_LOAD1=$((nproc * 4)) D2D_LOAD_PER_CORE_MAX=5 bash "$SLOT" run -w 2 -- true 2>&1); echo "$out" | grep -q '(load)' && { echo "FAIL: override 5 still refused at 4/core"; fail=1; }
 	kill $hp 2>/dev/null; rm -rf "$T"; [ $fail = 0 ] && echo "PASS load"; exit $fail
 fi
 N=${1:-4}

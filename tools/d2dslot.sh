@@ -6,7 +6,7 @@
 #   tools/d2dslot.sh pool                                     print/refresh ~/d2d-lab/slots/pool.json (read by internal/d2dreplay)
 # The pool size is a CEILING; admission control protects the host: slots 0..3 are admission-free, a slot >= 4 is
 # only taken when a 10 s host check passes (idle+nice, iowait, PSI io full, free memory; same rule as tools/capacity.sh),
-# or load1 per core > 2.0 (niced d2d runs look idle but queue: measured collapse at load1 36-40), else the wrapper waits and finally exits 75 with a "host busy" message.
+# or load1 per core > D2D_LOAD_PER_CORE_MAX (default 2.8, about load1 45 on 16 cores; a machine guard against queue collapse, not a load policy: lab work runs niced through any load), else the wrapper waits and finally exits 75 with a "host busy" message.
 # Slot n locks /tmp/d2d-lab-slot-n.lock; slot 0 IS the legacy /tmp/d2d-lab.lock, so scripts that still run
 # `flock /tmp/d2d-lab.lock ...` simply occupy slot 0. Env given to CMD:
 #   D2D_SLOT=n  D2D_SLOT_DIR=~/d2d-lab/slots/n (private run/devctl dir, created)  D2D_SOCK=$D2D_SLOT_DIR/d2d.sock
@@ -51,14 +51,14 @@ admit() {
 	nproc=$(nproc 2>/dev/null || echo 16)
 	psi=$(awk '$1=="full"{sub("avg60=","",$3); print int($3)}' /proc/pressure/io 2>/dev/null)
 	mem=$(awk '/^MemAvailable:/{print int($2/1048576)}' /proc/meminfo)
-	printf '%s\n%s\n' "$a" "$b" | awk -v np="$nproc" -v psi="${psi:-0}" -v mem="${mem:-99}" -v load1="$load1" '
+	printf '%s\n%s\n' "$a" "$b" | awk -v np="$nproc" -v psi="${psi:-0}" -v mem="${mem:-99}" -v load1="$load1" -v lmax="${D2D_LOAD_PER_CORE_MAX:-2.8}" '
 	{ t[NR]=0; for (i=2;i<=9;i++) t[NR]+=$i; id[NR]=$5+$3; iw[NR]=$6 }
 	END { d=t[2]-t[1]; if (d<=0) exit 0
 	  idle=100*(id[2]-id[1])/d; iow=100*(iw[2]-iw[1])/d; pred=idle-100/np
 	  r=""; if (pred<25) r=r sprintf(" idle+nice %.0f%% (after one more core %.0f%%) < 25%%;", idle, pred)
 	  if (iow>=40) r=r sprintf(" iowait %.0f%% >= 40%%;", iow)
 	  if (psi>=40) r=r sprintf(" PSI io full avg60 %d >= 40;", psi)
-	  if (load1/np>2.0) r=r sprintf(" (load) load1 %.1f per core %.2f > 2.0;", load1, load1/np)
+	  if (load1/np>lmax) r=r sprintf(" (load) load1 %.1f per core %.2f > %s;", load1, load1/np, lmax)
 	  if (mem<=8) r=r sprintf(" memory available %d GB <= 8 GB;", mem)
 	  if (r!="") { print r; exit 1 } }'
 }
