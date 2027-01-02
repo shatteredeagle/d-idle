@@ -726,7 +726,7 @@ func (t *Town) EquipFound(ctx context.Context) ([]string, error) {
 			}
 			continue
 		}
-		t.e.Log.Info("equip: found gear worn", "slot", g.name, "item", name)
+		t.e.Log.Info("equip: found gear worn", append([]any{"slot", g.name, "item", name}, t.WornItemKV(units[i])...)...)
 		done = append(done, name)
 	}
 	return done, errors.Join(first, t.h.CloseAll(ctx))
