@@ -34,16 +34,6 @@
     "leaves": 727,
     "numeric": 680
    },
-   "combat_bandhealth": {
-    "boolean": 0,
-    "exclude": [],
-    "files": 1,
-    "globs": [
-     "internal/combat/bandhealth.json"
-    ],
-    "leaves": 2,
-    "numeric": 2
-   },
    "decide": {
     "boolean": 48,
     "exclude": [],
@@ -132,7 +122,7 @@
    }
   },
   "rule": "numeric plus boolean leaves of the listed files, keys source/note/evidence* skipped",
-  "total": 2233
+  "total": 2231
  },
  "K": {
   "count": 551,
@@ -195,7 +185,7 @@
     "regex": "\\breturn\\s+(?:TownPortal|Chicken|CrowdAbandon|CrowdRetreat)\\b"
    },
    {
-    "count": 23,
+    "count": 22,
     "globs": [
      "internal/combat/*.go"
     ],
@@ -204,7 +194,7 @@
     "regex": "\\breturn\\s+(?:DrinkLife|DrinkMana|DrinkRejuv)\\b"
    },
    {
-    "count": 37,
+    "count": 33,
     "globs": [
      "internal/**/*.go",
      "cmd/**/*.go"
