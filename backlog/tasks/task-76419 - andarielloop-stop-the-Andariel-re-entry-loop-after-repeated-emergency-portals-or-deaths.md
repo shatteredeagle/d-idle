@@ -1,7 +1,7 @@
 ---
 id: TASK-76419
 title: 'andarielloop: stop the Andariel re-entry loop after repeated emergency portals or deaths'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T16:48:00Z'
@@ -27,6 +27,7 @@ owns:
   - "internal/bot/smithbudget_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 17:42'
 ---
 
 ## Description
