@@ -414,19 +414,6 @@ func (a bossActs) YieldBelow(line func(lifePct int, crowd func(radius int) int) 
 	return func() { a.g.f.SetStagedYield(nil) }
 }
 
-// MercWatch implements boss.MercWatcher: a script with MercWatchOff (Andariel) switches the fighter's merc-down leave rule off
-// for its run (card mercchores).
-func (a bossActs) MercWatch(on bool) func() {
-	if a.g.f == nil {
-		return func() {}
-	}
-	a.g.f.SetMercWatch(on)
-	if !on {
-		a.g.e.Log.Info("merc: watch off for the boss fight (a dead merc does not end it)")
-	}
-	return func() { a.g.f.SetMercWatch(true) }
-}
-
 func (a bossActs) Chicken(ctx context.Context) error {
 	a.g.noteTown("boss-chicken")
 	return a.g.f.Act(combat.WithCause(ctx, combat.EmitterBoss, "boss-chicken"), combat.Chicken)

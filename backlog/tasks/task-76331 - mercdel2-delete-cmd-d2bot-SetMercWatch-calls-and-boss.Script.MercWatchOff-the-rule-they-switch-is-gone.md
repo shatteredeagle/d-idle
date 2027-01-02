@@ -15,12 +15,11 @@ ordinal: 69568000
 card: "mercdel2"
 serves: "infra"
 no_milestone: "mercchurn leftovers, deletions under the knob freeze"
-branch: agent/mercleftovers
+branch: agent/mercdel2
 lane: next
-verified: U
-result: "not started: proposed deletion card, waits for mercchurn"
-partial: true
-partial_reason: "proposed, no code; starts after mercchurn merges"
+verified: offline
+result: "done: MercWatch (d2bot), MercWatcher interface and its use in run.go, Script.MercWatchOff (script.go, Andariel in act1.go) and mercwatch_test.go deleted; Fighter.SetMercWatch untouched (mercdel3). Lines before/after: boss.go 647/634, run.go 1235/1232, script.go 211/202, act1.go 207/206, mercwatch_test.go 48/0; total 2348/2274 (-74). Knobs: 0 added, none removed (count unchanged); paths: 5 files -> 4 (test file deleted). Behaviour: Andariel is no longer exempt from the merc-down leave rule (the fighter rule itself goes in mercdel3); merged, not verified live."
+evidence: "gofmt -l empty; go vet + go test -p 1 ./internal/boss ./cmd/d2bot ok; GOOS=windows go vet ./cmd/d2bot ./internal/boss ok; grep MercWatch cmd internal/boss empty"
 owns:
   - "cmd/d2bot/boss.go"
   - "internal/boss/act1.go"
@@ -39,5 +38,5 @@ Proposed, after mercchurn merges; do BEFORE mercdel3. Delete cmd/d2bot/boss.go M
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 MercWatch calls, MercWatchOff and its test deleted; go test -p 1 for internal/boss and cmd/d2bot green; line counts before/after in result
+- [x] #1 MercWatch calls, MercWatchOff and its test deleted; go test -p 1 for internal/boss and cmd/d2bot green; line counts before/after in result
 <!-- AC:END -->
