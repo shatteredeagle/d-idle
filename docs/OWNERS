@@ -541,6 +541,7 @@ internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc  credit-runner  mercdead2
 internal/merc/  credit-runner  dtdead-m4
 internal/merc/  credit-runner  dtown-merc
+internal/merc/  credit-runner  revivehold
 internal/merc/auraplan.go  credit-runner  palmercprayer
 internal/merc/farm.go  credit-runner  mercdel1
 internal/merc/farm_test.go  credit-runner  mercdel1
