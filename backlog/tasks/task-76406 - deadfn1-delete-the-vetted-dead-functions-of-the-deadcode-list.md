@@ -18,6 +18,7 @@ branch: agent/deadfn1
 lane: next
 epic: epic-decisiontree
 verified: U
+evidence: "go build ./cmd/... ./internal/...; per-package gofmt+go vet; labrun worker-host go vet ./... and go test -short -count=1 -p 4 ./... exit 0; decisionbudget --strict ok before and after"
 result: "Deleted 61 vetted-dead functions plus libFile and internal/launch/oog_wire.go (now empty) from the deadcode list, net -520 Go lines. Kept: Town.clvl (internal/town/rebuy.go, hot file of agent/dtdead-m5), gamePIDs (StartInstance still uses it). decisionbudget K 552 D 2231 L 562 before and after. Not verified live; proof = build + vet + per-package tests; neutral pair is lab's."
 owns:
   - "cmd/d2bot/"
