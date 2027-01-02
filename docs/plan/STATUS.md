@@ -404,7 +404,6 @@
 | pr4difflab | proposed | - | `docs/probes/pr4-setup-ops-differential.md` | - |
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | revivehold | proposed | - | `internal/merc/` | - |
-| mercdel1 | proposed | - | `internal/merc/farm.go`<br>`internal/merc/farm_test.go` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
@@ -476,14 +475,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f3ce8a8b85 01-02 11:51 `Merge agent/gearlog: Merge branch 'main' into gearlog` (gearlog)
+- b6b96c47ec 01-02 11:49 `Merge branch 'main' into gearlog` (-)
+- 30615eaea6 01-02 11:38 `Merge agent/mercdel1: Merge branch 'main' into mercdel1` (mercdel1)
+- bb08e3a7cd 01-02 11:35 `Merge branch 'main' into mercdel1` (-)
 - de2a744305 01-02 11:23 `Merge agent/mercdel3: Merge branch 'main' into mercdel3` (mercdel3)
 - a92df8be93 01-02 11:20 `Merge branch 'main' into mercdel3` (-)
 - aeaff2183e 01-02 11:15 `Merge agent/lab-cards-2027-01-02: doorbarb5: lab card, Barbarian door bench on the att5 earned saves` (lab-cards-2027-01-02)
 - 5243714de3 01-02 10:59 `Merge agent/mercdel2: Merge branch 'main' into mercdel2` (mercdel2)
 - 3a20241e8d 01-02 10:57 `Merge branch 'main' into mercdel2` (-)
 - cbe8d3cf89 01-02 10:45 `Merge agent/missiledodge-retire: Merge branch 'main' into missiledodge-retire` (missiledodge-retire)
-- 988006c605 01-02 10:42 `Merge branch 'main' into missiledodge-retire` (-)
-- 14f2bf387f 01-02 10:34 `Merge agent/revivehold: Merge branch 'main' into revivehold` (revivehold)
-- 7664efe613 01-02 10:32 `Merge branch 'main' into revivehold` (-)
-- d66fb81f57 01-02 10:29 `Merge agent/mercleftovers: Merge branch 'main' into mercleftovers` (mercleftovers)
 <!-- statusgen:end -->
