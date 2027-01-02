@@ -481,14 +481,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 01b137b71a 01-01 22:01 `Merge agent/stagedfix2: Merge branch 'main' into stagedfix2` (stagedfix2)
+- 13619c5daa 01-01 21:58 `Merge branch 'main' into stagedfix2` (-)
 - dd1774bf42 01-01 21:43 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
 - 0f767de439 01-01 21:40 `Merge branch 'main' into deadm4` (-)
+- a530d98842 01-01 21:39 `Merge origin/main into stagedfix2` (-)
 - 4b2c2b3a46 01-01 21:22 `Merge agent/dtlogtrip: Merge branch 'main' into dtlogtrip` (dtlogtrip)
 - 3714066c60 01-01 21:20 `Merge branch 'main' into dtlogtrip` (-)
 - 54dc7ce949 01-01 21:16 `Merge origin/main into deadm4; card owns the merc-policy contract it edits` (-)
+- 8fb8f650af 01-01 21:10 `Merge branch 'main' into stagedfix2` (-)
 - 03ba4223af 01-01 20:58 `Merge origin/main into deadm4` (-)
-- f82193f7b4 01-01 20:55 `Merge agent/dtdead-m6: Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (dtdead-m6)
-- 087fd34eb8 01-01 20:51 `Merge origin/main into dtlogtrip` (-)
-- 3746d3c238 01-01 20:51 `Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (-)
-- 608eaa4e5a 01-01 20:47 `Merge agent/dtbudget-gate: Merge branch 'main' into dtbudget-gate` (dtbudget-gate)
 <!-- statusgen:end -->

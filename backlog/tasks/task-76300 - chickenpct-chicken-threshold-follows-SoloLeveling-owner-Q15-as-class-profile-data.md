@@ -1,7 +1,7 @@
 ---
 id: TASK-76300
 title: 'chickenpct: chicken threshold follows SoloLeveling (owner Q15), as class-profile data'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T19:29:00Z'
@@ -40,6 +40,7 @@ result: "SoloLeveling LifeChicken softcore 10 (hardcore 60), all classes; global
 evidence: "go test -p 1 ./internal/combat ./internal/env ./tools/knobdump (chickenpct_test.go); docs/chickenpct.md"
 verify_by: [live-arm]
 live_check: "earned run: chicken exits and deaths at line 10 versus 25"
+updated_date: '2027-01-02 02:58'
 ---
 
 ## Description

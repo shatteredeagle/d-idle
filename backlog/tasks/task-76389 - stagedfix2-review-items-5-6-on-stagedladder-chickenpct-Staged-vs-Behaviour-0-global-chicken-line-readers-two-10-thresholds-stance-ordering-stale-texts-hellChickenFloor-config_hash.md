@@ -1,7 +1,7 @@
 ---
 id: TASK-76389
 title: 'stagedfix2: review items 5-6 on stagedladder/chickenpct (Staged() vs Behaviour 0, global chicken line readers, two +10 thresholds, stance ordering, stale texts, hellChickenFloor, config_hash)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T01:03:00Z'
@@ -62,6 +62,7 @@ result: "Carries agent/chickenpct (TASK-76300). D2-2 Staged() now honors boss.be
 evidence: "go test -count=1 -short ./internal/combat ./internal/resource ./internal/decide ./internal/boss ./internal/env; go run ./cmd/effcfg --app --check"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 02:58'
 ---
 
 ## Description
