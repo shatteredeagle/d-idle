@@ -18,7 +18,9 @@ serves: "upstream"
 no_milestone: "upstream PRs, decomp lane"
 branch: agent/d4rufffix
 lane: next
-verified: U
+verified: offline
+result: "Fork branch fid/timedstate-d4-r2-fix tip 930201485 (r2 + ruff B007 rename), pushed to the private remote; presubmit --quick 0 FAIL 4 WARN, pr_guard 0/0, 16 tests exit 0, differential 0/0/0. Verified offline on the worker host, no live game; gate 4 recompute and the committer step stay open."
+evidence: "docs/upstream/timedstate-d4-r2-fix-result.md; git ls-remote on the private remote fid/timedstate-d4-r2-fix"
 owns:
   - "docs/research/pr-timedstate-d4-evidence-pack.md"
   - "docs/upstream/timedstate-d4-r2-fix-result.md"
@@ -37,6 +39,6 @@ Coordinator 2027-01-04 decision after d4packfix (TASK-76400): fix on a new fork 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fork branch fid/timedstate-d4-r2-fix = r2 + the ruff B007 fix (tools/emu/state_length.py:242) as a NEW commit (r2 not amended), pushed to the private remote the same day; presubmit --quick exit 0; 15 data-free tests + test_state_length exit 0 on that tip
-- [ ] #2 Pack updated with the new tip; result doc docs/upstream/timedstate-d4-r2-fix-result.md; committer stays an owner step at post time (final squashed tip)
+- [x] #1 Fork branch fid/timedstate-d4-r2-fix = r2 + the ruff B007 fix (tools/emu/state_length.py:242) as a NEW commit (r2 not amended), pushed to the private remote the same day; presubmit --quick exit 0; 15 data-free tests + test_state_length exit 0 on that tip
+- [x] #2 Pack updated with the new tip; result doc docs/upstream/timedstate-d4-r2-fix-result.md; committer stays an owner step at post time (final squashed tip)
 <!-- AC:END -->

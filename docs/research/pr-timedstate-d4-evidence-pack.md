@@ -1,6 +1,8 @@
-# PR candidate evidence pack: a state put with length 0 has no end (Taunt) (fid/timedstate-d4-r2)
+# PR candidate evidence pack: a state put with length 0 has no end (Taunt) (fid/timedstate-d4-r2-fix)
 
 > status: narrowed 2026-12-23 (card d4narrow, TASK-75715) after the independent verifier (`docs/upstream/verifier-timedstate-d4-2026-12-23.md`, verdict INCOMPLETE, not refuted, GO on the narrowed claim once gate 4 is done). The claim below is the narrowed one; the old wording ("game.exe's Taunt has no end") is withdrawn. Earlier status: current, 2026-12-23 (card tsd4pack, TASK-75555, Sonnet; offline: no game, no d2d slot, no live drill; nothing pushed to GitHub or posted). Parent: `timedstate-d4-gate.md` (verdict: harness missing), `covstates2-trace.md` (D4). The fork branch is private; the commit below is on the private remote.
+
+> status update 2027-01-04 (card d4rufffix, TASK-76402): the branch to post from is now `fid/timedstate-d4-r2-fix` (private remote, tip `930201485`: r2 `2a2c4fd8e` plus ONE commit renaming the unused loop variable at `tools/emu/state_length.py:242`, ruff B007; V `git ls-remote`). The owner squashes r2 + the ruff fix (or cherry-picks both) at post time; his committer step covers that final squashed tip. `presubmit --quick` on it: 0 FAIL, 4 WARN; pr_guard 0/0; tests and differentials re-run: `docs/upstream/timedstate-d4-r2-fix-result.md`. Gate 4 stays: recompute on the final content (lane-lab recipe `~/.cache/tick/d4-gate4-recompute.md`), not carried over.
 
 > status update 2027-01-04 (card d4packfix, TASK-76400): rebased to r2 (`fid/timedstate-d4-r2`, tip `2a2c4fd8e`, upstream base `578d3e3ef`) and edited per the round-2 verifier (INCOMPLETE, not refuted; the report is in the coordinator's cache, its wording is used verbatim in 8a). The r2 test re-run is in `docs/upstream/timedstate-d4-r2-tests.md`. Where a section below still names r1 (`f92130072`, `4c5eb09ce`) it says so: that is the history of the measured gate-4 run.
 
@@ -18,12 +20,12 @@ Fix (one line plus a comment, `components/game/fight/strike.cpp` in the curse do
 
 | Item | Value |
 |---|---|
-| Fork branch (private remote only) | `fid/timedstate-d4-r2`, one commit on upstream `578d3e3ef`, tip `2a2c4fd8e` (V: read in the fork repo). The r1 branch (`fid/timedstate-d4-r1`, tip `f92130072`, base `4c5eb09ce`) is the history of the gate-4 run only |
+| Fork branch (private remote only) | post from `fid/timedstate-d4-r2-fix`, tip `930201485` (V `git ls-remote`): `fid/timedstate-d4-r2` (`2a2c4fd8e`, one commit on upstream `578d3e3ef`) plus one ruff commit; the owner squashes both. r2 itself is unchanged (V). The r1 branch (`fid/timedstate-d4-r1`, tip `f92130072`, base `4c5eb09ce`) is the history of the gate-4 run only |
 | Files | `components/game/fight/strike.cpp` (+3 -1, V `git diff --stat 578d3e3ef fid/timedstate-d4-r2`: 5 files, 739 insertions, 1 deletion), `tests/game/test_state_length.cpp`, `tests/state_length_cases.inc` (300 frozen game.exe answers), `tools/emu/state_length.py` (the oracle), `tools/emu/README.md` (one row) |
 | Our copy of the oracle | `tools/emu/tsd4_fight.py` (this repo, same file; the fork's `state_length.py`) |
 | Commit author and committer | author: the owner's noreply identity, no Claude trailer, body 3 lines, `Agent: Claude Code`. COMMITTER of `2a2c4fd8e` is `Claude <noreply@anthropic.com>` (V read, `git log --format='%an|%cn'`; the r1 commit had the owner as committer, the cherry-pick onto r2 changed it). Gate 7 needs authored AND committed as the owner: **committer set by the owner at post time** (step in section 9; this pack and its agents never rewrite the commit or forge an identity) |
-| pr_guard | `python3 tools/pr_guard.py upstream/main`: `0 FAIL, 0 WARN` (V run on r1; S on r2, rebase result; not re-run here) |
-| `tools/presubmit.py --quick` | r1: printed nothing (V run). r2: 1 FAIL (ruff B007, `tools/emu/state_length.py:242`), 4 WARN (V run 2027-01-04; `docs/upstream/timedstate-d4-r2-tests.md`); an open item for the coordinator: a fix is a change on the fork branch |
+| pr_guard | `python3 -I tools/pr_guard.py upstream/main HEAD`: `0 FAIL, 0 WARN` (V run on r1 and on r2-fix `930201485`, exit 0) |
+| `tools/presubmit.py --quick` | r1: printed nothing (V run). r2: 1 FAIL (ruff B007, `tools/emu/state_length.py:242`), 4 WARN (V run 2027-01-04; `docs/upstream/timedstate-d4-r2-tests.md`). r2-fix `930201485`: 0 FAIL, 4 WARN (same four, V run; `docs/upstream/timedstate-d4-r2-fix-result.md`) |
 
 The harness this pack rests on is new: the old `cs2_run.sh` d2d-real binary no longer builds (`Monster::cry` was removed). `test_state_length` casts each put through `Fight::spot`, the real curse do (`kCurse` / `kTaunt` arm of `strike.cpp`), on a Monster in range, with typed-in Skills rows (`d2d::test::TestData`: made-up rows, no game data) and `auralen` set to the case's length; it reads `monster.curse` after every put.
 
@@ -53,12 +55,12 @@ Mutants of the fixed line (focus / mix, differing cases; the mutant is killed wh
 
 M11 and M12 only differ from the fix for lengths 1 to 24 (or below 25), which no skill has (limits, L2).
 
-Related tests on r2 and its parent `578d3e3ef` (V run today, table in the tests doc): all 15 data-free tests and `test_state_length` exit 0 on r2, the same 15 exit 0 on the parent; the 5 game-data tests exit 0 with data on both (77 without); `test_sk_resist --resist` d2d output is byte-identical r2 vs parent (67,628 cases); `tools/presubmit.py --quick`: 1 FAIL (ruff B007 at `tools/emu/state_length.py:242`, a harness loop variable; needs a change on the fork branch, coordinator's call) and 4 WARN. The r1 run follows (V run on r1): `test_curse_gates`, `test_curse_put`, `test_monster_curse_area`, `test_shrine_curse_slot`, `test_taunt_leader`, `test_taunt_pick`, `test_taunt_after`, `test_life_tap`, `test_overseer_whip`, `test_area_walk`, `test_monster_foe_res`, `test_cloak_of_shadows`, `test_death_states_containers`, `test_minion_search`, `test_deaths_boss_hooks` and the new `test_state_length`: exit 0. `test_curse_resistance`, `test_target_cursed`, `test_iron_maiden`, `test_sk_resist`, `test_taunt_think`, `test_cursed_search_think` exit 77 (they need game data; not run). The new test fails on the parent (assertion on the first Taunt put) and passes on the tip.
+Related tests on r2 and its parent `578d3e3ef` (V run today, table in the tests doc): all 15 data-free tests and `test_state_length` exit 0 on r2, the same 15 exit 0 on the parent; the 5 game-data tests exit 0 with data on both (77 without); `test_sk_resist --resist` d2d output is byte-identical r2 vs parent (67,628 cases); `tools/presubmit.py --quick`: 1 FAIL (ruff B007 at `tools/emu/state_length.py:242`, a harness loop variable) and 4 WARN on r2; fixed on `fid/timedstate-d4-r2-fix` (0 FAIL). The r1 run follows (V run on r1): `test_curse_gates`, `test_curse_put`, `test_monster_curse_area`, `test_shrine_curse_slot`, `test_taunt_leader`, `test_taunt_pick`, `test_taunt_after`, `test_life_tap`, `test_overseer_whip`, `test_area_walk`, `test_monster_foe_res`, `test_cloak_of_shadows`, `test_death_states_containers`, `test_minion_search`, `test_deaths_boss_hooks` and the new `test_state_length`: exit 0. `test_curse_resistance`, `test_target_cursed`, `test_iron_maiden`, `test_sk_resist`, `test_taunt_think`, `test_cursed_search_think` exit 77 (they need game data; not run). The new test fails on the parent (assertion on the first Taunt put) and passes on the tip.
 
 ## 4. Commands (worker host with the game data; paste in this order)
 
 ```sh
-cd <fork checkout> && git switch fid/timedstate-d4-r2
+cd <fork checkout> && git switch fid/timedstate-d4-r2-fix
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C build test_state_length
 cd tools/emu && uv sync && export D2_MPQ_DIR=/path/to/data
 set -o pipefail
@@ -146,7 +148,7 @@ Body:
 >
 > Reproduce (worker with the game data; the oracle needs `D2_MPQ_DIR`):
 > ```
-> git switch fid/timedstate-d4-r2
+> git switch fid/timedstate-d4-r2-fix
 > cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C build test_state_length
 > cd tools/emu && uv sync && export D2_MPQ_DIR=/path/to/data
 > uv run python state_length.py gen 100000 20261223 > cases.tsv
@@ -169,7 +171,7 @@ Notes for the poster (not part of the body): the phrase "no other unit differs" 
 | 1 Differential | numbers in section 3 (r2 re-run in `docs/upstream/timedstate-d4-r2-tests.md`); reproduce commands in 8a |
 | 2 Addresses | narrowed claim, section 5 (V read, round 2 re-derived the chain); pr_guard 0/0 (S) |
 | 3 Statistics | none |
-| 4 Scope | related tests and `presubmit.py --quick` re-run on r2 and its parent: the tests doc. **Remaining: gate-4 state hashes on an r2 lab build. Carried over from r1 base (`4c5eb09ce`), decision for the coordinator** (fix line and harness identical on r2; an r2 lab build needs the lab patch set re-applied, not done here: J that the Taunt scenario result carries over, not a measurement on the branch to be posted) |
+| 4 Scope | related tests and `presubmit.py --quick` re-run on r2 and its parent: the tests doc. **Remaining: gate-4 state hashes recomputed on the final content (`fid/timedstate-d4-r2-fix`, r2 lab build; lane-lab recipe `~/.cache/tick/d4-gate4-recompute.md`), not carried over. Until then the r1 base (`4c5eb09ce`) numbers stand as history** (fix line and harness identical on r2; an r2 lab build needs the lab patch set re-applied, not done here: J that the Taunt scenario result carries over, not a measurement on the branch to be posted) |
 | 5 Verifier | round 1 and round 2 (INCOMPLETE, not refuted; GO once these edits and the test re-run are in) |
 | 6 Limits | the Limits block in 8a |
 | 7 Their rules | author is the owner's noreply identity; **committer must be the owner too: set by the owner at post time** (section 9); `Agent: Claude Code` in the PR body; commit body 3 lines |
@@ -177,10 +179,10 @@ Notes for the poster (not part of the body): the phrase "no other unit differs" 
 
 ## 9. Commands not run (the owner's standing go applies only to a `PROOF: complete` pack)
 
-Gate-7 step, owner only, at post time: the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step.
+Gate-7 step, owner only, at post time (the committer step covers the final squashed tip of r2 + the ruff fix, `fid/timedstate-d4-r2-fix`): the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step.
 
 ```sh
-git push origin fid/timedstate-d4-r2                       # GitHub fork; NOT run
+git push origin fid/timedstate-d4-r2-fix                      # GitHub fork; NOT run
 gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r2   # NOT run
 ```
 
