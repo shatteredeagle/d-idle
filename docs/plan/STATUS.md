@@ -422,7 +422,7 @@
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/` | - |
 | dtdead-m4 | proposed | - | `internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go` | - |
 | dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
-| dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/` | - |
+| dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
 | dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
 | dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
 | dttrip-rule | proposed | - | `internal/resource/`<br>`internal/town/`<br>`docs/probes/dt-trip-rule.md` | - |
@@ -482,6 +482,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f82193f7b4 01-01 20:55 `Merge agent/dtdead-m6: Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (dtdead-m6)
+- 3746d3c238 01-01 20:51 `Merge remote-tracking branch 'origin/main' into agent/dtdead-m6` (-)
 - 608eaa4e5a 01-01 20:47 `Merge agent/dtbudget-gate: Merge branch 'main' into dtbudget-gate` (dtbudget-gate)
 - c15ed1fbae 01-01 20:41 `Merge branch 'main' into dtbudget-gate` (-)
 - 8782bea258 01-01 20:32 `Merge agent/dtlogsafety: Merge branch 'main' into dtlogsafety` (dtlogsafety)
@@ -490,6 +492,4 @@
 - a0c27a1ec0 01-01 20:22 `Merge agent/stageddrill: Merge origin/main into stageddrill` (stageddrill)
 - 387269c128 01-01 20:14 `Merge origin/main into stageddrill` (-)
 - 5a5778f163 01-01 20:03 `Merge branch 'main' into dtlogsafety` (-)
-- 128fec8912 01-01 19:43 `Merge agent/stagedfix: Merge branch 'main' into stagedfix` (stagedfix)
-- 3f2cfdf0d0 01-01 19:40 `Merge branch 'main' into stagedfix` (-)
 <!-- statusgen:end -->

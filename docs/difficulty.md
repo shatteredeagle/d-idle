@@ -214,7 +214,7 @@ Each item: what, the exact numbers, tag of the numbers. P1 first. All are offlin
 5. Is the purediablo/Maxroll per-class immunity text worth fetching with the worker host headless browser for the class workaround section?
 
 ## Wiring (WIREUP)
-`combat.EntryGate` is called from `Plan.EntryAllowed` (internal/bot/plan.go): `DifficultyFor` no longer offers Nightmare/Hell below the act 1 floor, and the planner (`target0`) excludes a picked step the gate refuses and re-picks. Area monster level is not passed (0): only the act floor and the Hell act 1 dungeon floor apply. Act 1 "dungeon" = area id > 7 and != 17 (S, levels.tsv ids from memory). The progression-nightmare.json Blood Moor enter level is now 36 (both copies).
+`combat.EntryGate` is called from `Plan.EntryAllowed` (internal/bot/plan.go): the planner (`target0`) excludes a picked step the gate refuses and re-picks. Area monster level is not passed (0): only the act floor and the Hell act 1 dungeon floor apply. Act 1 "dungeon" = area id > 7 and != 17 (S, levels.tsv ids from memory). The progression-nightmare.json Blood Moor enter level is now 36 (both copies).
 Merc: `Runner.mercChore` (resource.go) hires in Lut Gholein when no merc was ever seen and gold >= `Bot.MercHireMinGold`; revives only with `Bot.MercReviveUnverified` (default off, U dialog). Needs a `bot.MercTown` on the Townsman (`cmd/d2bot/merc_adapter.go`). Hire still needs a RowPicker (U).
 
 ## Wiring (MISSILES)
