@@ -151,6 +151,8 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	c.Write([]byte("monsters\n")) // the log shows no boss run start yet: no write
 	crd.ReadString('\n')
 	crd.ReadString('\n')
+	c.Write([]byte("ping\n")) // the relay has finished its work on the monsters reply once it answers this
+	crd.ReadString('\n')
 	f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
 	f.WriteString(`{"msg":"boss start","kind":"run"}` + "\n")
 	f.Close()
@@ -166,7 +168,7 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	}
 	c.Close()
 	log := r.Stop()
-	want := []string{"debug players", "monsters", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
+	want := []string{"debug players", "monsters", "ping", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}
