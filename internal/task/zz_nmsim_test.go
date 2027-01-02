@@ -9,11 +9,12 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/task"
 )
 
-// NMSIM: a goals.Manager with the real difficulty chain rules (task.NextDifficulty, task.ReadyForNext,
-// task.EntryLevel, as wired by cmd/d2bot taskChain) drives a fake runner through normal_all -> nightmare_all ->
+// NMSIM: a goals.Manager with the real difficulty chain rules (task.NextDifficulty, task.EntryLevel
+// and the resist gate, as wired by cmd/d2bot taskChain) drives a fake runner through normal_all -> nightmare_all ->
 // hell_all and a farm runs goal. The runner is a model (levels, quests gated by the real campaign entry floors,
 // strikes that park a quest, timed self pauses, crashes), so what is tested is the manager and chain bookkeeping.
 // The runner's rules are U (invented numbers); the invariants are what matters.
@@ -28,7 +29,7 @@ type zmsWorld struct {
 	diff    d2.Difficulty
 	done    map[string]int // campaign template -> quests done (the game remembers them)
 	diffLog []d2.Difficulty
-	gateBad []string // campaigns entered although ReadyForNext refused (U: a gap, see TestZMSResistGateAtStart)
+	gateBad []string // campaigns entered although the gate refused (U: a gap, see TestZMSResistGateAtStart)
 }
 
 func (w *zmsWorld) rawRes() d2.Resists {
@@ -56,7 +57,7 @@ func (r *zmsRunner) Start(g goals.Goal) error {
 	r.starts = append(r.starts, g.ID+":"+string(g.Type)+":"+g.Params.Template)
 	if g.Type == goals.Campaign {
 		if d := zmsDiff(g.Params.Template); d > r.w.diff {
-			if ok, _ := task.ReadyForNext(zmsName(d), r.w.lvl, ptr(r.w.rawRes())); !ok {
+			if ok, _ := zmsReady(zmsName(d), r.w.lvl, ptr(r.w.rawRes())); !ok {
 				r.w.gateBad = append(r.w.gateBad, fmt.Sprintf("%s entered at clvl %d", g.Params.Template, r.w.lvl))
 			}
 			r.w.diff = d
@@ -180,10 +181,25 @@ type zmsSim struct {
 	restarts int
 }
 
+// zmsReady is the readiness rule of the model: the campaign's first entry floor plus the resist gate (res are raw).
+func zmsReady(next string, clvl int, res *d2.Resists) (bool, string) {
+	target := map[string]d2.Difficulty{"nightmare": d2.Nightmare, "hell": d2.Hell}[next]
+	if target == 0 {
+		return false, "no next difficulty"
+	}
+	if clvl < task.EntryLevel(next) {
+		return false, "clvl below the " + next + " act 1 floor"
+	}
+	if g := leveler.ResistGate(target, *res); !g.OK {
+		return false, g.Why
+	}
+	return true, ""
+}
+
 func zmsChain(w *zmsWorld) *goals.Chain {
 	ready := func(next string, clvl int) (bool, string) {
 		r := w.rawRes()
-		return task.ReadyForNext(next, clvl, &r)
+		return zmsReady(next, clvl, &r)
 	}
 	return &goals.Chain{Next: task.NextDifficulty, Ready: ready, Floor: task.EntryLevel}
 }
