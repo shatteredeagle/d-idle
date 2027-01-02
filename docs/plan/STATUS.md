@@ -434,6 +434,7 @@
 | epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
 | epicrule | proposed | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
+| deadfn1 | in-progress | - | `cmd/d2bot/`<br>`cmd/d2cheat/`<br>`cmd/d2dview/`<br>`cmd/d2soak/`<br>`cmd/didlebundle/`<br>`internal/agency/`<br>`internal/api/`<br>`internal/bot/`<br>`internal/campaign/`<br>`internal/charsel/`<br>`internal/combat/`<br>`internal/d2dctl/`<br>`internal/d2dsoakstat/`<br>`internal/d2dtown/`<br>`internal/data/`<br>`internal/dbusmini/`<br>`internal/dbusmini/sni/`<br>`internal/decide/`<br>`internal/delivery/`<br>`internal/gclock/`<br>`internal/gear/`<br>`internal/launch/`<br>`internal/legit/`<br>`internal/lootrules/`<br>`internal/nav/`<br>`internal/questboard/`<br>`internal/resource/`<br>`internal/saves/`<br>`internal/scenario/`<br>`internal/task/`<br>`internal/town/`<br>`internal/town/sim/`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`internal/watch/palfeed/`<br>`docs/oog.md`<br>`docs/d2d-backend.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
@@ -477,14 +478,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b2b9e8480b 01-02 00:32 `Merge agent/dtpairrows: Merge branch 'main' into dtpairrows` (dtpairrows)
-- 438a6ff023 01-02 00:30 `Merge branch 'main' into dtpairrows` (-)
-- 60bb42749c 01-02 00:22 `Merge agent/forcing: Merge branch 'main' into forcing` (forcing)
-- 4bb7bc5893 01-02 00:19 `Merge branch 'main' into forcing` (-)
-- b846bbb4bf 01-02 00:07 `Merge agent/dtgolden: Merge branch 'main' into dtgolden` (dtgolden)
-- f7abc0aefc 01-02 00:04 `Merge branch 'main' into dtgolden` (-)
-- 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
-- 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
-- 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
-- e0c7399eeb 01-01 23:34 `Merge branch 'main' into dtdead-m7` (-)
+- 674c6eb663 01-02 01:40 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
+- af960aa482 01-02 01:38 `Merge branch 'main' into deadm3` (-)
+- bee257b806 01-02 01:32 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
+- 2d12d883d1 01-02 01:29 `Merge branch 'main' into dtlogmerc` (-)
+- 3ed4c398a3 01-02 01:27 `Merge agent/deadcodeexp: Merge branch 'main' into deadcodeexp` (deadcodeexp)
+- cb4020217d 01-02 01:25 `Merge branch 'main' into deadcodeexp` (-)
+- 3feb1cdcb0 01-02 01:22 `Merge agent/deadcodeci: Merge branch 'main' into deadcodeci` (deadcodeci)
+- 3b044a48e0 01-02 01:18 `Merge branch 'main' into deadcodeci` (-)
+- 113ac4ccf6 01-02 00:53 `Merge agent/deadfn1: Merge branch 'main' into deadfn1` (deadfn1)
+- 44c35198e9 01-02 00:50 `Merge branch 'main' into deadfn1` (-)
 <!-- statusgen:end -->

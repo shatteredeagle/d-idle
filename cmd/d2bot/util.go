@@ -8,7 +8,6 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"reflect"
 	"strconv"
 	"strings"
 
@@ -164,17 +163,4 @@ func moveIfAbsent(from, to string) error {
 // gate is the runner's per-class readiness (opt-in hop: ready and the owner said go).
 func taskChain(gate func(next string, clvl int) (ok bool, why string)) *goals.Chain {
 	return &goals.Chain{Next: task.NextDifficulty, Ready: gate, Floor: task.EntryLevel}
-}
-
-// hasGoal reports whether the manager already holds a goal of the same type and parameters, in any state.
-func hasGoal(m *goals.Manager, g goals.Goal) bool {
-	if g.Normalize() != nil {
-		return false // Add reports the error
-	}
-	for _, e := range m.Goals() {
-		if e.Type == g.Type && reflect.DeepEqual(e.Params, g.Params) {
-			return true
-		}
-	}
-	return false
 }

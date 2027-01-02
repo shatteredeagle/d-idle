@@ -227,11 +227,6 @@ func (s *corpusSeed) rect(level int) (d2map.Rect, bool) {
 	return d2map.Rect{X: f.OX * 5, Y: f.OY * 5, W: f.W * 5, H: f.H * 5}, true
 }
 
-func (s *corpusSeed) origin(level int) input.Point {
-	r, _ := s.rect(level)
-	return input.Point{X: r.X, Y: r.Y}
-}
-
 // corpusWorld is one built sim for a crossing from -> to with the levels it needs.
 type corpusWorld struct {
 	s      *sim

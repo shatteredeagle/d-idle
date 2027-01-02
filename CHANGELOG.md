@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into deadcodeexp <!--sg:agent/deadcodeexp-->
+- Merge branch 'main' into deadcodeci <!--sg:agent/deadcodeci-->
+- Merge branch 'main' into deadfn1 <!--sg:agent/deadfn1-->
+- Merge branch 'main' into bossset <!--sg:agent/bossset-->
 - Merge branch 'main' into dtpairrows <!--sg:agent/dtpairrows-->
 - Merge branch 'main' into forcing <!--sg:agent/forcing-->
 - Merge branch 'main' into dtgolden <!--sg:agent/dtgolden-->

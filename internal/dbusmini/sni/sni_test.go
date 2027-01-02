@@ -38,8 +38,6 @@ func newWatcher(t *testing.T, b *fakebus.Bus) *fakeWatcher {
 	return w
 }
 
-func (w *fakeWatcher) count() int { w.mu.Lock(); defer w.mu.Unlock(); return len(w.regs) }
-
 // registeredOnly reports whether the watcher got at least one registration and every one named name. More than one
 // is legal: the NameOwnerChanged signal for the new watcher can arrive after the retry tick already registered, and
 // the item then registers again (observed under load, the old "== 1" wait then never became true).

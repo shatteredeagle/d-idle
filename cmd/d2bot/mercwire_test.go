@@ -1040,8 +1040,6 @@ func TestKitFollowsBeltPlan(t *testing.T) {
 	}
 }
 
-func withKnown(s merc.MercState) merc.MercState { s.GearKnown = true; return s }
-
 // mercrevive B1: an empty belt shops first (survival), then the revive runs on gold alone, for a caster and a melee class.
 func TestEmptyBeltShopsBeforeTheRevive(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
