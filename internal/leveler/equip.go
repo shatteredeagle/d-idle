@@ -19,6 +19,8 @@ type EquipReport struct {
 	Swaps  []string
 	Failed []string
 	Err    error
+	// Worn is the ItemKV fields of every swapped-in item (logging only).
+	Worn []any
 }
 
 // gearState splits the snapshot's items into worn items and pack candidates.
@@ -231,7 +233,13 @@ func (l *Leveler) Equip(ctx context.Context) (rep EquipReport) {
 			}
 			continue
 		}
-		l.logf("equipped", "swap", sw[0].String())
+		kv := []any{"swap", sw[0].String()}
+		if l.o.ItemKV != nil {
+			w := l.o.ItemKV(sw[0].Item.Unit)
+			kv = append(kv, w...)
+			rep.Worn = append(rep.Worn, w...)
+		}
+		l.logf("equipped", kv...)
 		rep.Swaps = append(rep.Swaps, sw[0].String())
 		l.mu.Lock()
 		l.stats.EquipMoves++

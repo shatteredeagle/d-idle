@@ -44,6 +44,8 @@ type Options struct {
 	// Pinned says whether the player pinned the body slot (watch screen, docs/inventory-ui.md); a pinned slot is never
 	// swapped or shopped for. Nil: no pins.
 	Pinned func(body int) bool
+	// ItemKV adds log fields for an item that was just equipped (town.WornItemKV; the leveler cannot import town). Optional.
+	ItemKV func(d2.Unit) []any
 }
 
 func (l *Leveler) newHand() *hand.Hand {
