@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f3ce8a8b85 01-02 11:51 `Merge agent/gearlog: Merge branch 'main' into gearlog` (gearlog)
+- b6b96c47ec 01-02 11:49 `Merge branch 'main' into gearlog` (-)
 - 30615eaea6 01-02 11:38 `Merge agent/mercdel1: Merge branch 'main' into mercdel1` (mercdel1)
 - bb08e3a7cd 01-02 11:35 `Merge branch 'main' into mercdel1` (-)
 - de2a744305 01-02 11:23 `Merge agent/mercdel3: Merge branch 'main' into mercdel3` (mercdel3)
@@ -483,6 +485,4 @@
 - 5243714de3 01-02 10:59 `Merge agent/mercdel2: Merge branch 'main' into mercdel2` (mercdel2)
 - 3a20241e8d 01-02 10:57 `Merge branch 'main' into mercdel2` (-)
 - cbe8d3cf89 01-02 10:45 `Merge agent/missiledodge-retire: Merge branch 'main' into missiledodge-retire` (missiledodge-retire)
-- 988006c605 01-02 10:42 `Merge branch 'main' into missiledodge-retire` (-)
-- 14f2bf387f 01-02 10:34 `Merge agent/revivehold: Merge branch 'main' into revivehold` (revivehold)
 <!-- statusgen:end -->

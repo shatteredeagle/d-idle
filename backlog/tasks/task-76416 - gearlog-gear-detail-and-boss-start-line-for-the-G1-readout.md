@@ -1,7 +1,7 @@
 ---
 id: TASK-76416
 title: 'gearlog: gear detail and boss-start line for the G1 readout'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T16:28:00Z'
@@ -29,6 +29,7 @@ owns:
   - "internal/town/rebuy.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 16:49'
 ---
 
 ## Description
