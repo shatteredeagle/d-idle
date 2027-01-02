@@ -24,11 +24,8 @@ so this golden extends that record and does not replace it.
 What is not covered (U):
 
 - the encounter row of a live boss run (`stagedLine`, the chicken line replaced while a boss run is live);
-- the bandhealth table by character level: every row is the default row, and the golden fails if one sets a line;
 - the supply class row when it holds the same number as the knob (the call cannot tell the two apart; only reachable
   with `town.classSupply` 1, which is dark);
 - M6 covers the board's Andariel act gate (Normal only has rows, Nightmare and Hell print `-` / no-row), not the
   campaign's boss level rows of `boss_levels.go`;
 - M7 is the combat table the class and build resolve to; the desk plan and catalogue choice are the bot's.
-- the safety rule's `apply` (knob replaced by a non-zero rule field) is unexported in `combat`; the resolver mirrors it
-  in two lines. A request to the hero lane: export `SafetyRule.Apply` so the resolver calls it.

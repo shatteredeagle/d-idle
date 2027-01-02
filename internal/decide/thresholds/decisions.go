@@ -20,21 +20,12 @@ func b2i(b bool) int {
 }
 
 // survival is M1 (leave the field) and M3 (fight, flee, potion): the drink and chicken lines, the crowd numbers and the
-// early portal line. The Fighter applies knobs -> drink row -> safety rule (mode overlay) -> bandhealth row; the band rows
-// are level dependent, so the cell states that the table sets nothing at any level (or the cell is an error).
+// early portal line. The Fighter applies knobs -> drink row -> safety rule (the bandhealth table and the mode overlay are
+// gone, card dtdead-m3).
 func survival(h Hero, pr *combat.Profile, t, def env.Tuning) ([]Cell, error) {
 	lines, err := combat.ResolveDrink(h.Class, h.Build, t.Combat)
 	if err != nil {
 		return nil, err
-	}
-	for clvl := 1; clvl <= 99; clvl++ {
-		b, err := combat.BandedTuning(t.Combat, clvl, h.Diff)
-		if err != nil {
-			return nil, err
-		}
-		if b != t.Combat {
-			return nil, fmt.Errorf("thresholds: bandhealth row for clvl %d %s sets a line; the golden has no level axis (unexplained)", clvl, h.Diff)
-		}
 	}
 	var out []Cell
 	add := func(c Cell, err error) error {
@@ -82,33 +73,21 @@ func survival(h Hero, pr *combat.Profile, t, def env.Tuning) ([]Cell, error) {
 		}
 	}
 
-	// The crowd numbers: the profile's safety rule, its hardcore overlay when the hero is hardcore (ForMode, the call the
-	// Fighter makes), over the knobs.
-	rule, err := pr.Safety.ForMode(h.Mode())
-	if err != nil {
-		return nil, fmt.Errorf("thresholds: %s: %w", pr.ProfileID(), err)
-	}
-	crowd := func(pick func(*combat.SafetyRule) int, ov func(*combat.SafetyOverride) *int, knob, defv int) (int, []step) {
-		got := knob
-		if rule != nil && pick(rule) > 0 {
-			got = pick(rule)
-		}
-		pv, hv := 0, 0
+	// The crowd numbers: the profile's safety rule over the knobs, through the exported Apply the Fighter's own call wraps.
+	// No mode overlay exists any more (card dtdead-m3), so hardcore and softcore resolve alike.
+	applied := pr.Safety.Apply(t.Combat)
+	crowd := func(pick func(*combat.SafetyRule) int, got, knob, defv int) (int, []step) {
+		pv := 0
 		if pr.Safety != nil {
 			pv = pick(pr.Safety)
-			if m := pr.Safety.Modes; m != nil && m.Hardcore != nil && ov(m.Hardcore) != nil && h.Hardcore {
-				hv = *ov(m.Hardcore)
-			}
 		}
-		st := knobSteps(defv, knob)
-		st = append(st, step{LProfile, pv, pv > 0}, step{LHardcore, hv, hv > 0})
-		return got, st
+		return got, append(knobSteps(defv, knob), step{LProfile, pv, pv > 0})
 	}
-	n, stN := crowd(func(r *combat.SafetyRule) int { return r.CrowdN }, func(o *combat.SafetyOverride) *int { return o.CrowdN }, c.CrowdN, d.CrowdN)
+	n, stN := crowd(func(r *combat.SafetyRule) int { return r.CrowdN }, applied.CrowdN, c.CrowdN, d.CrowdN)
 	if err := add(chain("M1", "combat.crowdN", n, stN...)); err != nil {
 		return nil, err
 	}
-	p, stP := crowd(func(r *combat.SafetyRule) int { return r.CrowdPortalPct }, func(o *combat.SafetyOverride) *int { return o.CrowdPortalPct }, c.CrowdPortalPct, d.CrowdPortalPct)
+	p, stP := crowd(func(r *combat.SafetyRule) int { return r.CrowdPortalPct }, applied.CrowdPortalPct, c.CrowdPortalPct, d.CrowdPortalPct)
 	if err := add(chain("M1", "combat.crowdPortalPct", p, stP...)); err != nil {
 		return nil, err
 	}

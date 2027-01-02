@@ -21,7 +21,6 @@ const (
 	LDefault   = "default"       // the code default of the knob (env.Default*)
 	LKnob      = "knob"          // a tuning layer changed the knob (dashboard, config, scenario row, preset)
 	LProfile   = "profile"       // the combat profile row of the class and build
-	LHardcore  = "hardcore"      // the profile's modes.hardcore overlay
 	LClassRow  = "class-row"     // a class row of a data table
 	LArchetype = "archetype-row" // the archetype (family) row of a data table
 	LNoRow     = "no-row"        // the data has no row for this hero (the cell prints "-")
@@ -68,7 +67,7 @@ func (c Cell) nonDefault() []string {
 	return out
 }
 
-// Chain renders the set layers: "default>profile>hardcore".
+// Chain renders the set layers: "default>knob>profile".
 func (c Cell) Chain() string { return strings.Join(c.Set, ">") }
 
 // KnobSource says which tuning layer set a knob ("" or "default" = none did). It may be nil.

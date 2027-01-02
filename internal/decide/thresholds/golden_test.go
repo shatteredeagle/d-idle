@@ -19,10 +19,9 @@ const header = `# Card dtgolden (decision-tree review 2027-01-02, P-golden): the
 # Extends combat/testdata/drinksource.golden.txt: the M3 drink cells below equal its fighter row (TestDrinkCellsMatchDrinkSource).
 # Decisions: M1 leave the field, M2 supply trip, M3 potion lines, M4 mercenary, M5 gear shopping, M6 boss start, M7 build table.
 # Columns: decision, key (a knob key, or the data field), value ("-" = the data has no row), winning layer, layers that set it (lowest first).
-# Layers: default (code default), knob (tuning changed it), profile (combat profile row of class/build), hardcore (the profile's
-# modes.hardcore overlay), class-row / archetype-row (a data table), no-row.
-# Not covered (U): the encounter row of a live boss run (fighter.go stagedLine), the level axis of bandhealth (every row is
-# the default row: the test fails if one sets a line), the board's per-quest rows other than Andariel.
+# Layers: default (code default), knob (tuning changed it), profile (combat profile row of class/build), class-row / archetype-row (a data table), no-row.
+# Not covered (U): the encounter row of a live boss run (fighter.go stagedLine), the board's per-quest rows other than Andariel.
+# Hardcore tables equal the softcore ones: no mode overlay exists (card dtdead-m3); TestTwoClassesOwnRows fails if one returns.
 # Regenerate only for a deliberate change: D2LOD_WRITE_GOLDEN=1 go test ./internal/decide/thresholds -run DTGolden
 `
 
@@ -210,7 +209,7 @@ func TestKnobLayerNamed(t *testing.T) {
 }
 
 // Two builds: the class default is not the Sorceress (a Paladin and an Amazon answer from their own tables), and the
-// hardcore overlay moves only the cells its profile row names.
+// hardcore and softcore resolve alike.
 func TestTwoClassesOwnRows(t *testing.T) {
 	get := func(h Hero) map[string]Cell {
 		cs, err := Resolve(h, env.DefaultTuning(), nil)
@@ -228,10 +227,8 @@ func TestTwoClassesOwnRows(t *testing.T) {
 	if sorc["combat.drinkRejuvPct"].Value == amz["combat.drinkRejuvPct"].Value || sorc["combat.drinkRejuvPct"].Layer != LProfile {
 		t.Errorf("sorceress %+v amazon %+v", sorc["combat.drinkRejuvPct"], amz["combat.drinkRejuvPct"])
 	}
+	// No mode overlay exists (card dtdead-m3): a hardcore hero resolves the same cells as a softcore one.
 	for _, p := range combat.Profiles() {
-		if p.Safety == nil || p.Safety.Modes == nil || p.Safety.Modes.Hardcore == nil {
-			continue
-		}
 		var cls d2.Class
 		for c := d2.Class(0); c < 7; c++ {
 			if strings.ToLower(c.String()) == p.Class {
@@ -240,17 +237,10 @@ func TestTwoClassesOwnRows(t *testing.T) {
 		}
 		sc := get(Hero{Class: cls, Build: combat.Build(p.Build)})
 		hc := get(Hero{Class: cls, Build: combat.Build(p.Build), Hardcore: true})
-		moved := false
 		for k, c := range hc {
-			if c.Value != sc[k].Value {
-				moved = true
-				if c.Layer != LHardcore {
-					t.Errorf("%s %s moved to %s by layer %s, want hardcore", p.ProfileID(), k, c.Value, c.Layer)
-				}
+			if c.Value != sc[k].Value || c.Layer != sc[k].Layer {
+				t.Errorf("%s %s: hardcore %+v, softcore %+v", p.ProfileID(), k, c, sc[k])
 			}
-		}
-		if !moved {
-			t.Errorf("%s carries a hardcore block that moves no cell", p.ProfileID())
 		}
 	}
 }
