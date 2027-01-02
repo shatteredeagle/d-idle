@@ -116,9 +116,8 @@ type ChorePlan struct {
 	Stash    bool
 	Insure   bool // also stash valuables before a dangerous trip
 	// Poverty: the gear is gone (abandoned corpse). Rebuy from vendors: potions first, then the cheapest viable
-	// weapon and armor of tier GearTier (0 cheapest).
+	// weapon and armor.
 	Poverty   bool
-	GearTier  int
 	GoldFloor int // gold the visit must not spend
 	// PotionFloor > 0 (recovery): buy healing potions only up to this many in the belt, no mana or rejuvenation.
 	PotionFloor int

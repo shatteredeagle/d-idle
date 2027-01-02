@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"os"
-	"path/filepath"
 	"strings"
 	"sync/atomic"
 	"time"
@@ -246,9 +245,4 @@ func init() {
 			return append(out, pointsNeeds(d.Points())...)
 		}
 	})
-}
-
-// pointsStateName is where a hero's points files live, for the docs and the tests.
-func pointsStateName(stateDir, hero string) string {
-	return filepath.Join(questStoreDir(stateDir), hero+".points.json")
 }

@@ -689,12 +689,3 @@ func TestHealOnlyTripPortalLine(t *testing.T) {
 		}
 	}
 }
-
-// barbManaDrink is what a Barbarian at zero mana drinks: nothing while classtraits.json gives it manaNeed 0, a mana
-// potion once the barbmana data patch gives it 1 (TASK-76225). The Go side reads the need, it names no class.
-func barbManaDrink() Potion {
-	if ManaNeed(d2.Barbarian) > 0 {
-		return PotionMana
-	}
-	return PotionNone
-}

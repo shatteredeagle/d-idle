@@ -26,7 +26,6 @@
 | Path | Lane now | Note |
 |---|---|---|
 | `internal/combat/` (the fighter, `safety`, `decideBase`) | hero | stays |
-| `internal/combat/bandhealth.json` | hero | a delete target (S) |
 | `internal/combat/classdata/` | hero | the class survival row goes here |
 | `internal/resource/` (`castguard.go`, `abort.go`, potion policy) | hero | stays |
 | `internal/survival/`, `internal/survival/params.json` | bot | moves to hero |

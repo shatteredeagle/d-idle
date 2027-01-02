@@ -11,7 +11,6 @@ labels:
   - lane-hero
 dependencies:
   - TASK-76336
-  - TASK-76335
 priority: medium
 ordinal: 69584000
 card: "dtdead-m1"

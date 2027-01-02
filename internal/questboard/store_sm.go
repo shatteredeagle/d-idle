@@ -171,12 +171,3 @@ func (s *Store) UpdateSM(done DoneFn, f func(*SM) error) error {
 	writeSM(&p, m)
 	return s.file.Save(p)
 }
-
-// acceptedKeys lists the records of Accepted as "difficulty/quest/chunk" (tests compare the dual write with it).
-func (p Plan) acceptedKeys() []string {
-	var out []string
-	for _, r := range p.Accepted {
-		out = append(out, r.Diff+"/"+ChunkKey(r.Quest, r.Chunk))
-	}
-	return out
-}

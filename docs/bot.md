@@ -72,7 +72,7 @@ Detected from the snapshot stream (player mode 0/17 or life 0; `diedTransition(p
 estimated corpse value (base price x quality factor, crude), cost afterwards (gold, items, seconds), decision text.
 - **Recovering**: wait for the respawn (`recoverTimeoutSec`), then decide: retrieve only if corpse value >= `bot.corpseValueMin`, not killed by a boss, area not avoided, character level fits the plan window,
   fewer than `spiralDeaths-1` recent deaths there, attempts left (`bot.corpseRetries`), softcore. Chores first; one attempt (`Corpse` hook or click-the-spot default, UNVERIFIED); a second death
-  on the way aborts and never retries. Otherwise abandon and rebuild: `ChorePlan{Poverty: true, GearTier: bot.povertyTier, GoldFloor: bot.goldFloor}` (potions first, cheapest viable weapon/armor; the Townsman implements it).
+  on the way aborts and never retries. Otherwise abandon and rebuild: `ChorePlan{Poverty: true, GoldFloor: bot.goldFloor}` (potions first, cheapest viable weapon/armor; the Townsman implements it).
 - **Spiral breaker**: `bot.spiralDeaths` deaths in one area within `bot.spiralMinutes` -> the area is avoided for `dangerBanSec` (planner picks elsewhere; farm goals wait in an Error state),
   the killer's danger weight is raised (`DeathReport().Danger`, for the fighter to read later), and a non-fatal Error event "Death spiral ..." is emitted.
   `bot.pauseDeathsPerHour` deaths in the last hour -> the runner pauses itself (`Status` paused, message says why; Resume continues).

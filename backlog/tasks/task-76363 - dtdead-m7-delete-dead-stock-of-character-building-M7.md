@@ -11,7 +11,6 @@ labels:
   - lane-bot
 dependencies:
   - TASK-76336
-  - TASK-76335
 priority: medium
 ordinal: 69590000
 card: "dtdead-m7"
@@ -25,11 +24,28 @@ verify_by:
   - "oracle:d2ddet-pair"
 verified: U
 owns:
-  - "internal/leveler/unlocks.go"
   - "internal/leveler/"
-  - "internal/plandata/build-catalog.json"
-  - "internal/combat/"
+  - "internal/points/"
+  - "internal/bot/respec_test.go"
+  - "internal/plandata/respec_test.go"
+  - "internal/plandata/hammerunlock_test.go"
+  - "internal/plandata/unlocks_class_test.go"
+  - "internal/plandata/build-barbarian_warcry_endgame90.json"
+  - "internal/plandata/build-druid_tornado_endgame90.json"
+  - "internal/plandata/build-necromancer_summoner_endgame90.json"
+  - "internal/plandata/build-paladin_hammerdin_endgame90.json"
+  - "internal/plandata/build-sorceress_blizzard_endgame90.json"
+  - "internal/plandata/build-paladin-zealot-lite.json"
+  - "docs/plan/data/build-paladin-zealot-lite.json"
+  - "docs/points.md"
+  - "docs/palfix.md"
+  - "docs/skill-unlocks.md"
+  - "release/gates.json"
 exclusive: []
+partial: true
+partial_reason: "dtgolden / dtpairrows neutral-pair proof (AC 2) is lab's; offline only here"
+result: "Deleted M7-1 (leveler/unlocks.go, LoadUnlocks, WrapRule, FreeChoices, ChooseFree, Unlocks.Plan, Progress; unlocks-*.json data kept), M7-2 (Options.ActiveTable; ResolveActive kept, it has production callers), M7-3 (Store.ClearBuild), M7-7 (Build.LadderOnly and ladder_only in 5 tables), M7-4 (EffectiveRows; plandata quest-point check ported to ResolveActive), M7-5 (endgame_for, default_for_class). Own greps over the whole tree found no non-test reader. Before/after: 19 files, about 26 insertions and 203 deletions besides the two deleted unlocks files; decisionbudget K 552 D 2233 L 562 before and after (no registry knob involved); config_hash moved 65ee39f6e4e7 -> 13ab780843c8 (tables_hash changed by ladder_only removal), gates.json bumped. Merged, not verified live."
+evidence: "go vet + go test -p 1 internal/leveler internal/points internal/plandata internal/bot; tools/ci/cfgpin_check.sh ok; decisionbudget ok"
 contracts: []
 ---
 

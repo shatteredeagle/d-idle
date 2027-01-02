@@ -51,8 +51,6 @@ func drinkRuleOf(in SafetyInput, a SafetyAction) (rule, source string) {
 		return "rejuv-line", DrinkSrcRunner
 	case (a == DrinkLife || a == DrinkRejuv) && lp < t.DrinkLifePct:
 		return "life-line", DrinkSrcRunner
-	case a == DrinkMana:
-		return "mana-line", DrinkSrcRunner
 	}
 	return "other", DrinkSrcRunner
 }

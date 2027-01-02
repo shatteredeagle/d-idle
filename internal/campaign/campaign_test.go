@@ -110,16 +110,6 @@ func TestBands(t *testing.T) {
 	}
 }
 
-// The ladder of chapters a hero walks when it levels and finishes each chapter it is sent to (both test classes).
-func contains(xs []string, x string) bool {
-	for _, v := range xs {
-		if v == x {
-			return true
-		}
-	}
-	return false
-}
-
 // The live hero of 2026-11-11 (Paladin clvl ~12, Den and Blood Raven done, no living merc) is sent to Cain, not to a
 // "level up to 16" grind for Andariel.
 func TestStorePersists(t *testing.T) {

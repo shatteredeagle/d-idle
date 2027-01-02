@@ -11,14 +11,13 @@ labels:
   - lane-hero
 dependencies:
   - TASK-76336
-  - TASK-76335
 priority: medium
 ordinal: 69586000
 card: "dtdead-m3"
 epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
-branch: agent/dtdead-m3
+branch: agent/deadm3
 lane: next
 verify_by:
   - "oracle:effcfg-golden"
@@ -28,8 +27,16 @@ owns:
   - "internal/combat/"
   - "internal/resource/"
   - "data/"
+  - "tools/ci/decision-budget.json"
+  - "tools/ci/decisionbudget.py"
+  - "docs/process/decision-files.md"
+  - "docs/chickenpct.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC2 not proven: dtgolden unchanged, the commands-only pair and the effcfg census over stored runs are the lab's to run; only the offline tests, the drinksource/decide parity tests and effcfg --app --check (config 597b54dc936f, unchanged) ran here. Only the M1+M3 safety/drink/chicken items of the worklist were taken; the other M3 items (checkpoint, castGuardMode, leaveTime, REMOVE rows) are other cards."
+result: "Deleted (merged, not verified live): Decide mana-drink branch and the 'mana-line' drinkRuleOf label with its fighter zeroing (M1-1, M3-6; rowmetrics_test.py only feeds a label string, unaffected; SafetyInput.ManaReady stays, read at fighter.go potion policy); bandhealth.go/.json + bandTune + budget entry (M1-3, M3-4); SafetyRule.Modes/SafetyModes/SafetyOverride/ForMode and Fighter.safetyRule hardcore branch (M1-4, M3-5; stagedTune reads f.hardcore only, SetHardcore stays). LIVE, kept: M3-10/M1-19 DrinkReads, read by internal/decide/thresholds (dtgolden) and ResolveDrink. Added one exported SafetyRule.Apply wrapper of apply. Counts: K 552 to 552, D 2233 to 2231, L 562 to 562; Go +10/-491 lines (all files +10/-510); config_hash unchanged 597b54dc936f. Per the coordinator (2027-01-04, not checked by me): the only consumer of the deleted SafetyModes/SafetyOverride/ForMode types was lab's dtgolden synthetic hardcore overlay test; lab adapts dtgolden to read the rule via the new SafetyRule.Apply wrapper, and this branch merges first."
+evidence: "go vet + go test -p 1 -short of combat, decide, resource, loadout, scenario, watch, bot, cmd/d2bot; effcfg --app --check; decisionbudget.py --strict; contracts check; GOOS=windows vet didlebundle/didleupdate"
 ---
 
 ## Description
