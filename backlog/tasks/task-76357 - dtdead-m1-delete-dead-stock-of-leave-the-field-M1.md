@@ -19,7 +19,7 @@ card: "dtdead-m1"
 epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
-branch: agent/dtdead-m1
+branch: agent/deadm1
 lane: next
 verify_by:
   - "oracle:effcfg-golden"
@@ -30,6 +30,10 @@ owns:
   - "internal/bot/loop.go"
 exclusive: []
 contracts: []
+result: "None vetted dead for the map M1 (leave the field: portal, walk, chicken leaves). The dead-stock audit (~/.cache/tick/decision-deadstock-2027-01-03.md) has no VETTED-DEAD item for that map: its section labelled M1 (mana-drink branch of decideBase, bandhealth, SafetyRule.Modes.Hardcore) is safety/drink/chicken content and is worked under card dtdead-m3; the M-numbers of the audit report follow the map files, not the card titles. The audit rates the leave-the-field candidates LIVE (leaveTime, castGuardMode, noPotionHomePct, thinBeltRetreat, checkpoint, portal-early) with their reading paths. Deleted: 0. Counts before = after: K 552, D 2233, L 562 (decisionbudget.py)."
+evidence: "decision-deadstock-2027-01-03.md sections M1 and M3 (LIVE lists with reading paths); python3 -I tools/ci/decisionbudget.py: K 552, D 2233, L 562"
+partial: true
+partial_reason: "no item deleted, so the delete-proof criteria (dtgolden, pair, census) and the K reduction do not apply; candidates of this map that the audit rates LIVE stay for the owner decisions it names"
 ---
 
 ## Description
@@ -40,7 +44,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
+- [x] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
 - [ ] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
 - [ ] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 14 lower (U until proven); mode mechanisms 2 to 0; band table gone; 5 of the 6 log re-derivations wait for dtlog-safety
 - [ ] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)
