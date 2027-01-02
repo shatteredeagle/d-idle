@@ -76,12 +76,6 @@ func TestPick(t *testing.T) {
 	if _, ok := p.Pick("normal", 5, PickOptions{Acts: map[int]bool{9: true}}); ok {
 		t.Error("picked an area in an unreachable act")
 	}
-	if d := p.DifficultyFor(10, 0, nil); d != "normal" {
-		t.Errorf("difficulty %s", d)
-	}
-	if d := p.DifficultyFor(40, 0, nil); d != "nightmare" {
-		t.Errorf("difficulty %s", d)
-	}
 }
 
 func TestResolve(t *testing.T) {

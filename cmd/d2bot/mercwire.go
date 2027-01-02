@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 	"sync"
@@ -192,8 +191,7 @@ type mercWire struct {
 	knobs merc.Knobs
 	rd    merc.Reader
 	rev   Reviver
-	hirer Hirer
-	// rehirer buys a new merc for a dead bare one (rehireStep). Separate from hirer so the Act 2 swap never uses it.
+	// rehirer buys a new merc for a dead bare one (rehireStep).
 	// nil unless merc.rehireRatio > 0 (newMercWireD2D); d2dmerc.Hirer refuses to act until it has a window row reader.
 	rehirer Hirer
 	quote   int       // the revive price read from the NPC menu while the merc is dead, 0 = not read (mu)
@@ -208,7 +206,6 @@ type mercWire struct {
 	cur        merc.MercState
 	curErr     error
 	curAt      time.Time
-	seen       bool // a merc was owned at some read
 	wasAlive   bool
 	deaths     []time.Time
 	revives    []time.Time
@@ -216,11 +213,6 @@ type mercWire struct {
 	lastLine   time.Time
 	lastDec    string
 
-	gearRefused  map[lutKey]bool          // a replacing hire was refused for worn merc gear; quiet until he is bare (mu)
-	lutDone      map[lutKey]bool          // the swap decision of the first Lut Gholein visit is final (hired, or declined for good)
-	statePath    string                   // where lutDone is kept across restarts ("" = memory only); mercStatePath at construction
-	loaded       map[string]bool          // characters whose entry was read from statePath
-	winLogged    map[merc.Difficulty]bool // `merc: hire window` is written once per difficulty
 	farmOn       bool
 	budget       merc.FarmBudget // time budget and cooldown of the gold farm
 	skipLogAt    time.Time       // last revive refusal written (logSkip)
@@ -239,8 +231,7 @@ type mercWire struct {
 
 func newMercWire(e *env.Env, rd merc.Reader, rev Reviver, cat bot.Catalog) *mercWire {
 	return &mercWire{e: e, log: e.Log, knobs: merc.KnobsFrom(e.Tune.Merc), rd: rd, rev: rev, cat: cat,
-		now:     func() time.Time { return envNow(e) },
-		lutDone: map[lutKey]bool{}, loaded: map[string]bool{}, statePath: mercStatePath, winLogged: map[merc.Difficulty]bool{}}
+		now: func() time.Time { return envNow(e) }}
 }
 
 // envNow is the game clock of the env: virtual minutes under lockstep, so the hourly revive and death windows count
@@ -297,7 +288,7 @@ func (w *mercWire) State() (merc.MercState, error) {
 func (w *mercWire) observe(st merc.MercState) {
 	switch {
 	case st.Owned && st.Alive:
-		w.wasAlive, w.seen, w.quote = true, true, 0
+		w.wasAlive, w.quote = true, 0
 	case st.Owned && !st.Alive:
 		if w.wasAlive {
 			w.quote = 0
@@ -305,7 +296,7 @@ func (w *mercWire) observe(st merc.MercState) {
 			w.log.Info(merc.Prefix + "died")
 			w.noteQuickDeath()
 		}
-		w.wasAlive, w.seen = false, true
+		w.wasAlive = false
 	default:
 		w.wasAlive = false
 	}
@@ -390,11 +381,11 @@ func (w *mercWire) Tick() {
 	}
 }
 
-// kit reports a town portal and a healing or rejuvenation potion in belt or pack. Without a catalog it reports
-// neither (fail closed: the revive then waits for "kit").
-func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
+// havePotions reports a healing or rejuvenation potion in belt or pack. Without a catalog it reports false (fail
+// closed: the revive then waits for "kit").
+func (w *mercWire) havePotions(s *d2.Snapshot) (potions bool) {
 	if w.cat == nil || s == nil || s.Inventory == nil {
-		return false, false
+		return false
 	}
 	for i := range s.Inventory.Items {
 		u := &s.Inventory.Items[i]
@@ -405,9 +396,6 @@ func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
 		if !ok {
 			continue
 		}
-		if strings.Contains(m.Name, "Town Portal") {
-			tp = true
-		}
 		if m.Potion == bot.PotionHealing || m.Potion == bot.PotionRejuv {
 			potions = true
 		}
@@ -415,7 +403,7 @@ func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
 	if !potions && !w.healingPlanned(s) {
 		potions = true // a belt plan without a healing column asks for none (docs/belt-plan.md)
 	}
-	return tp, potions
+	return potions
 }
 
 // healingPlanned reports whether the player's belt plan (resource.beltPlan and the column overrides) holds a healing
@@ -485,7 +473,7 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	w.mu.Unlock()
 	if w.e != nil && w.e.Tune != nil {
 		t := w.e.Tune.Merc
-		c.Knobs.Auto, c.Knobs.RevivePursePct = t.Auto != 0, t.RevivePursePct
+		c.Knobs.RevivePursePct = t.RevivePursePct
 		c.Knobs.ReviveKitPct, c.Knobs.QuickDeathSec, c.Knobs.QuickDeathCap, c.Knobs.BackoffMin = t.ReviveKitPct, t.QuickDeathSec, t.QuickDeathCap, t.BackoffMin
 	}
 	w.mu.Lock()
@@ -495,7 +483,7 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	c.Act = s.Player.Act + 1
 	c.PlayerClass = s.Player.Class.String()
 	c.EarlyRogue = merc.EarlyRogueFor(c.PlayerClass)
-	c.HaveTP, c.HavePotions = w.kit(s)
+	c.HavePotions = w.havePotions(s)
 	c.Kit = kitRefill(w.e)
 	c.KitFull = w.kitFull(s)
 	c.Level = s.Player.Level
@@ -562,193 +550,6 @@ func (w *mercWire) GoldFarm(s *d2.Snapshot) bool {
 		w.log.Info(merc.LogGoldFarmReason(on, need, c.Gold, s.Player.Level, reason))
 	}
 	return on
-}
-
-// lutKey is one first-visit decision: per character and difficulty.
-type lutKey struct {
-	name string
-	d    merc.Difficulty
-}
-
-// mercStatePath is the file of the first-visit flags, next to the other bot state of the instance (the counters file
-// follows the same one-small-JSON-per-instance pattern, internal/bot/counters.go). Set by runD2D; "" keeps them in memory.
-var mercStatePath string
-
-// mercFile maps a character name to the difficulties whose Lut Gholein decision is final.
-type mercFile struct {
-	LutDone map[string][]int `json:"lutDone"`
-}
-
-func (w *mercWire) readFile() mercFile {
-	var f mercFile
-	if b, err := os.ReadFile(w.statePath); err == nil {
-		json.Unmarshal(b, &f)
-	}
-	if f.LutDone == nil {
-		f.LutDone = map[string][]int{}
-	}
-	return f
-}
-
-// lutIsDone reports the first-visit decision for the character, reading the file once per character per run.
-func (w *mercWire) lutIsDone(name string, d merc.Difficulty) bool {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.statePath != "" && name != "" && !w.loaded[name] {
-		w.loaded[name] = true
-		for _, di := range w.readFile().LutDone[name] {
-			w.lutDone[lutKey{name, merc.Difficulty(di)}] = true
-		}
-	}
-	return w.lutDone[lutKey{name, d}]
-}
-
-// lutMark makes the decision final and writes it (a failed write is logged and costs only a repeat visit after a restart).
-func (w *mercWire) lutMark(name string, d merc.Difficulty) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	w.lutDone[lutKey{name, d}] = true
-	if w.statePath == "" || name == "" {
-		return
-	}
-	f := w.readFile()
-	for _, di := range f.LutDone[name] {
-		if merc.Difficulty(di) == d {
-			return
-		}
-	}
-	f.LutDone[name] = append(f.LutDone[name], int(d))
-	b, _ := json.Marshal(f)
-	tmp := w.statePath + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o644); err == nil {
-		err = os.Rename(tmp, w.statePath)
-		if err != nil {
-			w.log.Info(merc.Prefix + "first-visit flag not saved (" + err.Error() + ")")
-		}
-	} else {
-		w.log.Info(merc.Prefix + "first-visit flag not saved (" + err.Error() + ")")
-	}
-}
-
-// HireStep is the Act 2 town step: on the first Lut Gholein visit per difficulty read the hire window (one
-// `merc: hire window` line per row), and swap to the best Desert Mercenary the policy allows: strip the Rogue's gear
-// first (the hire destroys it), pay the read price. A decline for gold or an unreadable window keeps the visit open;
-// any other decision is final. "" = nothing to do (no hirer, not in Lut Gholein, merc state unknown).
-func (w *mercWire) HireStep(ctx context.Context, s *d2.Snapshot) string {
-	if !w.autoHire() || w.hirer == nil || s == nil || s.Player == nil || !s.Player.InTown() || s.Player.Area != areaLutGholein {
-		return ""
-	}
-	st, err := w.State()
-	if err != nil || !st.Known {
-		return ""
-	}
-	c := mercCtx(w, s)
-	name := s.Player.Name
-	if w.lutIsDone(name, c.Difficulty) {
-		return ""
-	}
-	if w.gearRefused[lutKey{name, c.Difficulty}] && st.Owned && !w.e.Tune.Resource.BotDecidesGear() && merc.GearBlocksReplace(st) {
-		return "" // already told the player; the window stays closed until the merc is bare
-	}
-	c.FirstLutVisit = true
-	offers, err := w.hirer.Window(ctx)
-	if err != nil {
-		w.log.Info(merc.Prefix + "hire window unreadable (" + err.Error() + ")")
-		return "merc hire skipped: window unreadable"
-	}
-	defer w.hirer.Close(ctx)
-	w.mu.Lock()
-	first := !w.winLogged[c.Difficulty]
-	w.winLogged[c.Difficulty] = true
-	w.mu.Unlock()
-	if first {
-		for _, o := range offers {
-			w.log.Info(merc.LogHireWindow(o, c.Gold, s.Player.Level))
-		}
-	}
-	prefs := merc.AuraPrefs(c.PlayerClass, c.Difficulty, c.BowOrJavelin)
-	// Wait for the best aura in the window: a cheaper acceptable aura is not taken while the better one is unaffordable.
-	top := 1 << 30
-	for _, o := range offers {
-		if o.Class == merc.ClassDesert {
-			if r := merc.AuraRank(prefs, o.Aura); r >= 0 && r < top {
-				top = r
-			}
-		}
-	}
-	best, bestRank, why := -1, 1<<30, ""
-	var bestDec merc.Decision
-	for i, o := range offers {
-		var dec merc.Decision
-		if st.Owned {
-			dec = merc.ShouldReplace(st, o, c)
-		} else {
-			dec = merc.ShouldHire(o, st, c)
-		}
-		if dec.Do && merc.AuraRank(prefs, o.Aura) > top {
-			dec = merc.Decision{Reason: merc.ReasonGold} // the better aura is in the window: wait for the gold
-		}
-		if !dec.Do {
-			if dec.Reason == merc.ReasonGold || why == "" {
-				why = dec.Reason
-			}
-			continue
-		}
-		if r := merc.AuraRank(prefs, o.Aura); r < bestRank {
-			best, bestRank, bestDec = i, r, dec
-		}
-	}
-	if why == "" {
-		why = merc.ReasonNoBetter
-	}
-	if best < 0 {
-		w.log.Info(merc.Prefix + "hire skipped (" + why + ")")
-		if why != merc.ReasonGold {
-			w.lutMark(name, c.Difficulty)
-		}
-		return "merc hire skipped: " + why
-	}
-	if st.Owned && !w.e.Tune.Resource.BotDecidesGear() && merc.GearBlocksReplace(st) {
-		// The player decides equipment (docs/gear-policy.md): the bot never strips the merc, and a hire destroys his gear.
-		w.mu.Lock()
-		if w.gearRefused == nil {
-			w.gearRefused = map[lutKey]bool{}
-		}
-		first := !w.gearRefused[lutKey{name, c.Difficulty}]
-		w.gearRefused[lutKey{name, c.Difficulty}] = true
-		w.mu.Unlock()
-		if first {
-			w.log.Info(merc.Prefix + "replace skipped (" + merc.ReasonGearWorn + ")")
-		}
-		return "merc replace skipped: " + merc.ReasonGearWorn
-	}
-	if bestDec.StripFirst {
-		plan := merc.PlanStrip(st, st.FreeCells)
-		if plan.StashCells > 0 {
-			w.log.Info(merc.Prefix + "hire skipped (strip needs stash space)")
-			return "merc hire skipped: pack full"
-		}
-		for _, step := range plan.Steps {
-			if err := w.hirer.Unequip(ctx, step.Slot); err != nil {
-				w.log.Info(merc.Prefix + "hire skipped (strip failed: " + err.Error() + ")")
-				return "merc hire failed"
-			}
-			w.log.Info(merc.LogStrip(step.Slot, step.Item.Name, step.Item.Cells()))
-		}
-	}
-	o := offers[best]
-	paid, err := w.hirer.Hire(ctx, o.Row)
-	if err != nil {
-		w.log.Info(merc.Prefix + "hire failed (" + err.Error() + ")")
-		return "merc hire failed"
-	}
-	w.lutMark(name, c.Difficulty)
-	w.mu.Lock()
-	w.hiredClass, w.hiredAura = o.Class, o.Aura
-	w.curAt = time.Time{}
-	w.mu.Unlock()
-	w.log.Info(merc.LogHired(o.Class, o.Aura, paid, c.Gold, c.Gold-paid))
-	return "merc hired"
 }
 
 // Waiting for the merc after a portal or waypoint (merc.ShouldWaitForMerc).
@@ -853,6 +654,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 		// The level estimate overshoots, so the real quote may be affordable (see QuoteProber).
 		if q := w.probeQuote(ctx, c.Gold, st.Level); q > 0 {
 			dec, price = merc.ShouldRevive(st, c, q)
+			quote = q
 		}
 	}
 	if first {
@@ -868,7 +670,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	w.mu.Unlock()
 	need := merc.ReviveNeed(c, price)
 	if !dec.Do {
-		w.logSkip(dec.Reason, price, c.Gold, need)
+		w.logSkip(dec.Reason, price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		if dec.Reason == merc.ReasonGold || dec.Reason == merc.ReasonStopped {
 			w.mu.Lock()
 			first := w.waitNeed != need
@@ -884,7 +686,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	w.waitNeed = 0
 	w.mu.Unlock()
 	if w.rev == nil {
-		w.logSkip("no reviver", price, c.Gold, need)
+		w.logSkip("no reviver", price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		return "merc revive skipped: no reviver"
 	}
 	est := price
@@ -894,7 +696,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 		w.mu.Lock()
 		w.reviveFailAt = w.now()
 		w.mu.Unlock()
-		w.logSkip("failed: "+err.Error(), price, c.Gold, need)
+		w.logSkip("failed: "+err.Error(), price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		return "merc revive failed"
 	}
 	w.mu.Lock()
@@ -905,7 +707,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	if q, ok := w.rev.(interface{ Quote() int }); ok && q.Quote() > 0 {
 		est = q.Quote() // the exact quoted price replaces the level estimate in the log
 	}
-	w.log.Info(merc.LogRevived(paid, st.Level, est))
+	w.log.Info(merc.LogRevived(paid, st.Level, est) + merc.ReviveAttrs(st, c, quote))
 	return "merc revived"
 }
 
@@ -1032,14 +834,14 @@ func (w *mercWire) fundRevive(ctx context.Context, s *d2.Snapshot, price int) {
 // logSkip writes the revive refusal (reason, price, gold, need) at WARN so the journal and the soak extras log carry
 // it, once per town visit: calls less than mercSkipGap apart are one visit (g2e F5: the INFO line was invisible and
 // seed 17's missing revive could not be explained).
-func (w *mercWire) logSkip(reason string, price, gold, need int) {
+func (w *mercWire) logSkip(reason string, price, gold, need int, attrs string) {
 	now := w.now()
 	w.mu.Lock()
 	again := w.skipLogAt.IsZero() || now.Sub(w.skipLogAt) >= mercSkipGap
 	w.skipLogAt = now
 	w.mu.Unlock()
 	if again {
-		w.log.Warn(merc.LogReviveSkipped(reason, price, gold, need))
+		w.log.Warn(merc.LogReviveSkipped(reason, price, gold, need) + attrs)
 	}
 }
 
@@ -1091,9 +893,6 @@ func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreRep
 		// left (a broke hero leaves him dead until gold allows). No revive before the shop, no hook after the repair.
 		rep, err := t.Townsman.Chores(ctx, plan)
 		if s, serr := t.w.e.Snapshot(); serr == nil {
-			if what := t.w.HireStep(ctx, s); what != "" {
-				rep.Done = append(rep.Done, what)
-			}
 			if what := t.w.ReviveStep(ctx, s); what != "" {
 				rep.Done = append(rep.Done, what)
 			}
@@ -1118,9 +917,6 @@ func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreRep
 		rep.Done = append(rep.Done, first)
 	}
 	if s, serr := t.w.e.Snapshot(); serr == nil {
-		if what := t.w.HireStep(ctx, s); what != "" {
-			rep.Done = append(rep.Done, what)
-		}
 		if what := t.w.ReviveStep(ctx, s); what != "" {
 			rep.Done = append(rep.Done, what)
 		}
@@ -1206,7 +1002,7 @@ const noMercEvery = 10 * time.Minute
 
 // noteNoMerc says why a character with no merc has none, once per noMercEvery: the policy's own verdict on the Act 1
 // Rogue (the paid hire waits for Blood Raven unless the class trait allows it early) and whether a hire window reader
-// exists at all (production leaves hirer nil: nothing can hire, so a Paladin stayed unhired for hours, 2026-11-27).
+// exists at all (production has none: nothing can hire, so a Paladin stayed unhired for hours, 2026-11-27).
 func (w *mercWire) noteNoMerc(s *d2.Snapshot) {
 	if s == nil || s.Player == nil {
 		return
@@ -1225,22 +1021,19 @@ func (w *mercWire) noteNoMerc(s *d2.Snapshot) {
 	if !due {
 		return
 	}
-	line := noMercWhy(mercCtx(w, s), st, w.hirer != nil)
+	line := noMercWhy(mercCtx(w, s), st)
 	w.mu.Lock()
 	w.lastDec = line
 	w.mu.Unlock()
 	w.log.Info(merc.Prefix + line)
 }
 
-// noMercWhy is the text of noteNoMerc: the verdict ShouldHire gives a one-gold Act 1 Rogue offer, plus the missing hirer.
-func noMercWhy(c merc.Ctx, st merc.MercState, haveHirer bool) string {
+// noMercWhy is the text of noteNoMerc: the verdict ShouldHire gives a one-gold Act 1 Rogue offer, plus the missing hire window reader.
+func noMercWhy(c merc.Ctx, st merc.MercState) string {
 	arrow, _ := d2.DefaultMercAura("rogue") // text only; the row is validated at load
 	probe := merc.HireOffer{Class: merc.ClassRogue, Aura: arrow, Price: 1}
 	line := "none at clvl " + strconv.Itoa(c.Level) + " (" + c.PlayerClass + "): act 1 rogue hire " + merc.ShouldHire(probe, st, c).Reason
-	if !haveHirer {
-		line += "; no hire window reader wired, so no paid hire can happen"
-	}
-	return line
+	return line + "; no hire window reader wired, so no paid hire can happen"
 }
 
 // claimVerify bounds the read-back after a claim: claimTries reads, claimPause apart. A var so tests do not sleep.

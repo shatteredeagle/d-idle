@@ -1,7 +1,6 @@
 {
   "version": 1,
   "source": "docs/research/class-early-game.md section 4 (veteran, EXP, UNVERIFIED: not measured; card classpacing measures)",
-  "all_classes": {"town_trip": {"belt_below_pct": 50, "pack_full": true, "tp_tome_below": 1}},
   "classes": {
     "amazon": {
       "potions": {"health": 1, "mana": 1, "note": "bow build; EXP about 1:1"},
@@ -9,7 +8,6 @@
       "ammo": {"kind": "arrows", "quiver_min": 250, "quiver_max": 350, "restock_below_pct": 20, "note": "javelins are picked up from the floor; only the bow has an ammo trigger"},
       "summons": [],
       "buffs": [],
-      "town_trip": {"health_potions_below": 3, "ammo_below_pct": 20},
       "start": {"questhints": "hints"}
     },
     "assassin": {
@@ -18,7 +16,6 @@
       "ammo": null,
       "summons": ["traps: lay then fire"],
       "buffs": [],
-      "town_trip": {"mana_potions_below": 3},
       "start": {"questhints": "hints"}
     },
     "barbarian": {
@@ -27,7 +24,6 @@
       "ammo": null,
       "summons": [],
       "buffs": ["Battle Orders", "Shout"],
-      "town_trip": {"health_potions_below": 3, "durability_below_pct": 25},
       "start": {"questhints": "hints"}
     },
     "druid": {
@@ -36,7 +32,6 @@
       "ammo": null,
       "summons": ["Raven", "Creeper", "Wolves"],
       "buffs": ["Oak Sage", "Cyclone Armor"],
-      "town_trip": {"mana_potions_below": 3},
       "start": {"questhints": "hints"}
     },
     "necromancer": {
@@ -45,7 +40,6 @@
       "ammo": null,
       "summons": ["Skeleton", "Golem"],
       "buffs": [],
-      "town_trip": {"mana_potions_below": 3},
       "start": {"questhints": "hints"}
     },
     "paladin": {
@@ -54,7 +48,6 @@
       "ammo": null,
       "summons": [],
       "buffs": ["Might", "Holy Fire", "Prayer", "Resist Fire"],
-      "town_trip": {"health_potions_below": 3, "durability_below_pct": 25},
       "start": {"stance": "aggressive", "questhints": "hints"}
     },
     "sorceress": {
@@ -63,7 +56,6 @@
       "ammo": null,
       "summons": [],
       "buffs": [],
-      "town_trip": {"mana_potions_below": 3},
       "start": {"questhints": "hints"}
     }
   }

@@ -74,7 +74,7 @@ type Cand struct {
 	Score     float64
 	Slots     []int // body locations it can go to
 	TwoHanded bool
-	// AvoidTwoHanded: the class fights with a shield, ChooseGear plans no two-hander while a shield is worn or available.
+	// AvoidTwoHanded: the class fights with a shield, ChooseGearFor plans no two-hander while a shield is worn or available.
 	AvoidTwoHanded bool
 	// Ranged marks a bow, crossbow or quiver. Town owns those (gear.StartPurchases); a worn one is never swapped away
 	// here, so no shield goes over a quiver and no melee weapon over a bow (GEARWIRE, U live).
@@ -387,14 +387,12 @@ const (
 	marginFlat   = 1.0
 )
 
-// ChooseGear picks the equip swaps. eq holds what is worn by body location, pack the candidates (pack items and,
+// ChooseGearFor picks the equip swaps. eq holds what is worn by body location, pack the candidates (pack items and,
 // for shopping, vendor stock). It never plans a two-handed weapon over a worn shield, and never a shield over a
 // two-handed weapon, so no swap needs a second unequip. Swaps come out in slot order, one per slot (rings: up to two).
-func ChooseGear(eq map[int]Cand, pack []Cand) []Swap { return ChooseGearFor("", 0, eq, pack) }
-
-// ChooseGearFor is ChooseGear plus the dual-wield rule: when the build's main attack at clvl needs a weapon in both
-// hands (gear.SecondWeapon, data in the build's main_attack row and skills.txt), the left hand takes the one-hand
-// weapon it names instead of the shield or the empty hand. An empty build or a build with no pair need changes nothing.
+// Dual wield: when the build's main attack at clvl needs a weapon in both hands (gear.SecondWeapon, data in the build's
+// main_attack row and skills.txt), the left hand takes the one-hand weapon it names instead of the shield or the empty
+// hand. An empty build or a build with no pair need changes nothing.
 func ChooseGearFor(build string, clvl int, eq map[int]Cand, pack []Cand) []Swap {
 	out := chooseGear(eq, pack)
 	if build == "" {

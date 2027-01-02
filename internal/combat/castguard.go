@@ -166,7 +166,7 @@ func (f *Fighter) CastExposed(snap *d2.Snapshot) (bool, string) {
 	if snap == nil || snap.Player == nil || !guardOneOn(f.e.Tune.Bot, f.tune()) {
 		return false, ""
 	}
-	p, t := snap.Player, f.tune()
+	p, t := snap.Player, f.stagedTune(f.tune())
 	g := castGuard(f.e.Data, f.e.Tune.Bot, t, p, Hostiles(snap, f.hostileCtx(p)))
 	b, why := g.Blocked(0, p.Life)
 	if !b {

@@ -225,7 +225,6 @@
      "resource.gearDecisions": 1,
      "boss.retreat": 1,
      "leveler.gearScore": 1,
-     "combat.chickenPct": 10,
      "combat.drinkLifePct": 75,
      "combat.drinkManaPct": 55
     },
@@ -542,7 +541,6 @@
      "resource.gearDecisions": 1,
      "boss.retreat": 1,
      "leveler.gearScore": 1,
-     "combat.chickenPct": 10,
      "combat.drinkLifePct": 75,
      "combat.drinkManaPct": 55
     },

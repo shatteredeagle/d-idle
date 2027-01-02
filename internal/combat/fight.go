@@ -305,7 +305,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if a := f.safetyFor(sp, snap); a != SafetyNone {
 			f.eng(st, journal.CodePreemptedBy, safetyFamily(a), nil, "act", a.String())
 			// Reaction time is a handicap for routine potions; a character about to die reacts at once.
-			if a != Chicken && pct(p.Life, p.MaxLife) > t.ChickenPct+10 {
+			if a != Chicken && pct(p.Life, p.MaxLife) > t.DrinkRejuvPct {
 				if err = f.sleep(ctx, ms(t.ReactionMs)); err != nil {
 					return
 				}

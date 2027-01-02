@@ -67,8 +67,5 @@ func TestDrinkRuleOf(t *testing.T) {
 		if r, s := drinkRuleOf(in, DrinkLife); r != "life-line" || s != DrinkSrcRunner {
 			t.Errorf("%v: %s/%s", cls, r, s)
 		}
-		if r, s := drinkRuleOf(in, DrinkMana); r != "mana-line" || s != DrinkSrcRunner {
-			t.Errorf("%v: %s/%s", cls, r, s)
-		}
 	}
 }

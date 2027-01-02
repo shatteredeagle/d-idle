@@ -406,9 +406,6 @@
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
-| dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
-| dtlog-trip | proposed | - | `internal/resource/town.go`<br>`internal/town/trip.go` | - |
-| dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
@@ -418,12 +415,11 @@
 | dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
-| dtdead-m2 | proposed | - | `internal/plandata/chores-defaults.json`<br>`internal/resource/`<br>`internal/town/` | - |
-| dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/` | - |
-| dtdead-m4 | proposed | - | `internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go` | - |
-| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
-| dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/` | - |
-| dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
+| dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/`<br>`tools/ci/decision-budget.json`<br>`tools/ci/decisionbudget.py`<br>`docs/process/decision-files.md`<br>`docs/chickenpct.md` | - |
+| dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
+| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/contracts.go`<br>`internal/bot/amazonrebuybot_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/bot.md`<br>`docs/knobs.md`<br>`tools/ci/decision-budget.json`<br>`release/gates.json` | - |
+| dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
+| dtdead-m7 | proposed | - | `internal/leveler/`<br>`internal/points/`<br>`internal/bot/respec_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/hammerunlock_test.go`<br>`internal/plandata/unlocks_class_test.go`<br>`internal/plandata/build-barbarian_warcry_endgame90.json`<br>`internal/plandata/build-druid_tornado_endgame90.json`<br>`internal/plandata/build-necromancer_summoner_endgame90.json`<br>`internal/plandata/build-paladin_hammerdin_endgame90.json`<br>`internal/plandata/build-sorceress_blizzard_endgame90.json`<br>`internal/plandata/build-paladin-zealot-lite.json`<br>`docs/plan/data/build-paladin-zealot-lite.json`<br>`docs/points.md`<br>`docs/palfix.md`<br>`docs/skill-unlocks.md`<br>`release/gates.json` | - |
 | dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
 | dttrip-rule | proposed | - | `internal/resource/`<br>`internal/town/`<br>`docs/probes/dt-trip-rule.md` | - |
 | dtown-trip | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/bot/choresdue.go` | - |
@@ -482,14 +478,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 608eaa4e5a 01-01 20:47 `Merge agent/dtbudget-gate: Merge branch 'main' into dtbudget-gate` (dtbudget-gate)
-- c15ed1fbae 01-01 20:41 `Merge branch 'main' into dtbudget-gate` (-)
-- 8782bea258 01-01 20:32 `Merge agent/dtlogsafety: Merge branch 'main' into dtlogsafety` (dtlogsafety)
-- 04f805ef45 01-01 20:29 `Merge branch 'main' into dtlogsafety` (-)
-- d8ff3ef136 01-01 20:28 `Merge branch 'main' into dtbudget-gate` (-)
-- a0c27a1ec0 01-01 20:22 `Merge agent/stageddrill: Merge origin/main into stageddrill` (stageddrill)
-- 387269c128 01-01 20:14 `Merge origin/main into stageddrill` (-)
-- 5a5778f163 01-01 20:03 `Merge branch 'main' into dtlogsafety` (-)
-- 128fec8912 01-01 19:43 `Merge agent/stagedfix: Merge branch 'main' into stagedfix` (stagedfix)
-- 3f2cfdf0d0 01-01 19:40 `Merge branch 'main' into stagedfix` (-)
+- 60bb42749c 01-02 00:22 `Merge agent/forcing: Merge branch 'main' into forcing` (forcing)
+- 4bb7bc5893 01-02 00:19 `Merge branch 'main' into forcing` (-)
+- b846bbb4bf 01-02 00:07 `Merge agent/dtgolden: Merge branch 'main' into dtgolden` (dtgolden)
+- f7abc0aefc 01-02 00:04 `Merge branch 'main' into dtgolden` (-)
+- 26e0710c07 01-01 23:57 `Merge agent/moddec: Merge branch 'main' into moddec` (moddec)
+- 514890384b 01-01 23:55 `Merge branch 'main' into moddec` (-)
+- 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
+- e0c7399eeb 01-01 23:34 `Merge branch 'main' into dtdead-m7` (-)
+- 0aa04b045c 01-01 23:22 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
+- ed5aa3cb4d 01-01 23:20 `Merge branch 'main' into dtlogmerc` (-)
 <!-- statusgen:end -->

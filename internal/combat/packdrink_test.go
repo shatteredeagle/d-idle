@@ -127,10 +127,10 @@ func TestPackDrinkLines(t *testing.T) {
 	if a := h.f.Safety(snap); a == DrinkLife {
 		t.Errorf("60 percent: pack drink asked (%v)", a)
 	}
-	g.sim.life = 20
+	g.sim.life = 9
 	snap, _ = g.snap()
 	if a := h.f.Safety(snap); a != Chicken {
-		t.Errorf("20 percent: %v, want Chicken", a)
+		t.Errorf("9 percent: %v, want Chicken", a)
 	}
 }
 
