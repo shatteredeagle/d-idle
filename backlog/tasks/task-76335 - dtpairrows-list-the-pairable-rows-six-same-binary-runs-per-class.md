@@ -23,7 +23,7 @@ verify_by:
   - "oracle:d2ddet-pair"
 verified: U
 result: "merged, not verified live (docs). Barbarian barbdual row 5/5 identical, so the P-pair gate stays; 5 runs per row, not 6; merc row 4/5; board drill row non-pairable."
-controls: TODO
+controls: "1 claim: a row is pairable after 5 identical same-binary runs (doc only, no gate claim). 2 event: a run with journal counts. 3 entry: per row in the doc (class, seed). 4 free: docs card. 5 seeds 11 and 23, 5 runs per row. 6 trees and tips named per row in the doc. 7 ticks or vmin per row, free where U. 8 judge: pair.sh --compare exit code. 9 free: not a must-fail card. 10 rule: 5 identical of 5, stop condition in section 4."
 evidence: "run dirs exp-pgpair, exp-pgds, exp-pgdb, exp-pgdb2, exp-pgtrip, exp-pgtrip2, exp-pgtrip3 (2027-01-01), lab det dir pfx*, pft*, q3k*, q5k*, dsb3-*; see docs/probes/dt-pairable-rows.md"
 owns:
   - "docs/probes/dt-pairable-rows.md"
