@@ -413,9 +413,7 @@
 | dtlog-bossstart | proposed | - | `internal/bot/questboard.go`<br>`internal/boss/lines.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
-| dtbudget-count | proposed | - | `tools/ci/decisionbudget.py`<br>`tools/ci/decision-budget.json`<br>`tools/ci/test_decisionbudget.py` | - |
 | dtbudget-gate | proposed | - | `tools/ci/check.sh`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`tools/ci/knobbudget.py`<br>`docs/process/decision-budget.md` | - |
-| dtcharter | proposed | - | `docs/process/architecture-owner.md`<br>`docs/process/decision-files.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
 | dtmove-guard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/guardfilters.go` | - |
 | dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
@@ -442,6 +440,7 @@
 | dtstaged-ladder | proposed | - | `internal/combat/`<br>`internal/boss/`<br>`internal/bot/` | - |
 | dtlabprod | proposed | - | `internal/bot/fakes_test.go`<br>`cmd/d2bot/`<br>`docs/probes/dt-labprod.md` | - |
 | epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
+| epicrule | proposed | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -486,14 +485,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
-- 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
-- bc0b106f16 01-01 17:20 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- a4b237f7b3 01-01 17:18 `namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (-)
-- 83e924dec9 01-01 17:09 `Merge agent/mercchurn: Merge branch 'main' into mercchurn` (mercchurn)
-- e88f855674 01-01 17:06 `Merge branch 'main' into mercchurn` (-)
-- d0f0ac3b59 01-01 17:05 `namefix: merge origin/main, rebump config_hash, regenerate INDEX` (-)
-- 343726f141 01-01 17:01 `Merge agent/revdecide: Merge branch 'main' into revdecide` (revdecide)
-- 8cd2418c66 01-01 16:58 `Merge branch 'main' into revdecide` (-)
+- f7c8a526d4 01-01 18:57 `Merge agent/dtcharter: Merge branch 'main' into dtcharter` (dtcharter)
+- 7f5347146c 01-01 18:55 `Merge branch 'main' into dtcharter` (-)
+- b149ed08d1 01-01 18:42 `Merge agent/mercchurn-drill: Merge branch 'main' into mercchurn-drill` (mercchurn-drill)
+- abf1d88171 01-01 18:38 `Merge branch 'main' into mercchurn-drill` (-)
+- 287acf58f4 01-01 18:22 `Merge agent/stagedladder: Merge branch 'main' into stagedladder` (stagedladder)
+- a3b94e2af7 01-01 18:17 `Merge branch 'main' into stagedladder` (-)
+- 7986bf825a 01-01 18:09 `Merge agent/dtbudget-count: Merge branch 'main' into dtbudget-count` (dtbudget-count)
+- 691079b39f 01-01 18:09 `Merge origin/main into mercchurn-drill` (-)
+- 5060c924cb 01-01 18:06 `Merge branch 'main' into dtbudget-count` (-)
+- c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
 <!-- statusgen:end -->

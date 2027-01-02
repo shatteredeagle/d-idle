@@ -226,6 +226,7 @@ docs/coverage/ledger.tsv  credit-runner  ledgerfresh
 docs/coverage/rule-coverage.md  credit-runner  ledgerfresh
 docs/d2d-determinism.md  credit-runner  jnlcap
 docs/d2d-determinism.md  credit-runner  jnllean-lab
+docs/decisions.md  credit-runner  epicrule
 docs/decomp-queue.md  credit-runner  riskmapapply2
 docs/design/playcap-unlock-rows-2026-12-27.md  credit-runner  playcapunlock
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -278,9 +279,7 @@ docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
-docs/process/architecture-owner.md  credit-runner  dtcharter
 docs/process/decision-budget.md  credit-runner  dtbudget-gate
-docs/process/decision-files.md  credit-runner  dtcharter
 docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -622,13 +621,10 @@ tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  dtbudget-gate
 tools/ci/check.sh  credit-runner  hygdocsonly
-tools/ci/decision-budget.json  credit-runner  dtbudget-count
-tools/ci/decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/knobbudget.py  credit-runner  dtbudget-gate
 tools/ci/ownscheck.py  credit-runner  dtarchtags
 tools/ci/ownscheck.py  credit-runner  dtbudget-gate
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
-tools/ci/test_decisionbudget.py  credit-runner  dtbudget-count
 tools/ci/test_ownscheck.py  credit-runner  dtarchtags
 tools/ci/test_ownscheck.py  credit-runner  dtbudget-gate
 tools/d2ddet/pair.sh  credit-runner  pairrace
