@@ -398,10 +398,8 @@ internal/combat/classdata/profiles.json  credit-runner  druidstartband
 internal/combat/classdata/profiles.json  credit-runner  necro-dim-curse
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slpal-holyfire
-internal/combat/decisionlog.go  credit-runner  dtlog-safety
 internal/combat/dodge.go  credit-runner  missiledodgeretire
 internal/combat/dodge_test.go  credit-runner  missiledodgeretire
-internal/combat/drinklog.go  credit-runner  dtlog-safety
 internal/combat/druidstartband_test.go  credit-runner  druidstartband
 internal/combat/evidence_test.go  credit-runner  missiledodgeretire
 internal/combat/fight.go  credit-runner  amakite
@@ -415,7 +413,6 @@ internal/combat/mercfield.go  credit-runner  dtown-merc
 internal/combat/portalverb.go  credit-runner  portalio
 internal/combat/reach_test.go  credit-runner  manatrip4
 internal/combat/safety.go  credit-runner  leavefall2
-internal/combat/safetyrule.go  credit-runner  dtlog-safety
 internal/combat/skillrows.go  credit-runner  slprecast
 internal/combat/testdata/tablerotations.golden.txt  credit-runner  amazonband
 internal/d2/classtraits.go  credit-runner  archetypesrc
