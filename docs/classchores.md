@@ -6,17 +6,17 @@ ADR 0018 Amendment 2026-11-07: chore defaults are per-class data. They live in `
 
 ## Rows (all seven classes, EXP)
 
-| class | potions health:mana | repair | ammo | summons | buffs | class trip trigger |
-|---|---|---|---|---|---|---|
-| amazon (bow) | 1:1 | rare | arrows, quiver 250-350, restock under 20% | none | none | health under 3, ammo under 20% |
-| assassin | 1:1 | rare | none | traps | none | mana under 3 (S, section 4 does not list the assassin by name) |
-| barbarian | 1:0 | every trip, under 25% | none | none | Battle Orders, Shout | health under 3, durability under 25% |
-| druid | 1:1 | rare | none | Raven, Creeper, Wolves | Oak Sage, Cyclone Armor | mana under 3 |
-| necromancer | 1:1 | rare | none | Skeleton, Golem | none | mana under 3 |
-| paladin | 4:1 | every trip, under 25% | none | none | Might, Holy Fire, Prayer, Resist Fire | health under 3, durability under 25% |
-| sorceress | 1:1 | rare | none | none | none | mana under 3 |
+| class | potions health:mana | repair | ammo | summons | buffs |
+|---|---|---|---|---|---|
+| amazon (bow) | 1:1 | rare | arrows, quiver 250-350, restock under 20% | none | none |
+| assassin | 1:1 | rare | none | traps | none |
+| barbarian | 1:0 | every trip, under 25% | none | none | Battle Orders, Shout |
+| druid | 1:1 | rare | none | Raven, Creeper, Wolves | Oak Sage, Cyclone Armor |
+| necromancer | 1:1 | rare | none | Skeleton, Golem | none |
+| paladin | 4:1 | every trip, under 25% | none | none | Might, Holy Fire, Prayer, Resist Fire |
+| sorceress | 1:1 | rare | none | none | none |
 
-All classes also go home on a belt under half, a full pack and a town portal tome under 1 (`all_classes.town_trip`). Only the Amazon bow has an ammo trigger (V `TestChoresTwoClasses`).
+Only the Amazon bow has an ammo row (V `TestChoresTwoClasses`). The per-class trip trigger rows (`town_trip`) were deleted (card dtdead-m2): nothing read them; the trip rule is `resource.TownTripTrigger`.
 
 ## How the policy sheet reads it
 
