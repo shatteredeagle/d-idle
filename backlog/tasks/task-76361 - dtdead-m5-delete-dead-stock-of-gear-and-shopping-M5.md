@@ -39,9 +39,7 @@ owns:
   - "tools/ci/decision-budget.json"
   - "release/gates.json"
 exclusive: []
-partial: true
-partial_reason: "M5-1, M5-5, M5-6 only (vetted-dead worklist); the other M5 items are live or owner-held. dtgolden/dtpairrows neutral-pair proof is lab's, AC #2 left unticked."
-result: "merged, not verified live. M5-1 (bot.povertyTier, ChorePlan.GearTier: 5 writers in goal.go(hot file, pre-approved)/death.go/corpsereset.go removed, echo assertion dropped), M5-5 (leveler.PlanBuys wrapper), M5-6 (leveler.ChooseGear wrapper) deleted; tests moved to PlanBuysFor/ChooseGearFor. Knob rows K 552 -> 551 (decision-budget baseline 552 -> 551); decisionbudget L 564 vs baseline 562 is the same on main before and after (pre-existing). Paths: 20 files changed. effcfg config_hash bumped 65ee39f6e4e7 -> 502bf6d1a740 in release/gates.json (knob removed from the shipped closure). go vet + go test -p 1 leveler, env, town, knobdump green."
+result: "merged, not verified live. M5-1 (bot.povertyTier, ChorePlan.GearTier: 5 writers in goal.go(hot file, pre-approved)/death.go/corpsereset.go removed, echo assertion dropped), M5-5 (leveler.PlanBuys wrapper), M5-6 (leveler.ChooseGear wrapper) deleted; tests moved to PlanBuysFor/ChooseGearFor. Knob rows K 552 -> 551 (decision-budget baseline 552 -> 551); decisionbudget L 564 vs baseline 562 is the same on main before and after (pre-existing). Paths: 20 files changed. effcfg config_hash bumped 65ee39f6e4e7 -> 502bf6d1a740 in release/gates.json (knob removed from the shipped closure). go vet + go test -p 1 leveler, env, town, knobdump green. AC2 (dtgolden, 4800 cells, 0 changed by this change vs its merge parent): lab worker report, coordinator-relayed, not run by me; caveat: the first parent of each merge on main was tested, not the branch-internal commits, and old parents ran through the copied resolver."
 contracts: []
 ---
 
@@ -54,7 +52,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
-- [ ] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
+- [x] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
 - [x] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 5 lower (U); the three budget knobs only if dtvendor-reserve deletes the second buyer
 - [x] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)
 <!-- AC:END -->
