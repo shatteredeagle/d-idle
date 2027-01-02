@@ -369,3 +369,79 @@ func TestDoorVariantAtBlock(t *testing.T) {
 		t.Errorf("unregistered block must be refused by name: %v", err)
 	}
 }
+
+// strong-mace (card doorweapon) wears two magic Morning Stars through the Pre.Worn seeds of the bench row; Barbarian only.
+func TestDoorStrongMaceItems(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := LoadFile("../../tools/provingground/scenarios/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var barb, sorc Scenario
+	for _, r := range f.Scenarios {
+		r.Pre.FromSave = "doorbench-test-key"
+		switch r.Matrix.Classes[0] {
+		case "Barbarian":
+			barb = r
+		case "Sorceress":
+			sorc = r
+		}
+	}
+	s, err := v.Apply(barb, "strong-mace")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Pre.Worn) != 2 || s.Pre.Worn[0] != (WornItem{Code: "mst", Slot: "rhand", Quality: 4}) || s.Pre.Worn[1] != (WornItem{Code: "mst", Slot: "lhand", Quality: 4}) {
+		t.Fatalf("worn: %+v", s.Pre.Worn)
+	}
+	if len(barb.Pre.Worn) != 0 {
+		t.Error("Apply changed the base row")
+	}
+	if err := s.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.CheckProvenance(); err != nil {
+		t.Error(err)
+	}
+	su, err := BuildSetup(s, "Barbarian", 7500)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var worn []Seed
+	for _, sd := range su.Seeds {
+		if sd.Kind == SeedWorn {
+			worn = append(worn, sd)
+		}
+	}
+	if len(worn) != 2 || worn[0].Give != "debug give mst pack q4" || worn[0].Slot != BodySlot["rhand"] || worn[1].Slot != BodySlot["lhand"] {
+		t.Fatalf("seeds: %+v", worn)
+	}
+	for _, w := range worn {
+		if !strings.Contains(w.Reason, "BENCH-ONLY CHEATED") {
+			t.Errorf("ledger reason %q lacks BENCH-ONLY CHEATED", w.Reason)
+		}
+	}
+	if tag := SetupTag(su.Tags); tag != SetupCheated {
+		t.Errorf("tag %s, want CHEATED", tag)
+	}
+	// a second worn stage clashes; a non-Barbarian row is refused
+	two := v
+	two.Variants = map[string]DoorVariant{"strong-mace": v.Variants["strong-mace"], "other": {Note: "x", SeedBlock: "baseline", Stage: &DoorStage{Items: []WornItem{{Code: "hax", Slot: "rhand"}}}}}
+	if _, err := two.Apply(barb, "strong-mace", "other"); err == nil || !strings.Contains(err.Error(), "items") {
+		t.Errorf("two item stages must clash: %v", err)
+	}
+	if _, err := v.Apply(sorc, "strong-mace"); err == nil || !strings.Contains(err.Error(), "only for Barbarian") {
+		t.Errorf("Sorceress row must refuse strong-mace: %v", err)
+	}
+	bad := []byte(`{"version":"didle.doorbench.variants/1","variants":{"baseline":{"seed_block":"baseline"},"x":{"note":"n","seed_block":"baseline","stage":{"items":[{"code":"mst","slot":"rhand"},{"code":"mst","slot":"rhand"}]}}}}`)
+	path := filepath.Join(t.TempDir(), "v.json")
+	if err := os.WriteFile(path, bad, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadDoorVariants(path); err == nil || !strings.Contains(err.Error(), "twice") {
+		t.Errorf("duplicate slot not refused: %v", err)
+	}
+}

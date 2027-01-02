@@ -355,8 +355,12 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		if p.GearTier != "" {
 			continue // checked above, already worn by the tier
 		}
+		what := "worn " + w.Code + " in " + w.Slot
+		if p.BenchStage {
+			what += " (BENCH-ONLY CHEATED door stage)"
+		}
 		su.Seeds = append(su.Seeds, Seed{Kind: SeedWorn, Code: w.Code, Slot: BodySlot[w.Slot], SlotName: w.Slot,
-			Give: GiveLine(w.Code, w.Quality, w.Unid), Reason: reason("worn " + w.Code + " in " + w.Slot)})
+			Give: GiveLine(w.Code, w.Quality, w.Unid), Reason: reason(what)})
 		tags["worn"] = true
 	}
 	if p.Vault != nil {
