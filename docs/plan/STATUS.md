@@ -433,6 +433,7 @@
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | mercdead2 | proposed | - | `internal/merc`<br>`cmd/d2bot/mercwire.go`<br>`docs/merc.md`<br>`docs/mercdead2.md` | - |
 | deadfn1 | in-progress | - | `cmd/d2bot/`<br>`cmd/d2cheat/`<br>`cmd/d2dview/`<br>`cmd/d2soak/`<br>`cmd/didlebundle/`<br>`internal/agency/`<br>`internal/api/`<br>`internal/bot/`<br>`internal/campaign/`<br>`internal/charsel/`<br>`internal/combat/`<br>`internal/d2dctl/`<br>`internal/d2dsoakstat/`<br>`internal/d2dtown/`<br>`internal/data/`<br>`internal/dbusmini/`<br>`internal/dbusmini/sni/`<br>`internal/decide/`<br>`internal/delivery/`<br>`internal/gclock/`<br>`internal/gear/`<br>`internal/launch/`<br>`internal/legit/`<br>`internal/lootrules/`<br>`internal/nav/`<br>`internal/questboard/`<br>`internal/resource/`<br>`internal/saves/`<br>`internal/scenario/`<br>`internal/task/`<br>`internal/town/`<br>`internal/town/sim/`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`internal/watch/palfeed/`<br>`docs/oog.md`<br>`docs/d2d-backend.md` | - |
+| doorbarb5 | proposed | - | `docs/probes/doorbarb5-2027-01-02.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
@@ -476,6 +477,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aeaff2183e 01-02 11:15 `Merge agent/lab-cards-2027-01-02: doorbarb5: lab card, Barbarian door bench on the att5 earned saves` (lab-cards-2027-01-02)
 - 5243714de3 01-02 10:59 `Merge agent/mercdel2: Merge branch 'main' into mercdel2` (mercdel2)
 - 3a20241e8d 01-02 10:57 `Merge branch 'main' into mercdel2` (-)
 - cbe8d3cf89 01-02 10:45 `Merge agent/missiledodge-retire: Merge branch 'main' into missiledodge-retire` (missiledodge-retire)
@@ -485,5 +487,4 @@
 - d66fb81f57 01-02 10:29 `Merge agent/mercleftovers: Merge branch 'main' into mercleftovers` (mercleftovers)
 - 329425016f 01-02 10:27 `Merge branch 'main' into mercleftovers` (-)
 - 23087fa369 01-02 09:04 `Merge agent/dtdecpages: Merge branch 'main' into dtdecpages` (dtdecpages)
-- 0295fda9fb 01-02 09:02 `Merge branch 'main' into dtdecpages` (-)
 <!-- statusgen:end -->
