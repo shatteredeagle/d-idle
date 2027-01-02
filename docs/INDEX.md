@@ -20,7 +20,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0007-freeze-lift-and-verification-phases.md](adr/0007-freeze-lift-and-verification-phases.md): 0007: Lift the feature freeze for M0 to M9; G2 is a stability and economy soak
 - [0008-no-kill-injection-without-permission.md](adr/0008-no-kill-injection-without-permission.md): 0008: Agents do not kill the soak game process unless a permission rule allows it
 - [0009-d2d-primary-backend.md](adr/0009-d2d-primary-backend.md): 0009: d2d is the primary backend; Game.exe is frozen and stays the acceptance reference
-- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later)
+- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later) (status: amended 2027-01-05 (owner): third-party Go modules are now allowed with a licence check, see...)
 - [0011-readiness-power-vs-danger.md](adr/0011-readiness-power-vs-danger.md): 0011: Readiness is character power against zone danger; merc-split clvl floors are the interim rule and...
 - [0012-milestones-and-wip-limit.md](adr/0012-milestones-and-wip-limit.md): 0012: Work is organised by milestones M1 to M6 with a WIP limit of 3
 - [0013-retire-game-exe-gates.md](adr/0013-retire-game-exe-gates.md): 0013: Retire the Game.exe gate soaks (G1, G2); the same gates run on d2d as a ladder
@@ -1252,6 +1252,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [day-report-2026-12-11.md](process/day-report-2026-12-11.md): Day report, 2026-12-11 (written about 17:00 EST) (status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's...)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
+- [dependencies.md](process/dependencies.md): Go modules and tools: rule and register
 - [didle-0.1.8-board-2026-12-10.md](process/didle-0.1.8-board-2026-12-10.md): d.idle 0.1.8 candidate board (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-cards-2026-12-10.md](process/didle-0.1.8-group1-cards-2026-12-10.md): d.idle 0.1.8 Group 1: ready-to-run work cards (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-status-2026-12-10.md](process/didle-0.1.8-group1-status-2026-12-10.md): d.idle 0.1.8 Group 1: status after decomp72, 75, 76, sealcheck and the held integration check (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
@@ -1636,6 +1637,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [druidlev-cause-2026-12-23.md](probes/druidlev-cause-2026-12-23.md): Druid seed 6283, Andariel: why the board run started with three potions and ended in 44 s, and how the... (status: study (card druidlevstudy, TASK-75528 for lab card TASK-75527), doc only; no code, data or knob changed,...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dt-golden.md](probes/dt-golden.md): dt-golden: resolved thresholds and the layer that won (card dtgolden) (status: current. Instrument of the decision-tree review of 2027-01-02, Phase 0 step 2 (proof P-golden).)
 - [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkfollow2.md](probes/dx-fkfollow2.md): dx-fkfollow2: dx-verbfiles wire check, test_mpq classified and fixed (status: written 2026-12-22 (card fkfollow2, TASK-75440). Follows dx-fkverbfiles.md (its unmet AC2 "wire...)

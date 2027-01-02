@@ -16,7 +16,6 @@
 - `data/modevars/hardcore.json`: 45 / 50 (hardcore mode only).
 - `internal/decide/policy_chores.json`: `combat.chickenPct` 35 (7 rows) and 20 to 22 (7 rows) per situation.
 - `internal/boss/encounters.json` (chickenPct 10 at lines 20, 57) through `internal/boss/encmodes.go` (`ChickenPct` override per encounter mode).
-- `internal/combat/bandhealth.json` (default row 0 = keeps the knob; `bandhealth.go` not wired).
 - `data/doorbench/variants.json` (`chicken-high` 45 knob variant), `data/seeds/heldout.d/chickenprior.json`, `data/loadout/survival.json` (`leave` knob description), `internal/power/profiles.json` (`chickenPct` 0.3 is a fraction for the power model, a different field).
 - Scenario knob maps: `tools/provingground/scenarios/{corpse,levelfresh}.json` (10), `act1more.json` (12).
 - No class profile in `classdata/profiles.json` carries a chicken value.
