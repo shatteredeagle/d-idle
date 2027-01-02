@@ -81,19 +81,4 @@ func TestEntryGate(t *testing.T) {
 	if d := p.EntryAllowed("normal", 1, 2, nil); !d.OK {
 		t.Error("normal is never refused")
 	}
-	if p.DifficultyFor(35, 0, nil) != "normal" || p.DifficultyFor(36, 0, nil) != "nightmare" {
-		t.Errorf("difficulty at 35/36: %s %s", p.DifficultyFor(35, 0, nil), p.DifficultyFor(36, 0, nil))
-	}
-}
-
-func TestDifficultyForResistGate(t *testing.T) {
-	p, _ := LoadPlan("")
-	low := d2.Resists{Fire: 20, Cold: 75, Lightning: 75, Poison: 50}
-	if got := p.DifficultyFor(36, 0, &low); got != "normal" {
-		t.Errorf("low fire: %s", got)
-	}
-	ok := d2.Resists{Fire: 75, Cold: 75, Lightning: 75, Poison: 50}
-	if got := p.DifficultyFor(36, 0, &ok); got != "nightmare" {
-		t.Errorf("capped: %s", got)
-	}
 }

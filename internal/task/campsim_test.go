@@ -263,7 +263,7 @@ func (c *chain) newGame(diff string, level int) *chain {
 }
 
 // Normal, then Nightmare, then Hell, each a full Acts 1-5 run in a new game of the next difficulty, gated by
-// NextDifficulty and ReadyForNext.
+// NextDifficulty and EntryLevel.
 func TestCampaignDifficultyChain(t *testing.T) {
 	for _, reader := range []bool{true, false} {
 		c := newChain(reader, "normal", 1)
@@ -274,10 +274,7 @@ func TestCampaignDifficultyChain(t *testing.T) {
 			if got := task.NextDifficulty(step.cur, w.Killed[task.BossBaal]); got != step.next {
 				t.Fatalf("reader=%v NextDifficulty(%s) = %q", reader, step.cur, got)
 			}
-			lvl := w.Level
-			if ok, _ := task.ReadyForNext(step.next, lvl, nil); !ok { // the bot farms the old difficulty until it is
-				lvl = task.EntryLevel(step.next)
-			}
+			lvl := max(w.Level, task.EntryLevel(step.next)) // the bot farms the old difficulty until the floor
 			c = c.newGame(step.next, lvl)
 			camp := task.Template(step.camp, false)
 			// the campaign refuses the old difficulty and accepts the new game's
