@@ -1250,6 +1250,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: the user directive 2026-11-26/27 stays the source; the owner decision 2026-12-16 supersedes only the...)
 - [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [day-report-2026-12-11.md](process/day-report-2026-12-11.md): Day report, 2026-12-11 (written about 17:00 EST) (status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's...)
+- [dead-code-report.md](process/dead-code-report.md): Dead-code report (advisory) (status: advisory since card deadcodeci (TASK-76408). Neither script gates anything until the owner flips them....)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
 - [dependencies.md](process/dependencies.md): Go modules and tools: rule and register

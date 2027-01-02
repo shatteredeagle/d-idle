@@ -1,7 +1,7 @@
 ---
 id: TASK-76408
 title: 'deadcodeci: advisory deadcode and staticcheck scripts in tools/ci, allow-list, register rows'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T05:04:00Z'
@@ -31,6 +31,7 @@ owns:
   - "docs/process/dead-code-report.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 06:18'
 ---
 
 ## Description
