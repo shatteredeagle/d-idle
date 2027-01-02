@@ -48,6 +48,19 @@ func survival(h Hero, pr *combat.Profile, t, def env.Tuning) ([]Cell, error) {
 	if dr := pr.Drink; dr != nil {
 		rl, rr, rm = dr.LifePct, dr.RejuvPct, dr.ManaPct
 	}
+	// The knob-path life line (the "invariants" read of DrinkReads, the bot's own accessor) at the default and at t.
+	var knobLife [2]int
+	for i, base := range []env.CombatTuning{def.Combat, t.Combat} {
+		rs, err := combat.DrinkReads(h.Class, h.Build, base)
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range rs {
+			if r.Purpose == "invariants" {
+				knobLife[i] = r.Life
+			}
+		}
+	}
 	c, d := t.Combat, def.Combat
 	steps := func(defv, got, pv int) []step {
 		return append(knobSteps(defv, got), step{LProfile, pv, pv > 0})
@@ -57,7 +70,7 @@ func survival(h Hero, pr *combat.Profile, t, def env.Tuning) ([]Cell, error) {
 		got      int
 		st       []step
 	}{
-		{"M3", "combat.drinkLifePct", lines.Life, steps(d.DrinkLifePct, c.DrinkLifePct, rl)},
+		{"M3", "combat.drinkLifePct", lines.Life, steps(knobLife[0], knobLife[1], rl)},
 		{"M3", "combat.drinkRejuvPct", lines.Rejuv, steps(d.DrinkRejuvPct, c.DrinkRejuvPct, rr)},
 		{"M3", "combat.drinkManaPct", lines.Mana, steps(d.DrinkManaPct, c.DrinkManaPct, rm)},
 		{"M1", "combat.chickenPct", lines.Chicken, knobSteps(d.ChickenPct, c.ChickenPct)},
