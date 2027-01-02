@@ -4,10 +4,20 @@ import (
 	"bytes"
 	"log/slog"
 	"strings"
+	"sync"
 	"testing"
 
 	"d2lod-bot/internal/d2"
 )
+
+// syncBuf is a log sink the running bot loop and the test can both touch.
+type syncBuf struct {
+	mu sync.Mutex
+	b  bytes.Buffer
+}
+
+func (s *syncBuf) Write(p []byte) (int, error) { s.mu.Lock(); defer s.mu.Unlock(); return s.b.Write(p) }
+func (s *syncBuf) String() string              { s.mu.Lock(); defer s.mu.Unlock(); return s.b.String() }
 
 // The board's boss start or refusal is one `boss start` record with the decision inputs; it repeats only when the verdict
 // changes, and a chunk without a boss keeps its old line. A melee and a caster build.
@@ -15,11 +25,11 @@ func TestBossStartRecord(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
 			g, _, _ := smBoardRig(t, class, nil)
+			buf := &syncBuf{}
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil)) // before run: watchSched reads r.e.Log from the loop goroutine
 			g.run()
 			defer g.finish()
 			g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
-			buf := &bytes.Buffer{}
-			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
 			q, c := sistersAndariel(t, g.r)
 			g.r.bossStartNote("blocked", q.ID, c.ID, "no kit", "old line")
 			g.r.bossStartNote("blocked", q.ID, c.ID, "no kit", "old line")
