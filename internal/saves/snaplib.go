@@ -82,27 +82,6 @@ func libFile(file, name string) bool {
 	return isCharFile(file, name) || file == name+".d2x"
 }
 
-func readSet(dir, name string) (map[string][]byte, error) {
-	ents, err := os.ReadDir(dir)
-	if err != nil {
-		return nil, err
-	}
-	out := map[string][]byte{}
-	for _, e := range ents {
-		if e.Type().IsRegular() && libFile(e.Name(), name) {
-			b, err := os.ReadFile(filepath.Join(dir, e.Name()))
-			if err != nil {
-				return nil, err
-			}
-			out[e.Name()] = b
-		}
-	}
-	if _, ok := out[name+".d2s"]; !ok {
-		return nil, fmt.Errorf("%w: %s.d2s in %s", ErrNoFiles, name, dir)
-	}
-	return out, nil
-}
-
 // SnapInfo is what the caller supplies to LibSnapshot besides the files.
 type SnapInfo struct {
 	ID           string // default <name>-<UTC stamp>
