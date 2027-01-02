@@ -382,7 +382,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 			return blocked("%v", err)
 		}
 	}
-	spec := d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed}
+	// trigger.boss_life_pct: `debug mon set` answers only in an offline --no-save game (V live, card bossset: "err refused: not an
+	// offline --no-save game"), so that row's throwaway hero is never stored; a field start reads no save afterwards.
+	spec := d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed, NoSave: planOf(s.Trigger) != nil}
 	if su.FromSave != "" { // a copy of the corpus set goes into the slot's private data dir before the d2d starts (never the original)
 		corpus, err := scenario.CorpusFromEnv()
 		if err != nil {
