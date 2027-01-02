@@ -219,6 +219,7 @@ deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/MILESTONES.md  credit-runner  ammoexitreview
 docs/act2.md  credit-runner  dtdead-m4
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
+docs/chickenpct.md  credit-runner  dtdead-m3
 docs/ci.md  credit-runner  provedocs-b
 docs/ci.md  credit-runner  uici-required
 docs/contracts  credit-runner  provedocs-b
@@ -288,6 +289,7 @@ docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
+docs/process/decision-files.md  credit-runner  dtdead-m3
 docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
@@ -635,6 +637,8 @@ tools/agentrun_test.sh  credit-runner  armlockblk
 tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  hygdocsonly
+tools/ci/decision-budget.json  credit-runner  dtdead-m3
+tools/ci/decisionbudget.py  credit-runner  dtdead-m3
 tools/ci/literalcount-baseline.json  credit-runner  dtdead-m4
 tools/ci/ownscheck.py  credit-runner  dtarchtags
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
