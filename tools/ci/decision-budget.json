@@ -140,13 +140,13 @@
   "rule": "distinct keys of KNOB_ROW rows between the knobdump markers of docs/knobs.md"
  },
  "L": {
-  "arm_default_pins": 533,
-  "arm_overrides": 1489,
+  "arm_default_pins": 531,
+  "arm_overrides": 1484,
   "by_design": 18,
   "dark": 13,
   "ledger_rows": 31,
   "rule": "status dark or by_design in data/darklaunch/*.json; arm_default_pins = scalar knob overrides in arm and scenario JSON whose value equals the docs/knobs.md default (arm_overrides is all of them, info only)",
-  "total": 564
+  "total": 562
  },
  "S": {
   "literals": {
