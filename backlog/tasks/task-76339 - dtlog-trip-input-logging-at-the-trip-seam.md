@@ -33,11 +33,12 @@ owns:
   - "internal/bot/resource.go"
   - "internal/bot/kitgate.go"
   - "internal/bot/runner.go"
+  - "internal/bot/repairtrip.go"
 exclusive: []
 contracts: []
 partial: true
-partial_reason: "AC3 (commands-only dtpairrows pair on the logging build) is a lab run, not done here; the unit test proves only that the verdict is built before the log text"
-result: "Logging only, merged-not-verified-live. The existing `town trip` line (goal.go choresStep, questboard.go quest guard) gains input=<json resource.TripRecord: the resource Input TownTripTrigger read, its verdict, the kit read with minimums, gold bases pack/stash/policy/last-trip, latch states> and tune=<hash>. Line count of touched sites 1 -> 1 (no new line type). Logged fields on that line 10 -> 12 attributes (the 10 trigger attributes + input + tune), 221 -> 602 bytes (Sorceress), 204 -> 568 (Barbarian). Trip inputs logged: 9 trigger scalars -> the full Input (about 35 non-zero-stripped fields) plus 4 verdict, 8 kit, 4 basis, 9 latch fields. Not covered: the in-town heal-below-resume-line, repair and the `trip budget: trip done` line stay as they were; a trip whose verdict was not made in the same 5 s tick (quest guard path) logs basis and latches only. No knob, no behaviour change, config_hash untouched."
+partial_reason: "Known gap: goal.go:188 `town trip` (reason, life, resumeLine, emergency, inTown=true; in-town heal below the resume line) has no input= (hot file, patch: append r.tripInputKV(snap)... to its kv list). AC3 (commands-only dtpairrows pair on the logging build) is a lab run, not done here; the unit test proves only that the verdict is built before the log text"
+result: "Logging only, merged-not-verified-live. The existing `town trip` line (goal.go choresStep, questboard.go quest guard) gains input=<json resource.TripRecord: the resource Input TownTripTrigger read, its verdict, the kit read with minimums, gold bases pack/stash/policy/last-trip, latch states> and tune=<hash>. Line count of touched sites 1 -> 1 (no new line type). Logged fields on that line 10 -> 12 attributes (the 10 trigger attributes + input + tune), 221 -> 602 bytes (Sorceress), 204 -> 568 (Barbarian). Trip inputs logged: 9 trigger scalars -> the full Input (about 35 non-zero-stripped fields) plus 4 verdict, 8 kit, 4 basis, 9 latch fields. Sites of the `town trip` line carrying input: 3 of 4 (goal.go:180, questboard.go:1612, repairtrip.go:236 now; goal.go:188 in-town heal is the known gap); `trip budget: trip done` unchanged; a trip whose verdict was not made in the same 5 s tick (quest guard path) logs basis and latches only. No knob, no behaviour change, config_hash untouched."
 evidence: "go test -p 1 -count=1 -run TestTripInput ./internal/bot (round trip, replay of TownTripTrigger on the decoded input equals the logged verdict, stale guard, line bytes; Sorceress + Barbarian)"
 ---
 
