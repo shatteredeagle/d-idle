@@ -1,7 +1,7 @@
 ---
 id: TASK-76410
 title: 'dtac2: tick AC2 (dtgolden parents proof, lab report) on the dead-stock and move cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T07:31:00Z'
@@ -28,6 +28,7 @@ owns:
   - "backlog/tasks/task-76352 - dtmove-guard-split-out-the-guard-filters.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 07:40'
 ---
 
 ## Description
