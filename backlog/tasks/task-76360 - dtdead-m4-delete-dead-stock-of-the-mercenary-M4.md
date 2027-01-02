@@ -44,10 +44,11 @@ owns:
   - "docs/gear-policy.md"
   - "docs/difficulty.md"
 exclusive: []
-contracts: []
+contracts:
+  - "merc-policy"
 partial: true
-partial_reason: "M4-17 kept (Hirer.Rows is the live rehire refusal of M4-12; ParseOffers sits behind the merc.Reader.Offers interface method); M4-16 MercCandidates kept (Town.Hire reads it); M4-8 ladder enum value dead stays (other points use merc=dead); contract merc-policy.md:46 (user-decision SHALL, says revive needs a town portal) not edited; the paid-hire pieces merc.ShouldReplace/PlanStrip/LogHireWindow/LogStrip are now test-only (follow-up)"
-result: "Deleted M4-1 MercDied, M4-2 MercAliveGate (+LowGold/DeadExtra), M4-3 auraplan.go, M4-4 Ctx.HaveTP, M4-5 Knobs.Auto, M4-6 mercWire.seen, M4-7 Ctx.BowOrJavelin (+AuraPrefs param), M4-8 mercWanted revive branch, M4-11 HireStep (+hirer, first-visit merc.json state), M4-16 MercWant.Pick/RowPicker/MercTypeLabel, M4-18 KHire/HireMerc/Act2Merc/Act3Merc/Act5Merc. 113 insertions, 1078 deletions (82/1034 in Go). Decision budget K 552 D 2233 L 562 before and after (no Tune knob row removed; deleted items are struct fields and code paths). config_hash 65ee39f6e4e7 unchanged. Merged, not verified live; golden/pair proofs land with the lab."
+partial_reason: "M4-17 kept (Hirer.Rows is the live rehire refusal of M4-12; ParseOffers sits behind the merc.Reader.Offers interface method); M4-16 MercCandidates kept (Town.Hire reads it); M4-8 ladder enum value dead stays (other points use merc=dead); the paid-hire pieces merc.ShouldReplace/PlanStrip/LogHireWindow/LogStrip are now test-only (follow-up)"
+result: "Source: owner 2027-01-04, relayed by the coordinator: contract merc-policy.md revive line no longer requires a town portal. Deleted M4-1 MercDied, M4-2 MercAliveGate (+LowGold/DeadExtra), M4-3 auraplan.go, M4-4 Ctx.HaveTP, M4-5 Knobs.Auto, M4-6 mercWire.seen, M4-7 Ctx.BowOrJavelin (+AuraPrefs param), M4-8 mercWanted revive branch, M4-11 HireStep (+hirer, first-visit merc.json state), M4-16 MercWant.Pick/RowPicker/MercTypeLabel, M4-18 KHire/HireMerc/Act2Merc/Act3Merc/Act5Merc. 113 insertions, 1078 deletions (82/1034 in Go). Decision budget K 552 D 2233 L 562 before and after (no Tune knob row removed; deleted items are struct fields and code paths). config_hash 65ee39f6e4e7 unchanged. Merged, not verified live; golden/pair proofs land with the lab."
 evidence: "go vet of merc town quest d2dmerc bot cmd/d2bot watch task tools; go test -short -p 1 of the same: ok (cmd/d2bot TestBestiaryWiredWithTableAndRestart failed once in the full run, passes alone and on rerun); effcfg --app --check ok; decisionbudget ok; GOOS=windows vet ok"
 ---
 
