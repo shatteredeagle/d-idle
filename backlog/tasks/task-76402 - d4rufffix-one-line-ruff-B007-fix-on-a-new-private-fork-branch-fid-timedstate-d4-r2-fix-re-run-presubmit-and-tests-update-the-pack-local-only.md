@@ -25,6 +25,7 @@ owns:
   - "docs/research/pr-timedstate-d4-evidence-pack.md"
   - "docs/upstream/timedstate-d4-r2-fix-result.md"
   - "docs/upstream/timedstate-d4-r2-tests.md"
+  - "docs/upstream/d4-gate4-result-r2.md"
   - "backlog/tasks/task-76400 - d4packfix-timedstate-D4-evidence-pack-edits-from-verifier-round-2-plus-r2-tests-re-run-local-only.md"
 exclusive:
   - "fork-branch:fid/timedstate-d4-r2-fix"
