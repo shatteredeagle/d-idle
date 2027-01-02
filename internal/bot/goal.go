@@ -185,7 +185,7 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 			// is free and takes seconds (found live 2026-10-29: Booti re-entered at 25% life, the cooldown from the
 			// failed field trip blocked the heal, she walked out and chickened again, about every 20 s).
 			l.trip = &trip{plan: ChorePlan{Heal: true, Reason: "heal below the resume line", GoldFloor: r.e.Tune.Bot.GoldFloor}}
-			r.e.Log.Info("town trip", "reason", l.trip.plan.Reason, "life", p.LifePct(), "resumeLine", r.resumeLifePct(), "emergency", false, "inTown", true)
+			r.e.Log.Info("town trip", r.tripHealKV(snap, l.trip.plan.Reason)...)
 			return r.advanceTrip(ctx, snap, c)
 		}
 	}

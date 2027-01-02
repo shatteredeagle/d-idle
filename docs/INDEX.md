@@ -340,6 +340,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [charselect-ui.md](charselect-ui.md): Character Select, Phase B: the Characters page (status: BUILT offline (card charui, 2026-11-15). Backend and routes: docs/charselect.md (card charselect). Tags: V...)
 - [charselect.md](charselect.md): Character Select: list, create, switch, delete (archive first), restore (status: Phase A and B built; LIVE-VERIFIED on a test bed 2026-11-22/23 (image devp20, bot release...)
 - [cheats.md](cheats.md): Cheats: logged test cheats (agent CHEAT)
+- [chickenpct.md](chickenpct.md): Chicken line from SoloLeveling (card chickenpct, owner decision 2027-01-02 Q15) (status: merged-pending, not verified live. Tags: V = read in the cited file this session, U = not checked.)
 - [classchores.md](classchores.md): Per-class chore defaults (TASK-146, card classchores) (status: built and tested offline; not run against a live bot. Tags: V = proven by a test in this tree, EXP =...)
 
 `classes/`
@@ -825,6 +826,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sorceress-early.md](sorceress-early.md): Sorceress early game (clvl 1 to 12) and friends readiness (TASK-267, sorcready, 2026-11-10) (status: PARTLY SUPERSEDED 2026-11-30 (sorcstd, user decision Option A): the Sorceress cold table no longer has...)
 - [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since 2026-12-02 (user decision, card sorcenergy2) `sorceress_normal30` carries the Energy stats (clvl...)
 - [splits.md](splits.md): Run splits and snapshots (status: current (card splits, 2026-12-03). User directive 2026-12-03: quest-triggered splits so full runs compare...)
+- [stagedfix2.md](stagedfix2.md): stagedfix2: review items 5 and 6 on stagedladder and chickenpct (status: current (card stagedfix2, TASK-76389, review ~/.cache/tick/review-stagedladder-2027-01-03.md). Carries...)
 - [stagedladder.md](stagedladder.md): stagedladder: the survival ladder stays on in staged boss runs (status: current (card stagedladder, TASK-76348, owner decision 2027-01-03, review question 6).)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)

@@ -40,18 +40,16 @@ const (
 // Ctx is the player side of a decision. Gold is carried plus stash (revive pays carried first, then stash, S);
 // Kit is the full kit refill cost in gold (KitRefill); KitReservePct of it is kept back from any merc payment.
 type Ctx struct {
-	Gold, Kit    int
-	Difficulty   Difficulty
-	Act          int
-	PlayerClass  string // "Amazon" "Sorceress" "Necromancer" "Paladin" "Barbarian" "Druid" "Assassin"
-	BowOrJavelin bool   // an Amazon built on bow or javelin
+	Gold, Kit   int
+	Difficulty  Difficulty
+	Act         int
+	PlayerClass string // "Amazon" "Sorceress" "Necromancer" "Paladin" "Barbarian" "Druid" "Assassin"
 	// BloodRavenSkipped: the bot has given up on Blood Raven for good (budget spent, brAttempts).
 	BloodRavenSkipped bool
 	// EarlyRogue: the class trait mercEarlyRogue (EarlyRogueFor): a paid Act 1 Rogue is allowed before Blood Raven.
 	EarlyRogue bool
 	// FirstLutVisit: this is the first Lut Gholein visit of the character in this difficulty.
 	FirstLutVisit bool
-	HaveTP        bool
 	KitFull       bool // the kit is already at its minimum (just bought): KitReservePctFullKit applies
 	HavePotions   bool
 	// ReviveQuote is the revive price read from the dialog, 0 when not read (ShouldHire's rehire rule then uses the formula).
@@ -110,10 +108,9 @@ func ShouldClaimFreeRogue(s MercState, c FreeRogueCtx) Decision {
 }
 
 // AuraPrefs lists the acceptable auras of a Desert Mercenary best first. Casters (Sorceress, Necromancer, Druid)
-// want Defiance then Prayer; melee classes the same; Blessed Aim only for bow and javelin Amazons, and last (it
-// raises attack rating, survival first: U judgment). Nightmare has Might (physical classes) and Holy Freeze (casters)
+// want Defiance then Prayer; melee classes the same. Nightmare has Might (physical classes) and Holy Freeze (casters)
 // ahead of those; Hell rows have neither (V hireling.tsv, docs/town.md).
-func AuraPrefs(class string, d Difficulty, bowOrJavelin bool) []string {
+func AuraPrefs(class string, d Difficulty) []string {
 	t, _ := d2.TraitsByName(class) // an unknown class name is not a caster here (the callers pass d2 class names)
 	caster := t.Caster
 	var p []string
@@ -125,9 +122,6 @@ func AuraPrefs(class string, d Difficulty, bowOrJavelin bool) []string {
 		}
 	}
 	p = append(p, "Defiance", "Prayer")
-	if class == "Amazon" && bowOrJavelin {
-		p = append(p, "Blessed Aim")
-	}
 	return p
 }
 
@@ -151,7 +145,7 @@ func offerOK(o HireOffer, c Ctx) Decision {
 			return no(ReasonAura)
 		}
 	case ClassDesert:
-		if AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty, c.BowOrJavelin), o.Aura) < 0 {
+		if AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty), o.Aura) < 0 {
 			return no(ReasonAura)
 		}
 	default:
@@ -224,8 +218,8 @@ func ShouldReplace(cur MercState, o HireOffer, c Ctx) Decision {
 		return d
 	}
 	if cur.Class == ClassDesert {
-		rank := AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty, c.BowOrJavelin), o.Aura)
-		curRank := AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty, c.BowOrJavelin), cur.Aura)
+		rank := AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty), o.Aura)
+		curRank := AuraRank(AuraPrefs(c.PlayerClass, c.Difficulty), cur.Aura)
 		if curRank < 0 && cur.Aura == "" || (curRank >= 0 && curRank <= rank) {
 			return no(ReasonNoBetter)
 		}
@@ -318,30 +312,6 @@ func (c Ctx) KitFloor() int {
 		kit = KitRefill(rt.KitTPGold, rt.KitPotionGold, rt.KitMinHP, rt.KitMinMP)
 	}
 	return kit * c.Knobs.KitReservePct / 100 * c.Knobs.ReviveKitPct / 100
-}
-
-// MercDied is the field signal: the merc was alive and is now dead while the player is outside town. Leave the area
-// (the pack that killed him is still there) and let the town visit decide on the revive.
-func MercDied(wasAlive, nowAlive, inTown bool) Decision {
-	if wasAlive && !nowAlive && !inTown {
-		return Decision{Do: true, Reason: ReasonOK, LeaveArea: true}
-	}
-	return no(ReasonAlive)
-}
-
-// Constants of the soft Andariel rule, the same numbers as internal/task/gate.go (mercLowGold, mercDeadExtra).
-const (
-	LowGold   = 1000
-	DeadExtra = 2
-)
-
-// MercAliveGate raises a boss floor by DeadExtra when the merc is known dead and gold is below LowGold. An unknown
-// merc state passes the floor unchanged (fail open, like the task hook).
-func MercAliveGate(floor int, s MercState, gold int) int {
-	if s.Known && s.Owned && !s.Alive && gold < LowGold {
-		return floor + DeadExtra
-	}
-	return floor
 }
 
 // AliveHook adapts a Reader to the signature of task.MercAlive: alive is meaningful only when known. A merc that is

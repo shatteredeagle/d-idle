@@ -103,7 +103,7 @@ func boardParked(t *testing.T, st *questboard.Store) bool {
 	return false
 }
 
-// quests.boardSM graduated (card gradwave-quests): the bot always builds the executor on the run machine, and a board
+// The bot always builds the executor on the run machine, and a board
 // world tick keeps it there; the guards' coded faults follow the board (World.BoardSM = quests.board).
 func TestBoardExecAlwaysOnTheMachine(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
