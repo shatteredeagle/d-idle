@@ -445,3 +445,66 @@ func TestDoorStrongMaceItems(t *testing.T) {
 		t.Errorf("duplicate slot not refused: %v", err)
 	}
 }
+
+// potions-high-clean and strong-mace-clean (card doorpotclean) put clear_kit and the gives in ONE stage; the clear verbs come before every give.
+func TestDoorCleanVariants(t *testing.T) {
+	v, err := LoadDoorVariants(doorVariantsFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := LoadFile("../../tools/provingground/scenarios/doorbench.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := map[string]Scenario{}
+	for _, r := range f.Scenarios {
+		r.Pre.FromSave = "doorbench-test-key"
+		rows[r.Matrix.Classes[0]] = r
+	}
+	first := func(su Setup, line string) int {
+		for i, vb := range su.Verbs {
+			if vb.Line == line {
+				return i
+			}
+		}
+		return -1
+	}
+	for _, c := range []struct{ name, class string }{{"potions-high-clean", "Barbarian"}, {"potions-high-clean", "Sorceress"}, {"strong-mace-clean", "Barbarian"}} {
+		s, err := v.Apply(rows[c.class], c.name)
+		if err != nil {
+			t.Fatalf("%s %s: %v", c.name, c.class, err)
+		}
+		if !s.Pre.ClearKit || !s.Pre.BenchStage || s.ExpectLabel != "Unverified" {
+			t.Errorf("%s: clear_kit/bench_stage/label %+v %s", c.name, s.Pre, s.ExpectLabel)
+		}
+		if err := s.Validate(); err != nil {
+			t.Fatal(err)
+		}
+		su, err := BuildSetup(s, c.class, 7500)
+		if err != nil {
+			t.Fatal(err)
+		}
+		clr := first(su, "debug clearinv")
+		if clr < 0 {
+			t.Fatalf("%s: no debug clearinv in %+v", c.name, su.Verbs)
+		}
+		for i, vb := range su.Verbs {
+			if strings.HasPrefix(vb.Line, "debug give") && i < clr {
+				t.Errorf("%s: %q before clearinv", c.name, vb.Line)
+			}
+		}
+		if c.name == "potions-high-clean" {
+			if len(s.Pre.Belt) != 8 || len(s.Pre.Pack) != 2 || first(su, "debug give mp5 pack") < clr {
+				t.Errorf("belt/pack: %+v %+v", s.Pre.Belt, s.Pre.Pack)
+			}
+		} else if len(s.Pre.Worn) != 2 {
+			t.Errorf("worn: %+v", s.Pre.Worn)
+		}
+	}
+	if _, err := v.Apply(rows["Sorceress"], "strong-mace-clean"); err == nil || !strings.Contains(err.Error(), "only for Barbarian") {
+		t.Errorf("Sorceress row must refuse strong-mace-clean: %v", err)
+	}
+	if _, err := v.Apply(rows["Barbarian"], "no-kit", "potions-high-clean"); err == nil {
+		t.Error("no-kit + potions-high-clean must still clash on clear_kit")
+	}
+}

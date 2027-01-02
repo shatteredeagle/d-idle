@@ -123,6 +123,28 @@ o = json.loads(p.stdout)
 assert [(w["code"], w["slot"], w["quality"]) for w in o["pre"]["worn"]] == [("mst", "rhand", 4), ("mst", "lhand", 4)], o["pre"]
 assert "BENCH-ONLY CHEATED" in o["provenance"] and o["pre"]["bench_stage"]
 P
+# potions-high-clean and strong-mace-clean (doorpotclean): plan lists 2 jobs; door-apply stages clear_kit plus the gives in one variant
+out=$("$D" plan --keys bar-earned-before-andariel-129567=Barbarian --variants potions-high-clean,strong-mace-clean --seeds 2 2>&1)
+[ "$(echo "$out" | grep -c ' potions-high-clean ')" = 2 ] && [ "$(echo "$out" | grep -c ' strong-mace-clean ')" = 2 ] && echo "$out" | grep -q '^bar-earned-before-andariel-129567 Barbarian potions-high-clean 7500$' && ok "plan: 2 potions-high-clean and 2 strong-mace-clean jobs" || bad "plan clean: $out"
+out=$("$D" plan --keys sorc-earned-before-andariel-2730 --variants strong-mace-clean 2>&1); echo "$out" | grep -q 'plan skips strong-mace-clean.*only for Barbarian' && ok "strong-mace-clean skipped for a Sorceress key" || bad "strong-mace-clean sorc: $out"
+python3 -I - "$repo" <<'P' && ok "clean variants: clear_kit with belt/pack or worn items in one stage, CHEATED" || bad "clean apply"
+import json, subprocess, sys
+r = sys.argv[1]
+vs = json.load(open(r + "/data/doorbench/variants.json"))["variants"]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+row["pre"]["from_save"] = "bar-earned-before-andariel-129567"
+def ap(n):
+    p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", n], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+for n in ("potions-high-clean", "strong-mace-clean"):
+    assert "CHEATED" in vs[n]["note"] and not vs[n].get("knobs") and vs[n]["seed_block"] == "baseline"
+h = ap("potions-high-clean")["pre"]
+assert h["clear_kit"] and h["bench_stage"] and len(h["belt"]) == 8 and [(i["code"], i["count"]) for i in h["pack"]] == [("hp5", 8), ("mp5", 4)], h
+assert vs["potions-high"]["stage"]["pack"] == h["pack"] and "clear_kit" not in vs["potions-high"]["stage"]
+m = ap("strong-mace-clean")["pre"]
+assert m["clear_kit"] and m["bench_stage"] and [(w["code"], w["slot"]) for w in m["worn"]] == [("mst", "rhand"), ("mst", "lhand")], m
+P
 # noop-a / noop-b (aavars): no-op controls; A/A on the baseline seeds, repeat on slot2; door-apply of noop-a is exactly the baseline row
 out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,noop-a,noop-b 2>&1)
 [ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 30 ] && echo "$out" | grep -q ' noop-a 7500$' && echo "$out" | grep -q ' noop-b 7510$' && echo "$out" | grep -q ' noop-b 7519$' && ! echo "$out" | grep -q ' noop-b 750[0-9]$' && ok "plan: 30 jobs, noop-b on seeds 7510-7519" || bad "plan noop: $out"
