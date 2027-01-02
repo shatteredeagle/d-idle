@@ -83,3 +83,19 @@ func TestTripInputLineSize(t *testing.T) {
 		t.Logf("%v: town trip line %d bytes, %d before dtlog-trip", class, line(kv), old)
 	}
 }
+
+// The in-town heal line's helper keeps the old attributes and adds input and tune (goal.go:188 calls it: see the card).
+func TestTripHealKV(t *testing.T) {
+	g := newRig(t)
+	s := beltSnap(0, 1)
+	kv := g.r.tripHealKV(s, "heal below the resume line")
+	m := map[string]any{}
+	for i := 0; i+1 < len(kv); i += 2 {
+		m[kv[i].(string)] = kv[i+1]
+	}
+	for _, k := range []string{"reason", "life", "resumeLine", "emergency", "inTown", "input", "tune"} {
+		if _, ok := m[k]; !ok {
+			t.Errorf("missing %s in %v", k, kv)
+		}
+	}
+}

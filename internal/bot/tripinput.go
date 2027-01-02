@@ -68,3 +68,9 @@ func (r *Runner) tripRecord(s *d2.Snapshot) resource.TripRecord {
 func (r *Runner) tripInputKV(s *d2.Snapshot) []any {
 	return []any{"input", resource.EncodeTripRecord(r.tripRecord(s)), "tune", resource.TuningHash(r.snapTuning(s))}
 }
+
+// tripHealKV is the whole attribute list of the in-town `town trip` line (reason "heal below the resume line", goal.go
+// choresStep): its old attributes plus input and tune. Fields the verdict path does not read in town stay zero-stripped.
+func (r *Runner) tripHealKV(s *d2.Snapshot, reason string) []any {
+	return append([]any{"reason", reason, "life", s.Player.LifePct(), "resumeLine", r.resumeLifePct(), "emergency", false, "inTown", true}, r.tripInputKV(s)...)
+}
