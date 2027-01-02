@@ -60,6 +60,8 @@ owns:
   - "internal/vaultkeep/"
   - "internal/watch/"
   - "internal/watch/palfeed/"
+  - "docs/oog.md"
+  - "docs/d2d-backend.md"
 exclusive: []
 contracts: []
 ---
