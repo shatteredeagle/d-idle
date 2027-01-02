@@ -158,6 +158,7 @@ backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md  c
 backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md  credit-runner  srconfirm
 backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md  credit-runner  srconfirm
 backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md  credit-runner  srconfirm
+backlog/tasks/task-76421*  credit-runner  doorpotclean
 backlog/tasks/task-990 - ckptlive-Checkpoint-portals-live-drill-portal-cast-retreat-at-low-life-retur.md  credit-runner  ckptrows
 cmd/d2bot/  credit-runner  census2-bot
 cmd/d2bot/  credit-runner  deadfn1
@@ -204,6 +205,7 @@ data/darklaunch/  credit-runner  dtdead-m6
 data/darklaunch/town.ammoFirst.json  credit-runner  ammoexitreview
 data/darklaunch/town.ammoMeleeExit.json  credit-runner  ammoexitreview
 data/doorbench/variants.json  credit-runner  arenarow
+data/doorbench/variants.json  credit-runner  doorpotclean
 data/doorbench/variants.json  credit-runner  doorweapon
 data/gearTiers/assassin.json  credit-runner  gstiers
 data/gearTiers/druid.json  credit-runner  gstiers
@@ -624,12 +626,14 @@ internal/resource/potion.go  credit-runner  barbbelt
 internal/resource/potion_test.go  credit-runner  barbbelt
 internal/saves/  credit-runner  deadfn1
 internal/scenario/  credit-runner  deadfn1
+internal/scenario/*.go  credit-runner  doorpotclean
 internal/scenario/bodydeath.go  credit-runner  corpsebody
 internal/scenario/bodydeath_test.go  credit-runner  corpsebody
 internal/scenario/corpseseed.go  credit-runner  corpsebody
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/scenario/doorbench.go  credit-runner  doorweapon
+internal/scenario/doorbench_test.go  credit-runner  doorpotclean
 internal/scenario/doorbench_test.go  credit-runner  doorweapon
 internal/scenario/earned.go  credit-runner  doorweapon
 internal/scenario/runlabel.go  live-agent  gsmode
@@ -732,6 +736,7 @@ tools/provingground/armsdb_test.py  credit-runner  armsdbfollow
 tools/provingground/doorbench.py  credit-runner  arenarow
 tools/provingground/doorbench.sh  credit-runner  arenarow
 tools/provingground/doorbench_test.sh  credit-runner  arenarow
+tools/provingground/doorbench_test.sh  credit-runner  doorpotclean
 tools/provingground/doorbench_test.sh  credit-runner  doorweapon
 tools/provingground/exp/launch.sh  credit-runner  sidecarreap
 tools/provingground/exp/report.py  credit-runner  reportfix

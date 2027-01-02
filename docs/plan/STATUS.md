@@ -433,6 +433,7 @@
 | deadfn1 | in-progress | - | `cmd/d2bot/`<br>`cmd/d2cheat/`<br>`cmd/d2dview/`<br>`cmd/d2soak/`<br>`cmd/didlebundle/`<br>`internal/agency/`<br>`internal/api/`<br>`internal/bot/`<br>`internal/campaign/`<br>`internal/charsel/`<br>`internal/combat/`<br>`internal/d2dctl/`<br>`internal/d2dsoakstat/`<br>`internal/d2dtown/`<br>`internal/data/`<br>`internal/dbusmini/`<br>`internal/dbusmini/sni/`<br>`internal/decide/`<br>`internal/delivery/`<br>`internal/gclock/`<br>`internal/gear/`<br>`internal/launch/`<br>`internal/legit/`<br>`internal/lootrules/`<br>`internal/nav/`<br>`internal/questboard/`<br>`internal/resource/`<br>`internal/saves/`<br>`internal/scenario/`<br>`internal/task/`<br>`internal/town/`<br>`internal/town/sim/`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`internal/watch/palfeed/`<br>`docs/oog.md`<br>`docs/d2d-backend.md` | - |
 | doorbarb5 | proposed | - | `docs/probes/doorbarb5-2027-01-02.md` | - |
 | doorweapon | proposed | - | `internal/scenario/doorbench.go`<br>`internal/scenario/doorbench_test.go`<br>`data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/earned.go`<br>`internal/scenario/setup.go` | - |
+| doorpotclean | proposed | - | `data/doorbench/variants.json`<br>`tools/provingground/doorbench_test.sh`<br>`internal/scenario/doorbench_test.go`<br>`internal/scenario/*.go`<br>`backlog/tasks/task-76421*` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
@@ -476,6 +477,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 06be65b7b3 01-02 14:31 `Merge agent/doorpotclean: Merge branch 'main' into doorpotclean` (doorpotclean)
+- 438f83fee9 01-02 14:27 `Merge branch 'main' into doorpotclean` (-)
 - e1a6e7eac3 01-02 14:15 `Merge agent/doorweapon: Merge branch 'main' into doorweapon` (doorweapon)
 - 38553d8a07 01-02 14:12 `Merge branch 'main' into doorweapon` (-)
 - d1ac332b5e 01-02 13:51 `Merge agent/gearlogwire: Merge branch 'main' into gearlogwire` (gearlogwire)
@@ -484,6 +487,4 @@
 - 0c81cf5815 01-02 13:27 `Merge branch 'main' into slotguard` (-)
 - 728aff7c59 01-02 13:03 `Merge agent/antidotegate: Merge branch 'main' into antidotegate` (antidotegate)
 - 920c40e177 01-02 13:00 `Merge branch 'main' into antidotegate` (-)
-- d89f5c7bdc 01-02 12:45 `Merge agent/andarielloop: Merge branch 'main' into andarielloop` (andarielloop)
-- bdddc5c310 01-02 12:42 `Merge branch 'main' into andarielloop` (-)
 <!-- statusgen:end -->
