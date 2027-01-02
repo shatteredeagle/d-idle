@@ -1,7 +1,7 @@
 ---
 id: TASK-76418
 title: 'gearbreak-fix: repair stops mislabelling a short purse as a refusal'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T16:38:00Z'
@@ -29,6 +29,7 @@ owns:
   - "internal/town/gearbreakfix_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 17:12'
 ---
 
 ## Description
