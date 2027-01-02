@@ -228,12 +228,6 @@ func (c *coverage) mark(p input.Point) (changed bool) {
 	return
 }
 
-func (n *Navigator) markPos(c *coverage, p input.Point) {
-	n.covMu.Lock()
-	c.mark(p)
-	n.covMu.Unlock()
-}
-
 // selectCov makes the remembered coverage of lm's level the current one (nil when the level was not roamed in this
 // game). The memory is per level and lives as long as the game: leaving for town, another zone or a portal trip and
 // coming back keeps every point seen. A new game is detected by the level map identity: the world builds new

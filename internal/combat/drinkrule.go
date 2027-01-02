@@ -98,7 +98,7 @@ func DrinkReads(c d2.Class, id Build, base env.CombatTuning) ([]DrinkRead, error
 	fres := resource.FromEnv(env.Tuning{Combat: prof}) // Fighter.rtune and resInput, combat/resource.go
 	return []DrinkRead{
 		{"fighter", prof.DrinkLifePct, prof.DrinkRejuvPct, 0},
-		{"guard", prof.DrinkLifePct, prof.DrinkRejuvPct, 0}, // fighter.go sets DrinkManaPct 0 for Decide: mana is the resource policy's call
+		{"guard", prof.DrinkLifePct, prof.DrinkRejuvPct, 0}, // Decide has no mana line: mana is the resource policy's call
 		{"fighter-resource", fres.DrinkLifePct, fres.DrinkRejuvPct, fres.DrinkManaPct},
 		{"runner-safety", run.DrinkLifePct, run.DrinkRejuvPct, run.DrinkManaPct},
 		{"resource-need", run.DrinkLifePct, run.DrinkRejuvPct, run.DrinkManaPct},

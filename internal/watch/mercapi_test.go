@@ -24,7 +24,7 @@ func (m *mercRig) Cancel() error         { return m.p.Cancel() }
 func newMercRig(class string, level, gold int, st merc.MercState) *mercRig {
 	t := time.Unix(1_800_000_000, 0)
 	return &mercRig{p: merc.NewPlayerRevive(func() time.Time { return t }), in: merc.Inputs{State: st, Ctx: merc.Ctx{
-		Gold: gold, Kit: 300, Level: level, Act: 2, PlayerClass: class, HaveTP: true, HavePotions: true, Knobs: merc.DefaultKnobs()}}}
+		Gold: gold, Kit: 300, Level: level, Act: 2, PlayerClass: class, HavePotions: true, Knobs: merc.DefaultKnobs()}}}
 }
 
 func mercGolden(t *testing.T, name, got string) {

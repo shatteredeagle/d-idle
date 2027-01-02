@@ -203,8 +203,6 @@ func itemText(kind, name string) string {
 	return name
 }
 
-func minsOf(sec int) int { return (sec + 30) / 60 }
-
 // BuildCommands joins the sources into the view. Pure: no desk is changed.
 func BuildCommands(s CommandSources) CommandsView {
 	v := CommandsView{Schema: commandsSchema, Rows: []CommandRow{}, Blocked: []CommandBlocked{}, Verbs: []CommandVerb{},

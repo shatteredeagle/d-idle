@@ -85,14 +85,12 @@ const (
 //	KPlaceItem Item = code to put into the object, Obj = object class, Area where it stands
 //	KOpenChest Obj = chest class, Area; the loot drops to the ground, a following KPickup takes it
 //	KFindTomb  Area = Canyon; walks the seven tomb entrances until the orifice object is present
-//	KHire      Labels[0] = aura name, Obj = max gold (0 = what gold allows)
 const (
 	KUseItem Kind = 100 + iota
 	KTransmute
 	KPlaceItem
 	KOpenChest
 	KFindTomb
-	KHire
 )
 
 // Act2 lists the Normal Act 2 handlers in play order. Req marks the critical path to Act 3 (Staff chain and Duriel);
@@ -218,14 +216,3 @@ var Act2Order = []string{
 	"act2_intro", "radament", "horadric_cube", "tainted_sun", "staff_of_kings", "horadric_staff",
 	"arcane_sanctuary", "summoner", "seven_tombs",
 }
-
-// Act2Merc is the Normal Act 2 Desert Mercenary hire as a handler. The aura is advisory: hireling.txt (V) lists
-// Prayer (Combat), Defiance (Defensive, Id 7) and Blessed Aim (Offensive) for Normal, and the hire window shows
-// only the type text, so the town side picks the row (town.MercWant.Row or Pick). Defiance is the default because
-// it helps every build (docs/progression/merc.md). Not a quest id: Reader.Skippable is false, so the caller
-// decides when to run it (no living merc, gold >= the quoted cost).
-var Act2Merc = Handler{Quest: "act2_merc", Name: "Hire the Desert Mercenary", Tag: "U",
-	Steps: []Step{
-		{Kind: KHire, Labels: []string{"Defiance"}, Tag: "V dialog (Talk / Hire / Cancel on Greiz), row choice U",
-			Note: "town.Hire clicks Greiz from where the player stands (no nav walk: the stairs killed a character twice)"},
-	}}

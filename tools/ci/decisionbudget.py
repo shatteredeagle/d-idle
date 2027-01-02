@@ -49,7 +49,6 @@ D_GROUPS = {
     "boss": ["internal/boss/encounters.json", "internal/boss/scriptlines.json"],
     "classdata_other": ["internal/combat/classdata/*.json"],
     "classdata_profiles": ["internal/combat/classdata/profiles.json"],
-    "combat_bandhealth": ["internal/combat/bandhealth.json"],
     "decide": ["internal/decide/*.json"],
     "diffready": ["internal/diffready/*.json"],
     "loadout": ["data/loadout/*.json"],

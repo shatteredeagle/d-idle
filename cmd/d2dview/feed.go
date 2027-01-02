@@ -143,11 +143,6 @@ func (f *Feed) Snap() Snap {
 	return f.snap
 }
 
-func (f *Feed) PNG() ([]byte, uint64) {
-	b, v, _ := f.Map()
-	return b, v
-}
-
 // Map is the stitched map PNG with its version and its box (x0, y0, w, h in act-absolute subtiles), read together.
 func (f *Feed) Map() ([]byte, uint64, [4]int) {
 	f.mu.RLock()

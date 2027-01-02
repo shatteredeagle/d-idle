@@ -20,7 +20,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0007-freeze-lift-and-verification-phases.md](adr/0007-freeze-lift-and-verification-phases.md): 0007: Lift the feature freeze for M0 to M9; G2 is a stability and economy soak
 - [0008-no-kill-injection-without-permission.md](adr/0008-no-kill-injection-without-permission.md): 0008: Agents do not kill the soak game process unless a permission rule allows it
 - [0009-d2d-primary-backend.md](adr/0009-d2d-primary-backend.md): 0009: d2d is the primary backend; Game.exe is frozen and stays the acceptance reference
-- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later)
+- [0010-licence-same-as-d2d.md](adr/0010-licence-same-as-d2d.md): 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later) (status: amended 2027-01-05 (owner): third-party Go modules are now allowed with a licence check, see...)
 - [0011-readiness-power-vs-danger.md](adr/0011-readiness-power-vs-danger.md): 0011: Readiness is character power against zone danger; merc-split clvl floors are the interim rule and...
 - [0012-milestones-and-wip-limit.md](adr/0012-milestones-and-wip-limit.md): 0012: Work is organised by milestones M1 to M6 with a WIP limit of 3
 - [0013-retire-game-exe-gates.md](adr/0013-retire-game-exe-gates.md): 0013: Retire the Game.exe gate soaks (G1, G2); the same gates run on d2d as a ladder
@@ -340,6 +340,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [charselect-ui.md](charselect-ui.md): Character Select, Phase B: the Characters page (status: BUILT offline (card charui, 2026-11-15). Backend and routes: docs/charselect.md (card charselect). Tags: V...)
 - [charselect.md](charselect.md): Character Select: list, create, switch, delete (archive first), restore (status: Phase A and B built; LIVE-VERIFIED on a test bed 2026-11-22/23 (image devp20, bot release...)
 - [cheats.md](cheats.md): Cheats: logged test cheats (agent CHEAT)
+- [chickenpct.md](chickenpct.md): Chicken line from SoloLeveling (card chickenpct, owner decision 2027-01-02 Q15) (status: merged-pending, not verified live. Tags: V = read in the cited file this session, U = not checked.)
 - [classchores.md](classchores.md): Per-class chore defaults (TASK-146, card classchores) (status: built and tested offline; not run against a live bot. Tags: V = proven by a test in this tree, EXP =...)
 
 `classes/`
@@ -825,6 +826,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sorceress-early.md](sorceress-early.md): Sorceress early game (clvl 1 to 12) and friends readiness (TASK-267, sorcready, 2026-11-10) (status: PARTLY SUPERSEDED 2026-11-30 (sorcstd, user decision Option A): the Sorceress cold table no longer has...)
 - [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since 2026-12-02 (user decision, card sorcenergy2) `sorceress_normal30` carries the Energy stats (clvl...)
 - [splits.md](splits.md): Run splits and snapshots (status: current (card splits, 2026-12-03). User directive 2026-12-03: quest-triggered splits so full runs compare...)
+- [stagedfix2.md](stagedfix2.md): stagedfix2: review items 5 and 6 on stagedladder and chickenpct (status: current (card stagedfix2, TASK-76389, review ~/.cache/tick/review-stagedladder-2027-01-03.md). Carries...)
 - [stagedladder.md](stagedladder.md): stagedladder: the survival ladder stays on in staged boss runs (status: current (card stagedladder, TASK-76348, owner decision 2027-01-03, review question 6).)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)
@@ -1248,8 +1250,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: the user directive 2026-11-26/27 stays the source; the owner decision 2026-12-16 supersedes only the...)
 - [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [day-report-2026-12-11.md](process/day-report-2026-12-11.md): Day report, 2026-12-11 (written about 17:00 EST) (status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's...)
+- [dead-code-report.md](process/dead-code-report.md): Dead-code report (advisory) (status: advisory since card deadcodeci (TASK-76408). Neither script gates anything until the owner flips them....)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
+- [dependencies.md](process/dependencies.md): Go modules and tools: rule and register
 - [didle-0.1.8-board-2026-12-10.md](process/didle-0.1.8-board-2026-12-10.md): d.idle 0.1.8 candidate board (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-cards-2026-12-10.md](process/didle-0.1.8-group1-cards-2026-12-10.md): d.idle 0.1.8 Group 1: ready-to-run work cards (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-status-2026-12-10.md](process/didle-0.1.8-group1-status-2026-12-10.md): d.idle 0.1.8 Group 1: status after decomp72, 75, 76, sealcheck and the held integration check (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
@@ -1634,6 +1638,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [druidlev-cause-2026-12-23.md](probes/druidlev-cause-2026-12-23.md): Druid seed 6283, Andariel: why the board run started with three potions and ended in 44 s, and how the... (status: study (card druidlevstudy, TASK-75528 for lab card TASK-75527), doc only; no code, data or knob changed,...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dt-deadcode-experiment.md](probes/dt-deadcode-experiment.md): deadcode and staticcheck on the bot: adopt or skip (card deadcodeexp)
+- [dt-golden.md](probes/dt-golden.md): dt-golden: resolved thresholds and the layer that won (card dtgolden) (status: current. Instrument of the decision-tree review of 2027-01-02, Phase 0 step 2 (proof P-golden).)
+- [dt-pairable-rows.md](probes/dt-pairable-rows.md): Pairable scenario rows (decision-tree review, Phase 0, 2027-01-01) (status: current, card dtpairrows (TASK-76335), docs only. Source: lab-lane measurements on the lab worker, copied...)
 - [dx-fkcmdfeed.md](probes/dx-fkcmdfeed.md): dx-fkcmdfeed: one feeder file for the command and item verbs (status: written 2026-12-22 (card fkcmdfeed, TASK-75134; plan item 21 of...)
 - [dx-fkdevctlopt.md](probes/dx-fkdevctlopt.md): dx-fkdevctlopt: a CMake option that leaves the control channel out (status: written 2026-12-22 (card fkdevctlopt, TASK-75129; plan item 12 of...)
 - [dx-fkfollow2.md](probes/dx-fkfollow2.md): dx-fkfollow2: dx-verbfiles wire check, test_mpq classified and fixed (status: written 2026-12-22 (card fkfollow2, TASK-75440). Follows dx-fkverbfiles.md (its unmet AC2 "wire...)

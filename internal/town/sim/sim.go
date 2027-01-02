@@ -283,15 +283,6 @@ func (w *World) UnitStats(addr uint32) (d2.Stats, error) {
 
 func (w *World) base(u d2.Unit) *data.ItemBase { return w.DB.Items[u.Class] }
 
-func (w *World) find(id uint32) int {
-	for i, u := range w.Items {
-		if u.ID == id {
-			return i
-		}
-	}
-	return -1
-}
-
 func (w *World) size(u d2.Unit) (int, int) {
 	b := w.base(u)
 	return max(1, b.Width), max(1, b.Height)

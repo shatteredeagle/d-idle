@@ -19,7 +19,7 @@ func TestSoftcoreNeverLeavesWithATome(t *testing.T) {
 			if hostile {
 				h.s.addMon(10, clsFallen, 108, 99, 30, 5, 5)
 			}
-			return h, dangerSnap(h, 20, 115) // 17 percent: under the chicken line, belt empty
+			return h, dangerSnap(h, 10, 115) // 9 percent: under the chicken line, belt empty
 		}
 
 		// softcore, tome, nothing hostile in the fight radius: the portal (the old rule left the game)

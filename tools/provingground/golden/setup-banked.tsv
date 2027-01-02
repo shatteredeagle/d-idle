@@ -244,6 +244,8 @@ evid.threat-dodge	Paladin	30	145	29	-	-	0	d5ab96d90455
 evid.threat-dodge	Sorceress	30	145	29	-	-	0	a08b0d1a4091
 flail.areachanges	Paladin	17	80	16	-	-	0	25c24e0c2212
 flail.areachanges	Sorceress	17	80	16	-	-	0	525cf5e312c0
+forcing.lowlife.chickenband	Paladin	12	55	11	-	-	0	e6c5bb375fad
+forcing.lowlife.chickenband	Sorceress	12	55	11	-	-	0	935f32838c90
 heal.town	Paladin	10	45	9	-	-	0	85d1629a4003
 heal.town	Sorceress	10	45	9	-	-	0	fa0739df57b9
 input.cast-point-lands	Paladin	18	85	17	-	-	0	ab398261e56d
@@ -263,7 +265,7 @@ level.fresh-andariel-amazon-broke	Amazon	8	35	7	-	-	0	fb42f82db55f
 level.fresh-andariel-assassin-b	Assassin	1	0	0	-	-	0	d96d611e8907
 level.fresh-andariel-b	Paladin	1	0	0	-	-	0	82538d894cc9
 level.fresh-andariel-b-andy11	Paladin	1	0	0	-	-	0	0e3a92c578b7
-level.fresh-andariel-b-chicken	Paladin	1	0	0	-	-	0	7f601712b644
+level.fresh-andariel-b-chicken	Paladin	1	0	0	-	-	0	1d32089527a8
 level.fresh-andariel-b-den1	Paladin	1	0	0	-	-	0	58ac8b2f2338
 level.fresh-andariel-b-den8	Paladin	1	0	0	-	-	0	59914efd801f
 level.fresh-andariel-b-denarm-ours	Paladin	1	0	0	-	-	0	82538d894cc9
@@ -287,7 +289,7 @@ level.fresh-andariel-necro-c-recert	Necromancer	1	0	0	-	-	0	13f619c8b179
 level.fresh-andariel-sorc-a	Sorceress	1	0	0	-	-	0	58949ae2db74
 level.fresh-andariel-sorc-b	Sorceress	1	0	0	-	-	0	1e07334b70b7
 level.fresh-andariel-sorc-b-andy11	Sorceress	1	0	0	-	-	0	e0c57555b112
-level.fresh-andariel-sorc-b-chicken	Sorceress	1	0	0	-	-	0	cd2e6f4ca11c
+level.fresh-andariel-sorc-b-chicken	Sorceress	1	0	0	-	-	0	e3048e6e5048
 level.fresh-andariel-sorc-b-den1	Sorceress	1	0	0	-	-	0	84b1d3e5e86c
 level.fresh-andariel-sorc-b-den8	Sorceress	1	0	0	-	-	0	93eafb0bbf23
 level.fresh-andariel-sorc-b-denarm-ours	Sorceress	1	0	0	-	-	0	1e07334b70b7

@@ -5,7 +5,6 @@ import (
 	"log/slog"
 	"math"
 	"os"
-	"sort"
 	"time"
 
 	"d2lod-bot/internal/d2"
@@ -364,15 +363,6 @@ func blockRect(g *d2map.Grid, r d2map.Rect) {
 		cells[i] = d2map.BlockWalk
 	}
 	g.SetBlock(r, cells)
-}
-
-func sortedKeys[T any](m map[[2]int]T) [][2]int {
-	var ks [][2]int
-	for k := range m {
-		ks = append(ks, k)
-	}
-	sort.Slice(ks, func(i, j int) bool { return ks[i][0] < ks[j][0] || ks[i][0] == ks[j][0] && ks[i][1] < ks[j][1] })
-	return ks
 }
 
 func d2Unit(id uint32, class, x, y int) d2.Unit {
