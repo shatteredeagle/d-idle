@@ -271,6 +271,7 @@ docs/probes/baregoldproof-2026-12-25.md  credit-runner  baregoldproof
 docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
+docs/probes/doorbarb5-2027-01-02.md  live-agent  doorbarb5
 docs/probes/dt-corpus.md  credit-runner  dtcorpus
 docs/probes/dt-dark-rows.md  credit-runner  dtdark-rows
 docs/probes/dt-labprod.md  credit-runner  dtlabprod
