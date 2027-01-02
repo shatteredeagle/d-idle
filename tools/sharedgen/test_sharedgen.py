@@ -421,7 +421,8 @@ class T(unittest.TestCase):
         markers = sg.MARK_RE.findall(self.read("CHANGELOG.md"))
         self.assertGreater(len(markers), 100)
         size = len(self.read("CHANGELOG.md").encode())
-        self.cprune()
+        # A fixed "today" drifts: real prunes already moved everything older than it. Prune as of a day far past the newest line.
+        self.gen("prune", "--kind", "CHANGELOG", "--today", "2099-01-01", "--threshold", "10")
         found = self.read("CHANGELOG.md") + "".join(open(f).read() for f in glob.glob(os.path.join(self.d, "docs/archive/CHANGELOG-merged-*.md")))
         self.assertEqual([m for m in markers if "<!--sg:%s-->" % m not in found], [])
         self.assertLess(len(self.read("CHANGELOG.md").encode()), size)

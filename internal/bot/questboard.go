@@ -12,6 +12,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/task"
 )
@@ -896,7 +897,7 @@ func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot, c control) {
 	if act, err := rt.exec.AutoTick(in); err != nil {
 		r.boardNote("auto", "quest board: auto-start: "+err.Error())
 	} else if act.Kind == questboard.AutoStarted {
-		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
+		r.bossStartNote("auto start", act.Quest, act.Chunk, "", fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
 	}
 }
 
@@ -930,7 +931,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	switch d.Kind {
 	case questboard.DecRun:
 		rt.setQueued("")
-		r.boardNote("run "+questboard.ChunkKey(d.Quest, d.Chunk), "quest board: starting chunk "+questboard.ChunkKey(d.Quest, d.Chunk))
+		r.bossStartNote("run", d.Quest, d.Chunk, "", "quest board: starting chunk "+questboard.ChunkKey(d.Quest, d.Chunk))
 		return r.boardRun(ctx, snap, c, d)
 	case questboard.DecAwait:
 		rt.setQueued("")
@@ -940,9 +941,80 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	case questboard.DecPaused, questboard.DecBusy:
 		return r.rest(ctx, snap, c)
 	case questboard.DecBlocked:
-		r.boardNote("blocked "+d.Quest, fmt.Sprintf("quest board: %s/%s parked: %s", d.Quest, d.Chunk, d.Why))
+		r.bossStartNote("blocked", d.Quest, d.Chunk, d.Why, fmt.Sprintf("quest board: %s/%s parked: %s", d.Quest, d.Chunk, d.Why))
 	}
 	return r.boardBetween(ctx, snap, c) // DecIdle, or a parked chunk: the mode decides
+}
+
+// bossStartNote is the one log site of a board start or refusal (kind run, auto start, blocked). For a chunk with a boss it
+// writes the `boss start` record, which carries the decision inputs at that moment; any other chunk keeps its old line.
+// It is written again only when kind, why, margin word or merc state change, so a chunk that stays refused logs once. The
+// dedup key is its own and the record never reads rt.gateSeen (a log-dedup cache read as a decision input, review M6 7.5).
+func (r *Runner) bossStartNote(kind, questID, chunkID, why, line string) {
+	rt := r.qbRT()
+	if rt == nil {
+		return
+	}
+	snap := r.latest()
+	kv := rt.bossStartKV(snap, questID, chunkID)
+	if kv == nil {
+		r.boardNote(kind+" "+questboard.ChunkKey(questID, chunkID), line)
+		return
+	}
+	merc := mercWord(snap)
+	rt.mu.Lock()
+	word := rt.ready[questboard.ChunkKey(questID, chunkID)]
+	rt.mu.Unlock()
+	kv = append([]any{"kind", kind, "quest", questID, "chunk", chunkID, "why", why, "word", string(word), "merc", merc}, kv...)
+	key := fmt.Sprint(kind, "|", why, "|", word, "|", merc)
+	rt.mu.Lock()
+	seen := rt.noted["boss start "+questboard.ChunkKey(questID, chunkID)] == key
+	rt.noted["boss start "+questboard.ChunkKey(questID, chunkID)] = key
+	rt.mu.Unlock()
+	if !seen {
+		r.e.Log.Info("boss start", kv...)
+	}
+}
+
+// bossStartKV are the hero facts and the act gate row of a boss chunk, or nil when the chunk has no boss or the snapshot is
+// unread. The row is the class row as the board loads it (Andariel level knob applied); the wall relief is not applied here.
+func (rt *boardRT) bossStartKV(s *d2.Snapshot, questID, chunkID string) []any {
+	if s == nil || s.Player == nil {
+		return nil
+	}
+	for _, q := range rt.board.Quests() {
+		if q.ID != questID {
+			continue
+		}
+		for _, c := range q.Chunks {
+			if c.ID != chunkID {
+				continue
+			}
+			boss := c.Boss
+			if boss == "" {
+				boss = q.Boss
+			}
+			if boss == "" {
+				return nil
+			}
+			k := rt.r.kitOf(s)
+			kv := []any{"boss", boss, "level", s.Player.Level, "healing", k.BeltHP + k.PackHP, "portals", k.TownPortals}
+			fam, err := rt.board.Families.Family(rt.class)
+			var row plandata.ActGate
+			if err == nil {
+				row, err = plandata.ActGateFor(strings.ToLower(q.Boss), strings.ToLower(difficultyName(s.Player.Difficulty)), fam, rt.class)
+			}
+			if err != nil {
+				return append(kv, "gateRow", "none")
+			}
+			if q.Boss == plandata.GateAndariel {
+				row = row.WithLevel(rt.r.e.Tune.Quests.AndarielGateLevel)
+			}
+			return append(kv, "gateLevel", row.Level, "gateLevelMerc", row.LevelMerc, "gatePotions", row.Potions, "gateHold", row.HoldPotions,
+				"gateTorso", row.Torso, "gateResist", row.MinResist, "gateLife", row.MinLife, "gateAntidotes", row.Antidotes)
+		}
+	}
+	return nil
 }
 
 // boardNote logs a visible reason once per distinct text.
