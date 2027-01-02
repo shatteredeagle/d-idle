@@ -107,7 +107,7 @@ func TestSafetyInputEncodeAllFields(t *testing.T) {
 	in := SafetyInput{InTown: true, Life: 31, Max: 90, Mana: 7, MMax: 40, Diff: d2.Hell, InFight: true, HasPortal: true,
 		Crowd: 5, CrowdFar: 9, Adjacent: 3, Walking: true, CanRetreat: true, HealReady: true, ManaReady: true, RejuvReady: true,
 		CastGuard: resource.CastGuard{Mode: 1, ExposureSec: 1.5, LifeFrac: 0.4, Incoming: 12.5, DmgKnown: true, One: true, ReachSet: true, Reached: 2, ObsKnown: true, ObsDps: 3.25},
-		Arrival:   true, Staged: true, Softcore: true, Quest: true, LeaveNeedSec: 4.5, LeaveLossPerSec: 2.25, Hostile: true, Tune: tune}
+		Arrival:   true, Staged: true, BossFinish: true, Softcore: true, Quest: true, LeaveNeedSec: 4.5, LeaveLossPerSec: 2.25, Hostile: true, Tune: tune}
 	in.Belt.Cols[0] = BeltColumn{Kind: PotionHealing, Tier: 3, Count: 4, Mixed: true}
 	out, err := DecodeSafetyInput(EncodeSafetyInput(in), tune)
 	if err != nil {
@@ -119,8 +119,8 @@ func TestSafetyInputEncodeAllFields(t *testing.T) {
 	if Decide(in) != Decide(out) {
 		t.Fatal("verdict differs")
 	}
-	if n := reflect.TypeOf(in).NumField(); n != 26 {
-		t.Fatalf("SafetyInput has %d fields, the log covers 26: extend EncodeSafetyInput", n)
+	if n := reflect.TypeOf(in).NumField(); n != 27 {
+		t.Fatalf("SafetyInput has %d fields, the log covers 27: extend EncodeSafetyInput", n)
 	}
 }
 
