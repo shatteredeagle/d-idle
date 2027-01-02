@@ -21,7 +21,7 @@ lane: next
 verify_by:
   - "ops-run"
 verified: U
-controls: TODO
+controls: "n/a: no new measured run; offline re-scan of archived logs from earlier arms (registered seeds 129448-50, 129557-59, 129561-65), read-only"
 owns:
   - "tools/churn/"
   - "docs/probes/dt-baseline.md"
