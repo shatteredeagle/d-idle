@@ -584,10 +584,6 @@ func (f *Fighter) killPath() string {
 	return "leveler"
 }
 
-// SetMercWatch is a no-op since card mercchurn removed the merc-down leave rule (a dead merc no longer changes the crowd
-// rule); the caller in cmd/d2bot/boss.go goes with it (request to the bot lane).
-func (f *Fighter) SetMercWatch(on bool) {}
-
 // Staged reports SetStaged.
 func (f *Fighter) Staged() bool { return f.stagedLine.Load() > 0 && f.e.Tune.Boss.Behaviour != 0 }
 
