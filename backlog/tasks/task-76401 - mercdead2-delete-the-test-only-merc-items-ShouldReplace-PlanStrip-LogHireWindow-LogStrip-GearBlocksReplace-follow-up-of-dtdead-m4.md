@@ -26,6 +26,10 @@ owns:
   - "docs/mercdead2.md"
 exclusive: []
 contracts: []
+result: "Not started: card only. Follow-up of dtdead-m4 (agent/deadm4, merged): the merc items ShouldReplace, PlanStrip, LogHireWindow, LogStrip and GearBlocksReplace are test-only or nearly so according to the dtdead-m4 worker; GearBlocksReplace has a live rehire reader at mercwire.go:913 and may stay. Each is to be re-verified by grep before any deletion. Not verified live."
+evidence: "card only; no code changed; source: the dtdead-m4 worker report, not re-checked by me"
+partial: true
+partial_reason: "not started: the card only gives the follow-up an id; the five items still have to be re-verified dead by grep and deleted"
 ---
 
 ## Description
