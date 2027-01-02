@@ -18,7 +18,7 @@ func TestPortalEarly(t *testing.T) {
 		for _, soft := range []bool{false, true} {
 			mk := func(pctLife int, portal bool, mod func(*SafetyInput)) SafetyInput {
 				in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, Belt: hp, InFight: true, HasPortal: portal, HealReady: true,
-					Softcore: soft, Tune: env.DefaultCombatTuning()}
+					Softcore: soft, Tune: tuneChicken25()}
 				if mod != nil {
 					mod(&in)
 				}
@@ -60,7 +60,7 @@ func TestPotionlessRetreatThenPortal(t *testing.T) {
 	}{{"sorceress", 300}, {"paladin", 900}} {
 		mk := func(pctLife int, soft bool, mod func(*SafetyInput)) SafetyInput {
 			in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, InFight: true, HasPortal: true, Adjacent: 8, CanRetreat: true,
-				Softcore: soft, Tune: env.DefaultCombatTuning()}
+				Softcore: soft, Tune: tuneChicken25()}
 			if mod != nil {
 				mod(&in)
 			}
@@ -105,7 +105,7 @@ func TestLeaveFall(t *testing.T) {
 		for _, soft := range []bool{false, true} {
 			mk := func(pctLife int, mod func(*SafetyInput)) SafetyInput {
 				in := SafetyInput{Life: b.max * pctLife / 100, Max: b.max, InFight: true, Crowd: 13, Adjacent: 8, HasPortal: true,
-					Softcore: soft, Tune: env.DefaultCombatTuning()}
+					Softcore: soft, Tune: tuneChicken25()}
 				if mod != nil {
 					mod(&in)
 				}
@@ -156,7 +156,7 @@ func TestLeaveFall(t *testing.T) {
 // The same state asked again after the step failed: the verdict is not repeated more than twice in five looks.
 func TestLeaveFallNoRepeat(t *testing.T) {
 	in := SafetyInput{Life: 198, Max: 300, InFight: true, Crowd: 13, Adjacent: 8, HasPortal: true, CanRetreat: true,
-		Softcore: true, Tune: env.DefaultCombatTuning()}
+		Softcore: true, Tune: tuneChicken25()}
 	same, last := 0, SafetyNone
 	for look := 0; look < 5; look++ {
 		a := Decide(in)

@@ -712,18 +712,6 @@ func (p *Plan) windowExcluded(diff string, level int, o PickOptions) bool {
 	return false
 }
 
-// DifficultyFor suggests the difficulty for a character level: the highest difficulty whose first step the character
-// qualifies for (with margin) and whose resist gate the raw resists res pass (nil: not checked). Switching difficulty needs a new game, so callers treat it as a wish.
-func (p *Plan) DifficultyFor(level, margin int, res *d2.Resists) string {
-	best := "normal"
-	for _, d := range difficulties {
-		if st := p.Steps[d]; len(st) > 0 && level >= st[0].EnterLvl+margin && p.EntryAllowed(d, level, st[0].Area, res).OK {
-			best = d
-		}
-	}
-	return best
-}
-
 // FarmAreas is the set of areas whose step carries the farm flag in diff. A missing table (nil plan, or no steps for
 // diff) is an error, never an empty or a built-in set.
 func (p *Plan) FarmAreas(diff string) (map[int]bool, error) {

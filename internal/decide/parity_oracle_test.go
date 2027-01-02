@@ -18,6 +18,7 @@ import (
 // belt, not of life, and is not in this key (named in the rule file gap list).
 func legacyDrink(v int, f map[string]string, diff d2.Difficulty) string {
 	t := resource.DefaultTuning()
+	t.ChickenPct, t.ChickenHell = 25, 30 // the policy rule data pins the old lines (layered above the global 10, docs/stagedfix2.md)
 	t.RetreatBelt = 0
 	in := resource.Input{Life: v, MaxLife: 100, Hostiles: 1, HasTP: f["kit"] != "NONE", Diff: diff, Level: 10,
 		ChampionPack: f["champbonus"] == "early"}

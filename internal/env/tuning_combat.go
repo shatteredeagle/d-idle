@@ -125,7 +125,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, NoPotionHomePct: 0, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, BossFinishPct: 10, ChampionEarlyPct: 10, PortalEarlyPct: 40, NoPotionHomePct: 0, ChickenPct: 10, ChickenHellPct: 10, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -152,7 +152,7 @@ func combatKnobs() []Knob {
 		k("portalEarlyPct", "Portal early below", "%", "In a fight with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md.", float64(d.PortalEarlyPct), 0, 70, true),
 		k("leaveTime", "Portal on time left", "bool", "[dark-launch] 1 opens the town portal when the hero's life divided by its recent loss rate (the last 3 s) falls below the portal trip time plus a margin (profile safety leaveCastMs and leaveMarginMs; a profile without them is untouched), with a hostile in view, also on a walk; the curse retreat asks the cast guard first and drinks from the pack instead when the cast is exposed. The cast guard waiver is the one of bot.castGuardMode 3. 0 = the life percent lines alone (card leavetime, docs/probes/fable-review-fbsafety-2026-12-18.md finding 1).", float64(d.LeaveTime), 0, 1, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
-		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
+		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 10, 50, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 65, true),
 		k("noPotionHomePct", "No-potion walk home below", "%", "[dark-launch] With no healing or rejuvenation potion in the belt, no hostile close and a town portal scroll, open the portal below this life percent instead of walking the route on (Barbarian R1 arms 6713/6714: 8 of 16 deaths were flat low-life walks, 6 with no potion). 0 = off, today's behaviour (U live effect, card baregold).", float64(d.NoPotionHomePct), 0, 80, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
