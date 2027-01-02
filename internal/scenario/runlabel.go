@@ -3,7 +3,6 @@ package scenario
 import (
 	"encoding/json"
 	"fmt"
-	"strings"
 )
 
 // The display labels of a run (owner decision 2026-12-06, docs/process/run-labels.md). They are derived from fields the
@@ -190,16 +189,6 @@ func DisplayLabel(r Result) string {
 		return l + ", " + a
 	}
 	return l
-}
-
-// LabelWhy is DisplayLabel with the reason appended for an Unverified run.
-func LabelWhy(r Result) string {
-	l, why := RunLabelOf(r)
-	d := DisplayLabel(r)
-	if l == RunUnverified && why != "" {
-		d += " (" + strings.TrimSpace(why) + ")"
-	}
-	return d
 }
 
 // GearScoreValue is the gear_score mode: GearScoreMode, or 1 when only the bool is set.

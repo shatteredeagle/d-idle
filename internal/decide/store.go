@@ -50,8 +50,6 @@ func (m *ManualClock) Advance(d time.Duration) { m.T += d }
 // WallClock reports real time since the Unix epoch.
 type WallClock struct{}
 
-func (WallClock) Now() time.Duration { return time.Duration(time.Now().UnixNano()) }
-
 var (
 	ErrFaded      = errors.New("decide: thought faded")
 	ErrNoThought  = errors.New("decide: no such open thought")
