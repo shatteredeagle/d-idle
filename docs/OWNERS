@@ -551,7 +551,6 @@ internal/plandata/build-sololeveling_paladin_start.json  credit-runner  builddri
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  palrespec19
 internal/plandata/build-sololeveling_paladin_start.json  credit-runner  slrespecon
 internal/plandata/build-sololeveling_sorceress_start.json  credit-runner  slrespecon
-internal/plandata/chores-defaults.json  credit-runner  dtdead-m2
 internal/plandata/farm-runs.json  credit-runner  slbrokefarms
 internal/plandata/farm-runs.json  credit-runner  slcountessrunes
 internal/plandata/farm-runs.json  credit-runner  sltombsfarm
@@ -572,7 +571,6 @@ internal/power/floors_report_test.go  credit-runner  floorsskip
 internal/quest/  credit-runner  dtdead-m4
 internal/questboard/sm_reason.go  credit-runner  slpalholdwake
 internal/readiness/  credit-runner  dtdead-m6
-internal/resource/  credit-runner  dtdead-m2
 internal/resource/  credit-runner  dtdead-m3
 internal/resource/  credit-runner  dtown-facts
 internal/resource/  credit-runner  dtown-survival
@@ -601,7 +599,6 @@ internal/task/  credit-runner  dtdead-m6
 internal/task/act2.go  credit-runner  act2summfloor
 internal/task/act2_campaign.go  credit-runner  act2summfloor
 internal/task/route.go  credit-runner  towernomerc
-internal/town/  credit-runner  dtdead-m2
 internal/town/  credit-runner  dtdead-m5
 internal/town/  credit-runner  dtown-facts
 internal/town/  credit-runner  dtown-trip
