@@ -654,6 +654,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 		// The level estimate overshoots, so the real quote may be affordable (see QuoteProber).
 		if q := w.probeQuote(ctx, c.Gold, st.Level); q > 0 {
 			dec, price = merc.ShouldRevive(st, c, q)
+			quote = q
 		}
 	}
 	if first {
@@ -669,7 +670,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	w.mu.Unlock()
 	need := merc.ReviveNeed(c, price)
 	if !dec.Do {
-		w.logSkip(dec.Reason, price, c.Gold, need)
+		w.logSkip(dec.Reason, price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		if dec.Reason == merc.ReasonGold || dec.Reason == merc.ReasonStopped {
 			w.mu.Lock()
 			first := w.waitNeed != need
@@ -685,7 +686,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	w.waitNeed = 0
 	w.mu.Unlock()
 	if w.rev == nil {
-		w.logSkip("no reviver", price, c.Gold, need)
+		w.logSkip("no reviver", price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		return "merc revive skipped: no reviver"
 	}
 	est := price
@@ -695,7 +696,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 		w.mu.Lock()
 		w.reviveFailAt = w.now()
 		w.mu.Unlock()
-		w.logSkip("failed: "+err.Error(), price, c.Gold, need)
+		w.logSkip("failed: "+err.Error(), price, c.Gold, need, merc.ReviveAttrs(st, c, quote))
 		return "merc revive failed"
 	}
 	w.mu.Lock()
@@ -706,7 +707,7 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	if q, ok := w.rev.(interface{ Quote() int }); ok && q.Quote() > 0 {
 		est = q.Quote() // the exact quoted price replaces the level estimate in the log
 	}
-	w.log.Info(merc.LogRevived(paid, st.Level, est))
+	w.log.Info(merc.LogRevived(paid, st.Level, est) + merc.ReviveAttrs(st, c, quote))
 	return "merc revived"
 }
 
@@ -833,14 +834,14 @@ func (w *mercWire) fundRevive(ctx context.Context, s *d2.Snapshot, price int) {
 // logSkip writes the revive refusal (reason, price, gold, need) at WARN so the journal and the soak extras log carry
 // it, once per town visit: calls less than mercSkipGap apart are one visit (g2e F5: the INFO line was invisible and
 // seed 17's missing revive could not be explained).
-func (w *mercWire) logSkip(reason string, price, gold, need int) {
+func (w *mercWire) logSkip(reason string, price, gold, need int, attrs string) {
 	now := w.now()
 	w.mu.Lock()
 	again := w.skipLogAt.IsZero() || now.Sub(w.skipLogAt) >= mercSkipGap
 	w.skipLogAt = now
 	w.mu.Unlock()
 	if again {
-		w.log.Warn(merc.LogReviveSkipped(reason, price, gold, need))
+		w.log.Warn(merc.LogReviveSkipped(reason, price, gold, need) + attrs)
 	}
 }
 

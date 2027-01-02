@@ -300,19 +300,6 @@ func (s *Store) SetAutoSpend(on bool, rev int, now time.Time) (out Settings, cha
 	return out, changed, err
 }
 
-// ClearBuild is what a paid respec does (the respec card calls it after the game took the refund): the build and the
-// lock go, the hero's respec count goes up by one.
-func (s *Store) ClearBuild(now time.Time) error {
-	_, err := s.update(func(c *Settings) bool {
-		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = "", false, 0, time.Time{}, now, ""
-		c.Plan, c.PlanAtLevel = "", 0
-		c.ActiveTable, c.RespecIntent = "", nil // FreeRespecs stays: the game's token of that difficulty is spent
-		c.Respecs++
-		return true
-	})
-	return err
-}
-
 // safeName keeps a hero name usable as a file stem; anything else gives "".
 func safeName(h string) string {
 	h = strings.TrimSpace(h)

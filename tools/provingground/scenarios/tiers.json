@@ -1541,6 +1541,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "forcing.lowlife.chickenband": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "loadout.paladin-example-fresh": {
    "tier": "T4",
    "source": "map",

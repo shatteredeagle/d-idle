@@ -161,12 +161,12 @@ func TestChooseGearShieldBuildSkipsTwoHandedEvenWithShieldInPack(t *testing.T) {
 	two := Cand{Unit: d2.Unit{ID: 5}, Name: "great sword", Score: 30, Usable: true, Slots: []int{d2.BodyRHand}, TwoHanded: true, AvoidTwoHanded: true}
 	sword := cand(6, "sword", 12, true, d2.BodyRHand)
 	shield := cand(7, "shield", 15, true, d2.BodyLHand)
-	sw := ChooseGear(map[int]Cand{}, []Cand{two, sword, shield})
+	sw := ChooseGearFor("", 0, map[int]Cand{}, []Cand{two, sword, shield})
 	if len(sw) != 2 || sw[0].Item.ID() != 6 || sw[1].Item.ID() != 7 {
 		t.Fatalf("swaps %v", sw)
 	}
 	// no shield anywhere: the two-hander is allowed
-	sw = ChooseGear(map[int]Cand{}, []Cand{two, sword})
+	sw = ChooseGearFor("", 0, map[int]Cand{}, []Cand{two, sword})
 	if len(sw) != 1 || sw[0].Item.ID() != 5 {
 		t.Fatalf("swaps %v", sw)
 	}
