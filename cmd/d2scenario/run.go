@@ -454,7 +454,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 
 	if su.Field {
-		return runField(ctx, s, r, res, prep, c, bot, data, sock, inst, trace, seeded, su.VaultVerbs)
+		return runField(ctx, s, r, res, prep, c, bot, data, sock, inst, trace, ledger, seeded, su.VaultVerbs)
 	}
 	if err := prep.SaveExit(ctx); err != nil {
 		return blocked("prep save: %v", err)
@@ -1204,7 +1204,7 @@ func addTrail(st *scenario.State, trace string) {
 
 // runField is the field start: the lab d2d (verbs on) was warped by the setup and is now handed to the bot with
 // --attach; afterwards the same d2d is read. The write count is unknown (verbs stay on), so no_writes is UNOBSERVED.
-func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scenario.Result, prep *d2dinput.Process, c *d2dctl.Client, bot, data, sock, inst, trace string, seeded seedOut, vaultVerbs bool) scenario.Result {
+func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scenario.Result, prep *d2dinput.Process, c *d2dctl.Client, bot, data, sock, inst, trace, ledger string, seeded seedOut, vaultVerbs bool) scenario.Result {
 	hero := scenario.HeroName(s.ID, r.Class, r.Seed)
 	_ = c.Close() // the d2d takes one control client: the bot gets it, then we take it back
 	// The lab d2d has its verbs on, so nothing refuses a bot write: the bot's command journal says what it sent (card bsm10).
@@ -1224,11 +1224,32 @@ func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scen
 		}
 		botSock = fp.Listen
 	}
+	var relay *bossRelay
+	if plan := planOf(s.Trigger); plan != nil { // card bossset: the timed boss-life write rides the bot's own socket
+		var err error
+		if relay, err = startBossRelay(*plan, sock, filepath.Join(filepath.Dir(sock), "bossset-"+inst+".sock"), ledger); err != nil {
+			_ = prep.Stop()
+			return withVerdict(res, blocked("boss-life relay: %v", err))
+		}
+		botSock = relay.Listen
+	}
 	_, taps, tapsAt, berr := runBot(ctx, s, r, bot, os.Getenv("D2D_BIN"), os.Getenv("D2D_DATA"), data, "", botSock, inst, hero, trace, true, seeded, vaultVerbs)
 	if fp != nil {
 		res.Faults = faultReport(faultSet, fp, strings.TrimSuffix(trace, ".bot.log")+".faults.jsonl")
 	}
 	res.Taps, res.TapsAt = taps, tapsAt
+	if relay != nil {
+		log := relay.Stop()
+		if f, err := os.OpenFile(trace, os.O_APPEND|os.O_WRONLY, 0o644); err == nil {
+			for _, l := range log {
+				fmt.Fprintf(f, "d2scenario: bossset: %s\n", l)
+			}
+			if len(log) == 0 {
+				fmt.Fprintf(f, "d2scenario: bossset: the trigger never held (no awake or hurt %s in the bot's monsters reads)\n", s.Trigger.BossName)
+			}
+			f.Close()
+		}
+	}
 	if why := botFailure(trace); why != "" {
 		_ = prep.Stop()
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))

@@ -376,6 +376,14 @@ type Trigger struct {
 	// RestartNewRelease makes the restart look like a new bot release: the first leg runs with D2BOT_RELEASE_ID
 	// scenario-release-1, the second with scenario-release-2 (needs restart_at_s).
 	RestartNewRelease bool `json:"restart_new_release,omitempty"`
+	// BossLifePct makes the runner, once, set the life of the superunique named BossName to this percent of its maximum and
+	// (HeroLifePct, when > 0) bring the hero to that percent, at the moment the bot's own `monsters` read first shows that boss
+	// awake or hurt: two ledgered SETUP writes after the start (`debug mon set <id> frac`, `debug hit`), sent by the runner between
+	// two of the bot's commands, never by the bot. Field start only (the d2d has lab verbs on there). A generated proof (card
+	// bossset); the run counts as CHEATED and never as evidence for what a played hero does.
+	BossLifePct int    `json:"boss_life_pct,omitempty"`
+	BossName    string `json:"boss_name,omitempty"`
+	HeroLifePct int    `json:"hero_life_pct,omitempty"`
 }
 
 // APICall is one request of Trigger.API. Path starts with /api/; the body is sent as JSON.
@@ -600,6 +608,18 @@ func (s Scenario) Validate() error {
 	}
 	if s.Trigger.RestartAtS < 0 {
 		return fmt.Errorf("%s: trigger.restart_at_s must be >= 0", at)
+	}
+	if t := s.Trigger; t.BossLifePct != 0 || t.BossName != "" || t.HeroLifePct != 0 {
+		switch {
+		case t.BossLifePct < 1 || t.BossLifePct > 99 || t.BossName == "":
+			return fmt.Errorf("%s: trigger.boss_life_pct needs boss_name and a value 1..99", at)
+		case t.HeroLifePct < 0 || t.HeroLifePct > 99:
+			return fmt.Errorf("%s: trigger.hero_life_pct %d out of range 0..99", at, t.HeroLifePct)
+		case s.Pre.Start != StartField:
+			return fmt.Errorf("%s: trigger.boss_life_pct needs pre.start field (the timed write needs the lab verbs)", at)
+		case t.RestartAtS > 0 || s.Faults != "":
+			return fmt.Errorf("%s: trigger.boss_life_pct cannot be combined with restart_at_s or faults (one relay of the control socket)", at)
+		}
 	}
 	for _, a := range s.Trigger.Acts {
 		if a < 1 || a > 5 {
