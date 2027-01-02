@@ -484,14 +484,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a0c27a1ec0 01-01 20:22 `Merge agent/stageddrill: Merge origin/main into stageddrill` (stageddrill)
+- 387269c128 01-01 20:14 `Merge origin/main into stageddrill` (-)
+- 128fec8912 01-01 19:43 `Merge agent/stagedfix: Merge branch 'main' into stagedfix` (stagedfix)
+- 3f2cfdf0d0 01-01 19:40 `Merge branch 'main' into stagedfix` (-)
 - 6ce40570ac 01-01 19:27 `Merge agent/dtlog-bossstart: Merge branch 'main' into dtlog-bossstart` (dtlog-bossstart)
 - f07015502a 01-01 19:25 `Merge branch 'main' into dtlog-bossstart` (-)
 - 6fc9431748 01-01 19:23 `Merge agent/sharedgenfix: Merge branch 'main' into sharedgenfix` (sharedgenfix)
 - cb5a15824d 01-01 19:02 `Merge branch 'main' into dtlog-bossstart` (-)
 - 2d558ecdb2 01-01 19:01 `Merge branch 'main' into sharedgenfix` (-)
 - f7c8a526d4 01-01 18:57 `Merge agent/dtcharter: Merge branch 'main' into dtcharter` (dtcharter)
-- 1e1c80b385 01-01 18:56 `Merge remote-tracking branch 'origin/main' into agent/sharedgenfix` (-)
-- 7f5347146c 01-01 18:55 `Merge branch 'main' into dtcharter` (-)
-- b149ed08d1 01-01 18:42 `Merge agent/mercchurn-drill: Merge branch 'main' into mercchurn-drill` (mercchurn-drill)
-- abf1d88171 01-01 18:38 `Merge branch 'main' into mercchurn-drill` (-)
 <!-- statusgen:end -->
