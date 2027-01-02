@@ -25,6 +25,7 @@ verify_by:
   - "oracle:d2ddet-pair"
 verified: U
 owns:
+  - "docs/contracts/merc-policy.md"
   - "internal/merc/"
   - "internal/combat/mercfield.go"
   - "cmd/d2bot/mercwire.go"
