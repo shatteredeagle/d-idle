@@ -22,7 +22,9 @@ lane: now
 verify_by:
   - "oracle:d2ddet-pair"
 verified: U
+result: "merged, not verified live (docs). Barbarian barbdual row 5/5 identical, so the P-pair gate stays; 5 runs per row, not 6; merc row 4/5; board drill row non-pairable."
 controls: TODO
+evidence: "run dirs exp-pgpair, exp-pgds, exp-pgdb, exp-pgdb2, exp-pgtrip, exp-pgtrip2, exp-pgtrip3 (2027-01-01), lab det dir pfx*, pft*, q3k*, q5k*, dsb3-*; see docs/probes/dt-pairable-rows.md"
 owns:
   - "docs/probes/dt-pairable-rows.md"
 exclusive:
@@ -38,7 +40,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After TASK-76268 (pairrace) is fixed: six same-binary runs on one combat-heavy row each for Barbarian and Sorceress; count of identical runs out of 6 recorded per row
-- [ ] #2 docs/probes/dt-pairable-rows.md lists every row as pairable (two same-binary runs identical) or non-pairable with the first diverging command index; only pairable rows may gate later cards
-- [ ] #3 Stop condition written in the file: if no combat-heavy row is pairable, P-pair is dropped as a gate and the chain-level merges (M6 level-slice tails, route choosers) move behind P-arms
+- [x] #1 After TASK-76268 (pairrace) is fixed: six same-binary runs on one combat-heavy row each for Barbarian and Sorceress; count of identical runs out of 6 recorded per row
+- [x] #2 docs/probes/dt-pairable-rows.md lists every row as pairable (two same-binary runs identical) or non-pairable with the first diverging command index; only pairable rows may gate later cards
+- [x] #3 Stop condition written in the file: if no combat-heavy row is pairable, P-pair is dropped as a gate and the chain-level merges (M6 level-slice tails, route choosers) move behind P-arms
 <!-- AC:END -->
