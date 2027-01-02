@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/plandata"
@@ -1146,7 +1147,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 	if name := r.loop.bossSpent; name != "" {
 		r.loop.bossSpent = ""
 		if out.Outcome == questboard.StepWaiting || out.Outcome == questboard.StepRan || out.Outcome == questboard.StepDied {
-			out = questboard.StepResult{Outcome: questboard.StepFailed, Code: questboard.CodeOwnExitBudget, Why: fmt.Sprintf("%s: the hero left the fight %d times, the chunk is optional", name, r.loop.bossExits[name])}
+			out = questboard.StepResult{Outcome: questboard.StepFailed, Code: questboard.CodeOwnExitBudget, Why: fmt.Sprintf("%s: the hero left the fight %d times, it waits for a level, body armour or a living merc", name, r.loop.bossExits[name])}
 		}
 	}
 	failed := out.Outcome == questboard.StepFailed
@@ -1246,6 +1247,7 @@ func (r *Runner) boardSlice(ctx context.Context, snap *d2.Snapshot, c control, p
 	}
 	var res task.Result
 	l.task.err = nil
+	tripBefore := l.trip
 	r.setWhy(WhyQuestStep, "step", activity, "level", itoa(snap.Player.Level))
 	ok := r.do(ctx, c, st, act, 40*time.Minute, "quest board step", func(ctx context.Context) error {
 		res, _ = ex.Tick(ctx, pl)
@@ -1279,7 +1281,26 @@ func (r *Runner) boardSlice(ctx context.Context, snap *d2.Snapshot, c control, p
 		}
 		return nil
 	})
+	if bp, ok := pl.(boardPlan); ok && !bp.train && (l.trip != tripBefore && l.trip != nil && l.trip.emergency || r.deadNow() || res.Outcome == task.OutDeath) {
+		if name, n := bossExitBudget(bp.q, bp.c); n > 0 {
+			r.countOwnExit(name, n)
+		}
+	}
 	return res, ok
+}
+
+// bossExitBudget is how many slices of a boss chunk the hero may end itself (emergency portal, death) before the board
+// parks the chunk: the quest's own auto-retry cap, else the encounter row's ownExitBudget (the Smith). 0 = no budget; Blood
+// Raven has her own (brAttempts) and no row here.
+func bossExitBudget(q questboard.Quest, c questboard.Chunk) (string, int) {
+	name := nonEmptyStr(c.Boss, q.Boss)
+	if name == "" {
+		return "", 0
+	}
+	if q.AutoRetry != nil {
+		return name, q.AutoRetry.Max
+	}
+	return name, boss.OwnExitBudget(strings.ReplaceAll(name, "_", " "))
 }
 
 // boardAwait stands the hero in town next to the giver and waits for the player's tap. The walk to the giver is one
