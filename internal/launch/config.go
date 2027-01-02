@@ -141,21 +141,6 @@ func (c *Config) Resolve() error {
 	return nil
 }
 
-// WinPath maps a host path to a Windows path through the Z: drive (Wine maps / to Z:).
-func WinPath(host string) string {
-	abs, err := filepath.Abs(host)
-	if err != nil {
-		abs = host
-	}
-	out := []byte("Z:" + abs)
-	for i := range out {
-		if out[i] == '/' {
-			out[i] = '\\'
-		}
-	}
-	return string(out)
-}
-
 // GameExe returns the host path of Diablo II.exe (the launcher stub that execs Game.exe).
 func (c Config) GameExe() string { return filepath.Join(c.GameDir, "Diablo II.exe") }
 

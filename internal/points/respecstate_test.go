@@ -71,19 +71,6 @@ func TestRespecStateOldFile(t *testing.T) {
 	}
 }
 
-// A paid (gold) respec clears the target and the intent but keeps the spent free tokens and counts one gold respec.
-func TestRespecStateGoldRespecKeepsTokens(t *testing.T) {
-	s := NewStore("", "Palli")
-	_ = s.CompleteRespec("normal", "tgt", t0)
-	if err := s.ClearBuild(t0); err != nil {
-		t.Fatal(err)
-	}
-	g := s.Get()
-	if g.ActiveTable != "" || g.FreeRespecs["normal"] != RespecDone || g.Respecs != 1 {
-		t.Fatalf("%+v", g)
-	}
-}
-
 // Crash-restart: the process dies at each stage; a fresh Store plus the token as read from the game decides.
 func TestRespecCrashRestart(t *testing.T) {
 	dir := t.TempDir()

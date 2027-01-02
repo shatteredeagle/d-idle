@@ -32,25 +32,13 @@ type ChoreAmmo struct {
 	Note           string `json:"note,omitempty"`
 }
 
-// ChoreTrip are the class-specific town-trip triggers; 0 means the class has no such trigger.
-type ChoreTrip struct {
-	HealthPotionsBelow int  `json:"health_potions_below,omitempty"`
-	ManaPotionsBelow   int  `json:"mana_potions_below,omitempty"`
-	DurabilityBelowPct int  `json:"durability_below_pct,omitempty"`
-	AmmoBelowPct       int  `json:"ammo_below_pct,omitempty"`
-	BeltBelowPct       int  `json:"belt_below_pct,omitempty"`
-	PackFull           bool `json:"pack_full,omitempty"`
-	TPTomeBelow        int  `json:"tp_tome_below,omitempty"`
-}
-
 // ClassChores is one class row.
 type ClassChores struct {
-	Potions  ChorePotions `json:"potions"`
-	Repair   ChoreRepair  `json:"repair"`
-	Ammo     *ChoreAmmo   `json:"ammo"`
-	Summons  []string     `json:"summons"`
-	Buffs    []string     `json:"buffs"`
-	TownTrip ChoreTrip    `json:"town_trip"`
+	Potions ChorePotions `json:"potions"`
+	Repair  ChoreRepair  `json:"repair"`
+	Ammo    *ChoreAmmo   `json:"ammo"`
+	Summons []string     `json:"summons"`
+	Buffs   []string     `json:"buffs"`
 	// Start maps a policy sheet row id to the option the row starts on for this class. A row not listed starts on its
 	// default. The sheet checks the ids against its table (internal/watch).
 	Start map[string]string `json:"start"`
@@ -58,11 +46,8 @@ type ClassChores struct {
 
 // ChoreTable is chores-defaults.json.
 type ChoreTable struct {
-	Version    int    `json:"version"`
-	Source     string `json:"source"`
-	AllClasses struct {
-		TownTrip ChoreTrip `json:"town_trip"`
-	} `json:"all_classes"`
+	Version int                    `json:"version"`
+	Source  string                 `json:"source"`
 	Classes map[string]ClassChores `json:"classes"`
 }
 
