@@ -1,7 +1,7 @@
 ---
 id: TASK-76428
 title: 'slotguard: d2dslot load refusal becomes a machine guard only'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T17:34:00Z'
@@ -26,6 +26,7 @@ exclusive: []
 contracts: []
 result: "before: refuse above load1/core 2.0 (fixed); after: above 2.8 per core (about load1 45 on 16 cores), env D2D_LOAD_PER_CORE_MAX. Verified by bash tools/d2dslot-test.sh load (shell test), not live."
 evidence: "bash tools/d2dslot-test.sh load PASS (default 2.8 refuses 3.0/core, 2.5/core admitted past load check, override 1.5 refuses 2.0/core, override 5 admits 4/core); ports PASS"
+updated_date: '2027-01-02 18:27'
 ---
 
 ## Description
