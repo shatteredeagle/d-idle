@@ -252,12 +252,6 @@ func HoverFirst(in input.Controller) input.Controller { return hoverFirst{in} }
 
 type hoverFirst struct{ input.Controller }
 
-// HoverFirstBelt is HoverFirst plus the d2d belt move (town.beltPutter), for a town that is built on the controller
-// directly. D2DLOOP: the wiring used plain HoverFirst, so BeltPut was never offered and the belt fill kept failing.
-func HoverFirstBelt(in input.Controller, c *d2dctl.Client) input.Controller {
-	return hoverBelt{hoverFirst{in}, c}
-}
-
 type hoverBelt struct {
 	hoverFirst
 	c *d2dctl.Client
@@ -271,12 +265,6 @@ func moveGold(c *d2dctl.Client, n int, deposit bool) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	return c.MoveGold(ctx, n, deposit)
-}
-
-func (h hoverBelt) BeltDrink(col int) error {
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-	defer cancel()
-	return h.c.Drink(ctx, col)
 }
 
 func (h hoverBelt) BeltPut(id uint32, box int) error {

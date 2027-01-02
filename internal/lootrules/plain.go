@@ -34,15 +34,6 @@ func Describe(r Rule) string {
 	return out
 }
 
-func contains(l []string, s string) bool {
-	for _, x := range l {
-		if x == s {
-			return true
-		}
-	}
-	return false
-}
-
 var labels map[string]string
 
 func labelOf(f string) string {

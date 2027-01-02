@@ -168,13 +168,6 @@ func skillReq(skill string) (skillRow, bool) {
 	return r, ok
 }
 
-// SkillWeapons returns the item types the skill accepts (skills.txt itypea, V) and the excluded ones (etypea).
-// Empty accept means any weapon or none.
-func SkillWeapons(skill string) (accept, exclude []string) {
-	r, _ := skillReq(skill)
-	return r.ItypeA, r.EtypeA
-}
-
 // ammoProblem is the shared "can this weapon shoot right now" check; "" when fine or not an ammo weapon.
 func ammoProblem(e Equipped) string {
 	switch {

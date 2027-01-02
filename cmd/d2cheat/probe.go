@@ -112,18 +112,6 @@ func dumpVec(p *mem.Proc, tag string, vecAt, cntAt uint32) {
 	}
 }
 
-func dumpBoth(p *mem.Proc, client, server uint32) {
-	for _, u := range []struct {
-		n string
-		a uint32
-	}{{"client", client}, {"server", server}} {
-		sl := u32(p, u.a+0x5C)
-		fmt.Printf("== %s unit 0x%x statlist 0x%x\n", u.n, u.a, sl)
-		dumpVec(p, u.n+" base", sl+0x24, sl+0x28)
-		dumpVec(p, u.n+" merged", sl+0x48, sl+0x4C)
-	}
-}
-
 func refsCmd(p *mem.Proc, args []string) {
 	var ts []uint32
 	for _, a := range args {
