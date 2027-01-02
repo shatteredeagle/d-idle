@@ -1,7 +1,7 @@
 ---
 id: TASK-76407
 title: 'bossset: timed boss-life write, staged Andariel boss-finish row'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2027-01-02T04:14:00Z'
@@ -21,13 +21,15 @@ epic: epic-decisiontree
 verify: live
 verify_by:
   - "scenario:boss.finish.andariel"
-verified: U
+verified: live
 owns:
   - "cmd/d2scenario"
   - "internal/scenario"
   - "tools/provingground/scenarios"
   - "tools/provingground/golden"
 exclusive: []
+result: 'built and verified live on the lab d2d (not the Wine game): row boss.finish.andariel (Paladin, seed 11) is GREEN on this branch (2 of 2 runs) and RED on 3b4115bd32 = a89091e4a7^ (2 of 2 runs: action=town-portal staged=true life_pct=34). The relay is cmd/d2scenario/bossset.go (trigger.boss_life_pct); the row is a CHEATED regression test (mechanics proof), never a verdict. Knobs 0 before and after.'
+evidence: 'go run ./cmd/d2scenario validate; tools/provingground/run.sh -id boss.finish.andariel -class Paladin -seed 11 -parallel 1 with PG_D2D_BIN a lab d2d build (green12 green13, red3 red4 under the bossset pg dir); go test -p 1 ./cmd/d2scenario ./internal/scenario/...'
 contracts: []
 ---
 
@@ -39,7 +41,7 @@ Forces a staged Andariel fight with the boss nearly dead and the hero between th
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 trigger.boss_life_pct: a timed, ledgered boss-life and hero-life write through a control-socket relay (field start, once per run)
-- [ ] #2 row boss.finish.andariel: RED on 3b4115bd32 (portal-early in the window), GREEN on this branch (BossFinish)
-- [ ] #3 offline: validate, setup-golden, go test, gofmt, vet, preflight
+- [x] #1 trigger.boss_life_pct: a timed, ledgered boss-life and hero-life write through a control-socket relay (field start, once per run)
+- [x] #2 row boss.finish.andariel: RED on 3b4115bd32 (portal-early in the window), GREEN on this branch (BossFinish)
+- [x] #3 offline: validate, setup-golden, go test, gofmt, vet, preflight
 <!-- AC:END -->
