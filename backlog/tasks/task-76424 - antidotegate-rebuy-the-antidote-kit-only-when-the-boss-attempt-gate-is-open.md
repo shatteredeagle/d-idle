@@ -1,7 +1,7 @@
 ---
 id: TASK-76424
 title: 'antidotegate: rebuy the antidote kit only when the boss attempt gate is open'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T17:06:00Z'
@@ -27,6 +27,7 @@ owns:
   - "internal/bot/antidotegate_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 18:00'
 ---
 
 ## Description
