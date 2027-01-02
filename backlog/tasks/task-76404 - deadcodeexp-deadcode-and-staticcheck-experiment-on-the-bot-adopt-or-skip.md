@@ -1,7 +1,7 @@
 ---
 id: TASK-76404
 title: 'deadcodeexp: deadcode and staticcheck experiment on the bot, adopt or skip'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T03:40:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/probes/dt-deadcode-experiment.md"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 06:25'
 ---
 
 ## Description
