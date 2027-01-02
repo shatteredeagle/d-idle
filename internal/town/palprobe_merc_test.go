@@ -13,7 +13,7 @@ func TestPalProbeMercAuras(t *testing.T) {
 	want := map[Difficulty]string{Normal: "Defiance,Prayer", Nightmare: "Might,Defiance,Prayer", Hell: "Defiance,Prayer"}
 	for d, w := range want {
 		got := ""
-		for i, a := range AuraPrefs("Paladin", d, false) {
+		for i, a := range AuraPrefs("Paladin", d) {
 			if i > 0 {
 				got += ","
 			}
@@ -23,7 +23,7 @@ func TestPalProbeMercAuras(t *testing.T) {
 			t.Errorf("difficulty %v: %s, want %s", d, got, w)
 		}
 	}
-	c := Ctx{Gold: 3000, Kit: 300, Act: 2, PlayerClass: "Paladin", HaveTP: true, HavePotions: true, Knobs: DefaultKnobs(), FirstLutVisit: true}
+	c := Ctx{Gold: 3000, Kit: 300, Act: 2, PlayerClass: "Paladin", HavePotions: true, Knobs: DefaultKnobs(), FirstLutVisit: true}
 	none := MercState{Known: true}
 	for _, o := range []struct {
 		aura string

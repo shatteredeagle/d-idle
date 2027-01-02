@@ -1175,8 +1175,8 @@ func TestKitFollowsBeltPlan(t *testing.T) {
 			for i := 0; c.withHeal && i < w.e.Tune.Resource.KitMinHP; i++ {
 				s.Inventory.Items = append(s.Inventory.Items, d2.Unit{Class: 2, Item: &d2.Item{Where: d2.ContBelt}})
 			}
-			if tp, pots := w.kit(s); !tp || pots != c.wantPots {
-				t.Errorf("%v %s: kit tp %v potions %v, want potions %v", class, c.name, tp, pots, c.wantPots)
+			if pots := w.havePotions(s); pots != c.wantPots {
+				t.Errorf("%v %s: potions %v, want %v", class, c.name, pots, c.wantPots)
 			}
 			if got := w.kitFull(s); got != c.wantFull {
 				t.Errorf("%v %s: kitFull %v, want %v", class, c.name, got, c.wantFull)

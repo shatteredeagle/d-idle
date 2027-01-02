@@ -208,7 +208,6 @@ type mercWire struct {
 	cur        merc.MercState
 	curErr     error
 	curAt      time.Time
-	seen       bool // a merc was owned at some read
 	wasAlive   bool
 	deaths     []time.Time
 	revives    []time.Time
@@ -297,7 +296,7 @@ func (w *mercWire) State() (merc.MercState, error) {
 func (w *mercWire) observe(st merc.MercState) {
 	switch {
 	case st.Owned && st.Alive:
-		w.wasAlive, w.seen, w.quote = true, true, 0
+		w.wasAlive, w.quote = true, 0
 	case st.Owned && !st.Alive:
 		if w.wasAlive {
 			w.quote = 0
@@ -305,7 +304,7 @@ func (w *mercWire) observe(st merc.MercState) {
 			w.log.Info(merc.Prefix + "died")
 			w.noteQuickDeath()
 		}
-		w.wasAlive, w.seen = false, true
+		w.wasAlive = false
 	default:
 		w.wasAlive = false
 	}
@@ -390,11 +389,11 @@ func (w *mercWire) Tick() {
 	}
 }
 
-// kit reports a town portal and a healing or rejuvenation potion in belt or pack. Without a catalog it reports
-// neither (fail closed: the revive then waits for "kit").
-func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
+// havePotions reports a healing or rejuvenation potion in belt or pack. Without a catalog it reports false (fail
+// closed: the revive then waits for "kit").
+func (w *mercWire) havePotions(s *d2.Snapshot) (potions bool) {
 	if w.cat == nil || s == nil || s.Inventory == nil {
-		return false, false
+		return false
 	}
 	for i := range s.Inventory.Items {
 		u := &s.Inventory.Items[i]
@@ -405,9 +404,6 @@ func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
 		if !ok {
 			continue
 		}
-		if strings.Contains(m.Name, "Town Portal") {
-			tp = true
-		}
 		if m.Potion == bot.PotionHealing || m.Potion == bot.PotionRejuv {
 			potions = true
 		}
@@ -415,7 +411,7 @@ func (w *mercWire) kit(s *d2.Snapshot) (tp, potions bool) {
 	if !potions && !w.healingPlanned(s) {
 		potions = true // a belt plan without a healing column asks for none (docs/belt-plan.md)
 	}
-	return tp, potions
+	return potions
 }
 
 // healingPlanned reports whether the player's belt plan (resource.beltPlan and the column overrides) holds a healing
@@ -485,7 +481,7 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	w.mu.Unlock()
 	if w.e != nil && w.e.Tune != nil {
 		t := w.e.Tune.Merc
-		c.Knobs.Auto, c.Knobs.RevivePursePct = t.Auto != 0, t.RevivePursePct
+		c.Knobs.RevivePursePct = t.RevivePursePct
 		c.Knobs.ReviveKitPct, c.Knobs.QuickDeathSec, c.Knobs.QuickDeathCap, c.Knobs.BackoffMin = t.ReviveKitPct, t.QuickDeathSec, t.QuickDeathCap, t.BackoffMin
 	}
 	w.mu.Lock()
@@ -495,7 +491,7 @@ func mercCtx(w *mercWire, s *d2.Snapshot) merc.Ctx {
 	c.Act = s.Player.Act + 1
 	c.PlayerClass = s.Player.Class.String()
 	c.EarlyRogue = merc.EarlyRogueFor(c.PlayerClass)
-	c.HaveTP, c.HavePotions = w.kit(s)
+	c.HavePotions = w.havePotions(s)
 	c.Kit = kitRefill(w.e)
 	c.KitFull = w.kitFull(s)
 	c.Level = s.Player.Level
@@ -666,7 +662,7 @@ func (w *mercWire) HireStep(ctx context.Context, s *d2.Snapshot) string {
 			w.log.Info(merc.LogHireWindow(o, c.Gold, s.Player.Level))
 		}
 	}
-	prefs := merc.AuraPrefs(c.PlayerClass, c.Difficulty, c.BowOrJavelin)
+	prefs := merc.AuraPrefs(c.PlayerClass, c.Difficulty)
 	// Wait for the best aura in the window: a cheaper acceptable aura is not taken while the better one is unaffordable.
 	top := 1 << 30
 	for _, o := range offers {
