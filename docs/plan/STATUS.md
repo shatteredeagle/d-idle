@@ -420,7 +420,7 @@
 | dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
 | dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/contracts.go`<br>`internal/bot/amazonrebuybot_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/bot.md`<br>`docs/knobs.md`<br>`tools/ci/decision-budget.json`<br>`release/gates.json` | - |
 | dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
-| dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
+| dtdead-m7 | proposed | - | `internal/leveler/`<br>`internal/points/`<br>`internal/bot/respec_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/hammerunlock_test.go`<br>`internal/plandata/unlocks_class_test.go`<br>`internal/plandata/build-barbarian_warcry_endgame90.json`<br>`internal/plandata/build-druid_tornado_endgame90.json`<br>`internal/plandata/build-necromancer_summoner_endgame90.json`<br>`internal/plandata/build-paladin_hammerdin_endgame90.json`<br>`internal/plandata/build-sorceress_blizzard_endgame90.json`<br>`internal/plandata/build-paladin-zealot-lite.json`<br>`docs/plan/data/build-paladin-zealot-lite.json`<br>`docs/points.md`<br>`docs/palfix.md`<br>`docs/skill-unlocks.md`<br>`release/gates.json` | - |
 | dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
 | dttrip-rule | proposed | - | `internal/resource/`<br>`internal/town/`<br>`docs/probes/dt-trip-rule.md` | - |
 | dtown-trip | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/bot/choresdue.go` | - |
@@ -479,14 +479,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b8fbf5870 01-01 23:37 `Merge agent/dtdead-m7: Merge branch 'main' into dtdead-m7` (dtdead-m7)
+- e0c7399eeb 01-01 23:34 `Merge branch 'main' into dtdead-m7` (-)
 - 0aa04b045c 01-01 23:22 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
 - ed5aa3cb4d 01-01 23:20 `Merge branch 'main' into dtlogmerc` (-)
+- f05b6997df 01-01 23:19 `Merge origin/main into agent/dtdead-m7; config_hash re-bumped` (-)
 - 2975d0bed3 01-01 22:58 `Merge agent/dtdead-m5: Merge branch 'main' into dtdead-m5` (dtdead-m5)
 - 645bc9e68f 01-01 22:56 `Merge origin/main into dtlogmerc` (-)
 - 2b85d28074 01-01 22:55 `Merge branch 'main' into dtdead-m5` (-)
 - ffc374c14f 01-01 22:48 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
 - bc0cb07aca 01-01 22:44 `Merge branch 'main' into deadm3` (-)
-- 38c0596141 01-01 22:44 `Merge origin/main into agent/dtdead-m5; config_hash re-bumped` (-)
-- 20237e6d2d 01-01 22:38 `Merge agent/dtdead-m2: Merge branch 'main' into dtdead-m2` (dtdead-m2)
-- bd012c06c9 01-01 22:35 `Merge origin/main into deadm3` (-)
 <!-- statusgen:end -->

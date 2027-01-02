@@ -145,14 +145,14 @@
     "boss": 125,
     "bot": 268,
     "combat": 239,
-    "leveler": 82,
+    "leveler": 81,
     "loot": 38,
     "nav": 161,
     "resource": 58,
     "town": 95
    },
    "regex": "^\\s*(?:const\\s+)?[A-Za-z_]\\w*\\s*:?=\\s*-?\\d",
-   "total": 1066
+   "total": 1065
   },
   "sites": [
    {
