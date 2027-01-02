@@ -478,6 +478,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 674c6eb663 01-02 01:40 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
+- af960aa482 01-02 01:38 `Merge branch 'main' into deadm3` (-)
 - bee257b806 01-02 01:32 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
 - 2d12d883d1 01-02 01:29 `Merge branch 'main' into dtlogmerc` (-)
 - 3ed4c398a3 01-02 01:27 `Merge agent/deadcodeexp: Merge branch 'main' into deadcodeexp` (deadcodeexp)
@@ -486,6 +488,4 @@
 - 3b044a48e0 01-02 01:18 `Merge branch 'main' into deadcodeci` (-)
 - 113ac4ccf6 01-02 00:53 `Merge agent/deadfn1: Merge branch 'main' into deadfn1` (deadfn1)
 - 44c35198e9 01-02 00:50 `Merge branch 'main' into deadfn1` (-)
-- fe1362c878 01-02 00:43 `Merge agent/bossset: Merge branch 'main' into bossset` (bossset)
-- 480c3d7910 01-02 00:39 `Merge branch 'main' into bossset` (-)
 <!-- statusgen:end -->
