@@ -5,6 +5,7 @@
 //	go run ./cmd/effcfg --app --state DIR          also layer DIR/tuning.json (source "dashboard") over the preset
 //	go run ./cmd/effcfg --lab                      the Proving Ground default
 //	go run ./cmd/effcfg --scenario ROW [--class C] one scenario row
+//	go run ./cmd/effcfg --app --resolved --class C [--build B] [--hardcore] [--difficulty D]   the resolved threshold of each decision and the layer that won
 //	go run ./cmd/effcfg --app --check              also assert release/features.json (exit 1 on a miss)
 //	go run ./cmd/effcfg --app --check --caps a,b   also compare the engine's `caps` with what the features need
 //	go run ./cmd/effcfg --digest [--short]         digest of the shipped closure (code and data), report-only; not part of the config hash
@@ -22,7 +23,12 @@ import (
 	"path/filepath"
 	"strings"
 
+	"d2lod-bot/internal/bot"
+	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/decide/thresholds"
 	"d2lod-bot/internal/effcfg"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/scenario"
 )
 
@@ -44,6 +50,10 @@ func run(args []string, stdout, stderr *os.File) int {
 	short := fs.Bool("short", false, "with --digest: print only the combined digest")
 	diff := fs.Bool("digest-diff", false, "list shipped paths that differ between the two commits given as arguments")
 	out := fs.String("out", "", "also write the JSON to this file")
+	resolved := fs.Bool("resolved", false, "print the resolved threshold of each decision and the layer that won for --class/--build (internal/decide/thresholds) instead of the knob table")
+	build := fs.String("build", "", "with --resolved: the combat build (default: the class default profile)")
+	hardcore := fs.Bool("hardcore", false, "with --resolved: a hardcore hero")
+	difficulty := fs.String("difficulty", "normal", "with --resolved: normal, nightmare or hell")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -88,6 +98,9 @@ func run(args []string, stdout, stderr *os.File) int {
 		fmt.Fprintln(stderr, err)
 		return 2
 	}
+	if *resolved {
+		return printResolved(c, *class, *build, *hardcore, *difficulty, stdout, stderr)
+	}
 	b, _ := json.MarshalIndent(c, "", "  ")
 	fmt.Fprintln(stdout, string(b))
 	if *out != "" {
@@ -116,6 +129,73 @@ func run(args []string, stdout, stderr *os.File) int {
 	}
 	fmt.Fprintf(stderr, "effcfg: %d features and %d off items hold (config %s)\n", len(f.Features), len(f.Off), c.Hash)
 	return 0
+}
+
+// printResolved prints what the bot resolves for one hero over the knobs of c: the same function as the golden, so the
+// record no longer shows the knob layer (combat.drinkLifePct 55, source default) for a hero whose profile row drinks at 75.
+func printResolved(c effcfg.Config, class, build string, hardcore bool, difficulty string, stdout, stderr *os.File) int {
+	h, err := hero(class, build, hardcore, difficulty)
+	if err != nil {
+		fmt.Fprintln(stderr, "effcfg:", err)
+		return 2
+	}
+	over := map[string]float64{}
+	for k, v := range c.Knobs {
+		over[k] = v.Value
+	}
+	t := env.DefaultTuning()
+	if err := bot.ApplyOverrides(&t, over); err != nil {
+		fmt.Fprintln(stderr, "effcfg:", err)
+		return 2
+	}
+	cells, err := thresholds.Resolve(h, t, func(k string) string { return c.Knobs[k].Source })
+	if err != nil {
+		fmt.Fprintln(stderr, "effcfg:", err)
+		return 2
+	}
+	type row struct {
+		Decision string   `json:"decision"`
+		Key      string   `json:"key"`
+		Value    string   `json:"value"`
+		Layer    string   `json:"layer"`
+		Set      []string `json:"set"`
+	}
+	rows := make([]row, len(cells))
+	for i, ce := range cells {
+		rows[i] = row{ce.Decision, ce.Key, ce.Value, ce.Layer, ce.Set}
+	}
+	b, _ := json.MarshalIndent(map[string]any{
+		"config": c.Hash, "class": class, "build": build, "mode": h.Mode(), "difficulty": strings.ToLower(h.Diff.String()), "resolved": rows,
+	}, "", "  ")
+	fmt.Fprintln(stdout, string(b))
+	return 0
+}
+
+func hero(class, build string, hardcore bool, difficulty string) (thresholds.Hero, error) {
+	h := thresholds.Hero{Build: combat.Build(build), Hardcore: hardcore}
+	if class == "" {
+		return h, fmt.Errorf("--resolved needs --class")
+	}
+	found := false
+	for c := d2.Class(0); c < 7; c++ {
+		if strings.EqualFold(c.String(), class) {
+			h.Class, found = c, true
+		}
+	}
+	if !found {
+		return h, fmt.Errorf("unknown class %q", class)
+	}
+	switch strings.ToLower(difficulty) {
+	case "normal":
+		h.Diff = d2.Normal
+	case "nightmare":
+		h.Diff = d2.Nightmare
+	case "hell":
+		h.Diff = d2.Hell
+	default:
+		return h, fmt.Errorf("unknown difficulty %q (normal, nightmare, hell)", difficulty)
+	}
+	return h, nil
 }
 
 // runDigestDiff exports both commits with git archive into temp dirs and compares their shipped manifests.
