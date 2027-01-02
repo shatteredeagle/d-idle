@@ -19,6 +19,8 @@ branch: agent/gearbreak-fix
 lane: next
 verify_by:
   - "unit-only"
+result: "merged, not verified live: offline town tests (two classes) only; knob count 0 before and after (repairLatch.paid is state, not a knob)"
+evidence: "go test -p 1 ./internal/town: TestGearbreakShortPurseIsNotARefusal, TestGearbreakDueRepairHoldsTheShopBack"
 verified: offline
 owns:
   - "internal/town/chores.go"
