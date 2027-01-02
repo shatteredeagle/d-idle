@@ -474,7 +474,7 @@ func TestKillBoss(t *testing.T) {
 func TestDeadIsReported(t *testing.T) {
 	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.ChickenPct = 15; tu.Combat.PortalEarlyPct = 0 })
 	h.s.stock(itHP1, 0, 3) // the 75 percent line drinks again after each heal
-	h.s.life = 60 // above the reaction-sleep line (35): the one-shot lands during the reaction time
+	h.s.life = 60          // above the reaction-sleep line (35): the one-shot lands during the reaction time
 	h.s.addMon(10, clsFallen, 104, 100, 500, 500, 6)
 	_, err := h.f.Clear(context.Background(), ClearOpts{})
 	if !errors.Is(err, ErrDead) && !errors.Is(err, ErrChicken) {
