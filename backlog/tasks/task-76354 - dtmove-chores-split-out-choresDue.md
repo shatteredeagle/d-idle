@@ -26,7 +26,7 @@ owns:
   - "internal/bot/goal.go"
   - "internal/bot/choresdue.go"
   - "internal/bot/goal_drink_sites_test.go"
-result: "pure move: choresDue and tripState (173 lines with doc comments) from goal.go into internal/bot/choresdue.go, bodies byte-identical (every removed line present in the new file), goal_drink_sites_test.go reads the new file (+5). goal.go 173 lines shorter; knobs 0, paths 0; decisionbudget K 551 D 2231 L 562 unchanged. New file for dtarchtags: internal/bot/choresdue.go. Merged, not verified live; the commands-only pair and dtgolden are lab's (AC2 open)."
+result: "pure move: choresDue and tripState (173 lines with doc comments) from goal.go into internal/bot/choresdue.go, bodies byte-identical (every removed line present in the new file), goal_drink_sites_test.go reads the new file (+5). goal.go 173 lines shorter; knobs 0, paths 0; decisionbudget K 551 D 2231 L 562 unchanged. New file for dtarchtags: internal/bot/choresdue.go. Lab (relayed by the coordinator, not run by me): commands-only neutral pair 0cca8f8137 vs d34aeb6d0b IDENTICAL on all 7 lines (44173 / 10324), trip witness holds: exactly 1 'town trip' line on every barbdual run, both sides. Merged, not verified live; the dtgolden cell check is still pending and the commands-only pair and dtgolden are lab's (AC2 open)."
 partial: true
 partial_reason: "AC2 neutral pair and dtgolden are lab's"
 exclusive: []
