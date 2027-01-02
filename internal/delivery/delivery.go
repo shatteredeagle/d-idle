@@ -326,6 +326,3 @@ func (t *Table) Blocked() map[string]bool {
 	}
 	return m
 }
-
-// NeedsReason reports whether a tier requires a reason text.
-func NeedsReason(tier string) bool { return strings.TrimSpace(tier) != Supported }

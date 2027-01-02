@@ -243,9 +243,8 @@ func TestRespecBigMismatchHoldsSpending(t *testing.T) {
 // Not locked: no action, one Needs-you row per difficulty, text from RespecAskText.
 func TestRespecNotLockedAsksOnce(t *testing.T) {
 	g := newRespecRig(t, d2.Sorceress, sorcSrc, 26)
-	if err := g.store.ClearBuild(g.clock.Now()); err != nil {
-		t.Fatal(err)
-	}
+	g.store = points.NewStore("", "hero") // nothing locked
+	g.r.d.Respec.Store = g.store
 	src, _ := leveler.LoadBuild(sorcSrc, "")
 	title, detail := leveler.RespecAskText(src.RespecSteps[0], false, true)
 	for i := 0; i < 3; i++ {

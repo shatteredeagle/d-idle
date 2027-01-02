@@ -31,9 +31,6 @@ var classes = func() []Class {
 	return f.Classes
 }()
 
-// Classes returns the class table.
-func Classes() []Class { return append([]Class(nil), classes...) }
-
 // ClassByID finds a class by id or display name, case-insensitively. An unknown class is an error naming it; there is
 // no fallback class.
 func ClassByID(id string) (Class, error) {

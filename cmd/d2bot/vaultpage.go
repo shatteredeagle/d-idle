@@ -116,11 +116,6 @@ func (h *vaultHome) Existing(hero string) *vault.Store {
 	return st
 }
 
-// vaultAPI builds the page's routes over <root>/<hero>/vault (root is <data>/vaults, as in wireVault). on reads the knob loot.vault; hero names the active hero.
-func vaultAPI(root string, on func() bool, hero func() string) (*watch.VaultAPI, error) {
-	return vaultAPIWith(root, on, hero, nil, nil)
-}
-
 // vaultAPIWith is vaultAPI with the ETHER wallet of the account: the capacity line and the tiers owned come from it.
 func vaultAPIWith(root string, on func() bool, hero func() string, eh *etherHome, db *data.DB) (*watch.VaultAPI, error) {
 	tiers, err := vault.DefaultTiers()

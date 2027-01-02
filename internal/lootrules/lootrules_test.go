@@ -5,8 +5,6 @@ import (
 	"testing"
 )
 
-func ptr[T any](v T) *T { return &v }
-
 func mustParse(t *testing.T, s string) *RuleSet {
 	t.Helper()
 	rs, err := Parse([]byte(s))
