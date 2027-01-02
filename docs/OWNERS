@@ -219,6 +219,7 @@ deploy/d2d-container/entrypoint.sh  credit-runner  dxshipcheck
 docs/MILESTONES.md  credit-runner  ammoexitreview
 docs/act2.md  credit-runner  dtdead-m4
 docs/agents/lane-worktrees.md  credit-runner  lanesafe
+docs/bot.md  credit-runner  dtdead-m5
 docs/chickenpct.md  credit-runner  dtdead-m3
 docs/ci.md  credit-runner  provedocs-b
 docs/ci.md  credit-runner  uici-required
@@ -244,6 +245,7 @@ docs/g1-churn-metric.md  credit-runner  churnmetric
 docs/gear-policy.md  credit-runner  dtdead-m4
 docs/knobs.md  credit-runner  ammoexitreview
 docs/knobs.md  credit-runner  census2-bot
+docs/knobs.md  credit-runner  dtdead-m5
 docs/manatrip4.md  credit-runner  manatrip4
 docs/merc-wire.md  credit-runner  dtdead-m4
 docs/merc.md  credit-runner  dtdead-m4
@@ -347,6 +349,7 @@ internal/bot/  credit-runner  dtstaged-ladder
 internal/bot/  credit-runner  potionwalk
 internal/bot/actgate.go  credit-runner  dtdead-m6
 internal/bot/admission.go  credit-runner  archetypesrc
+internal/bot/amazonrebuybot_test.go  credit-runner  dtdead-m5
 internal/bot/ammolean_test.go  credit-runner  ammolean
 internal/bot/areaskip.go  credit-runner  voidgate
 internal/bot/boardmode.go  credit-runner  slpalholdwake
@@ -359,12 +362,16 @@ internal/bot/broke_test.go  credit-runner  brokenoportal
 internal/bot/brokeroute_test.go  credit-runner  dtdead-m6
 internal/bot/choresdue.go  credit-runner  dtmove-chores
 internal/bot/choresdue.go  credit-runner  dtown-trip
+internal/bot/contracts.go  credit-runner  dtdead-m5
+internal/bot/corpsereset.go  credit-runner  dtdead-m5
 internal/bot/counters.go  credit-runner  tslogescape
 internal/bot/death.go  credit-runner  corpserestart
+internal/bot/death.go  credit-runner  dtdead-m5
 internal/bot/earlyroute.go  credit-runner  archetypesrc
 internal/bot/fakes_test.go  credit-runner  dtlabprod
 internal/bot/fix2_test.go  credit-runner  dtdead-m6
 internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
+internal/bot/goal.go  credit-runner  dtdead-m5
 internal/bot/goal.go  credit-runner  dtmove-chores
 internal/bot/goal.go  credit-runner  voiddoor
 internal/bot/guardfilters.go  credit-runner  dtmove-guard
@@ -454,6 +461,7 @@ internal/env/tuning.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  census2-bot
 internal/env/tuning_boss.go  credit-runner  slbossflatdef
 internal/env/tuning_bot.go  credit-runner  census2-bot
+internal/env/tuning_bot.go  credit-runner  dtdead-m5
 internal/env/tuning_combat.go  credit-runner  census1-hero
 internal/env/tuning_combat.go  credit-runner  missiledodgeretire
 internal/env/tuning_combat.go  credit-runner  slchicken10
@@ -628,6 +636,7 @@ internal/vaultkeep/sale.go  credit-runner  salerelease
 internal/vaultkeep/sale_test.go  credit-runner  salerelease
 internal/watch/mercapi_test.go  credit-runner  dtdead-m4
 release/gates.json  credit-runner  ammoexitreview
+release/gates.json  credit-runner  dtdead-m5
 tools/agentreap.sh  credit-runner  agentttl
 tools/agentreap_test.sh  credit-runner  agentttl
 tools/agentrun.sh  credit-runner  agentttl
@@ -638,6 +647,7 @@ tools/areas/areas.tsv  credit-runner  churnmetric
 tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/decision-budget.json  credit-runner  dtdead-m3
+tools/ci/decision-budget.json  credit-runner  dtdead-m5
 tools/ci/decisionbudget.py  credit-runner  dtdead-m3
 tools/ci/literalcount-baseline.json  credit-runner  dtdead-m4
 tools/ci/ownscheck.py  credit-runner  dtarchtags

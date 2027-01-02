@@ -419,7 +419,7 @@
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
 | dtdead-m3 | proposed | - | `internal/combat/`<br>`internal/resource/`<br>`data/`<br>`tools/ci/decision-budget.json`<br>`tools/ci/decisionbudget.py`<br>`docs/process/decision-files.md`<br>`docs/chickenpct.md` | - |
 | dtdead-m4 | proposed | - | `docs/contracts/merc-policy.md`<br>`internal/merc/`<br>`internal/combat/mercfield.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/`<br>`internal/bot/resource.go`<br>`internal/quest/`<br>`internal/town/merc.go`<br>`internal/town/merc_test.go`<br>`internal/town/palprobe_merc_test.go`<br>`internal/d2dmerc/d2dmerc_test.go`<br>`internal/watch/mercapi_test.go`<br>`tools/ci/literalcount-baseline.json`<br>`docs/merc-wire.md`<br>`docs/merc.md`<br>`docs/wiring.md`<br>`docs/act2.md`<br>`docs/gear-policy.md`<br>`docs/difficulty.md` | - |
-| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/` | - |
+| dtdead-m5 | proposed | - | `internal/leveler/`<br>`internal/town/`<br>`internal/items/`<br>`internal/loot/`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/contracts.go`<br>`internal/bot/amazonrebuybot_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/bot.md`<br>`docs/knobs.md`<br>`tools/ci/decision-budget.json`<br>`release/gates.json` | - |
 | dtdead-m6 | proposed | - | `internal/bot/questboard.go`<br>`internal/plandata/actgates.json`<br>`internal/readiness/`<br>`data/questboard/`<br>`data/darklaunch/`<br>`internal/task/`<br>`internal/bot/plan.go`<br>`internal/bot/plan_test.go`<br>`internal/bot/merc_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/goals/chain.go`<br>`docs/difficulty.md`<br>`docs/nightmare-campaign.md` | - |
 | dtdead-m7 | proposed | - | `internal/leveler/unlocks.go`<br>`internal/leveler/`<br>`internal/plandata/build-catalog.json`<br>`internal/combat/` | - |
 | dtown-facts | proposed | - | `internal/resource/`<br>`internal/town/`<br>`internal/combat/` | - |
@@ -480,14 +480,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2975d0bed3 01-01 22:58 `Merge agent/dtdead-m5: Merge branch 'main' into dtdead-m5` (dtdead-m5)
+- 2b85d28074 01-01 22:55 `Merge branch 'main' into dtdead-m5` (-)
 - ffc374c14f 01-01 22:48 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
 - bc0cb07aca 01-01 22:44 `Merge branch 'main' into deadm3` (-)
+- 38c0596141 01-01 22:44 `Merge origin/main into agent/dtdead-m5; config_hash re-bumped` (-)
 - 20237e6d2d 01-01 22:38 `Merge agent/dtdead-m2: Merge branch 'main' into dtdead-m2` (dtdead-m2)
 - bd012c06c9 01-01 22:35 `Merge origin/main into deadm3` (-)
 - e7827df33d 01-01 22:34 `Merge branch 'main' into dtdead-m2` (-)
 - bea72d78f7 01-01 22:18 `Merge agent/dtlog-tripheal: Merge branch 'main' into dtlog-tripheal` (dtlog-tripheal)
 - 60da5a714b 01-01 22:16 `Merge branch 'main' into dtlog-tripheal` (-)
-- 72cfa36435 01-01 22:16 `dtdead-m2: re-bump config_hash on main 48280c8af3` (-)
-- 01b137b71a 01-01 22:01 `Merge agent/stagedfix2: Merge branch 'main' into stagedfix2` (stagedfix2)
-- 13619c5daa 01-01 21:58 `Merge branch 'main' into stagedfix2` (-)
 <!-- statusgen:end -->
