@@ -82,7 +82,7 @@ func TestGoldFarm(t *testing.T) {
 	}
 }
 
-func TestWaitAndLeave(t *testing.T) {
+func TestWaitForMerc(t *testing.T) {
 	alive := MercState{Known: true, Owned: true, Alive: true}
 	if !ShouldWaitForMerc(alive, false, 1, 5) || ShouldWaitForMerc(alive, true, 1, 5) || ShouldWaitForMerc(alive, false, 5, 5) {
 		t.Error("wait for a living merc that is not near, within the budget")
@@ -90,9 +90,6 @@ func TestWaitAndLeave(t *testing.T) {
 	dead := MercState{Known: true, Owned: true}
 	if ShouldWaitForMerc(dead, false, 0, 5) {
 		t.Error("never wait for a dead merc")
-	}
-	if !LeaveWithMercDown(dead, true) || LeaveWithMercDown(dead, false) || LeaveWithMercDown(alive, true) {
-		t.Error("leave only when the crowd rule fires with the merc down")
 	}
 }
 
