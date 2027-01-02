@@ -1,7 +1,7 @@
 ---
 id: TASK-76405
 title: 'forcing: one scenario that forces a low-life moment between the new and old chicken line, for the att5 A/B'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T03:46:00Z'
@@ -30,6 +30,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 05:19'
 ---
 
 ## Description
