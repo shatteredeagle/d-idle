@@ -617,7 +617,3 @@ func (t *Town) npcPreset(classes ...int) input.Point {
 func (t *Town) objPreset(class int) input.Point {
 	return t.presetPos(d2map.PresetObject, []int{class}, false)
 }
-
-// spotOfClass and spotOfObject are the preset-based fallback positions (seed independent).
-func (t *Town) spotOfClass(class int) input.Point  { return t.npcPreset(class) }
-func (t *Town) spotOfObject(class int) input.Point { return t.objPreset(class) }

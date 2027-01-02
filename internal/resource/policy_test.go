@@ -254,6 +254,7 @@ func TestTownTripTrigger(t *testing.T) {
 
 func TestAbortFight(t *testing.T) {
 	tu := DefaultTuning()
+	tu.ChickenPct, tu.ChickenHell = 25, 30 // the lines these cases were written at; the global default is 10 since card chickenpct
 	fight := func(f func(*Input)) Input {
 		return with(func(i *Input) { i.Hostiles = 3; f(i) })
 	}
@@ -687,13 +688,4 @@ func TestHealOnlyTripPortalLine(t *testing.T) {
 			t.Errorf("%s: knob 0 must keep the old rule: %+v", b.name, got)
 		}
 	}
-}
-
-// barbManaDrink is what a Barbarian at zero mana drinks: nothing while classtraits.json gives it manaNeed 0, a mana
-// potion once the barbmana data patch gives it 1 (TASK-76225). The Go side reads the need, it names no class.
-func barbManaDrink() Potion {
-	if ManaNeed(d2.Barbarian) > 0 {
-		return PotionMana
-	}
-	return PotionNone
 }

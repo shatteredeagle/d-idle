@@ -5,6 +5,7 @@ arena.andariel.sorceress-atk.l18-t10-merc	Sorceress	18	0	0	Fire Bolt	left	19	9ba
 arena.andariel.sorceress-atk.l18-t10-merc-hc	Sorceress	18	0	0	Fire Bolt	left	19	adf6db08cfdf
 assassin.soak-3h-kit	Assassin	14	0	0	Wake of Fire Sentry	right	17	3a2963ad14d0
 barbarian.soak-3h-kit	Barbarian	14	0	0	Bash	left	17	a83010d5a424
+boss.finish.andariel	Paladin	19	0	0	Zeal	left	22	12ef44105d27
 combat.army-holds	Necromancer	24	0	0	Corpse Explosion	right	27	d5bb73e00b87
 combat.army-holds.control	Necromancer	24	0	0	Corpse Explosion	right	27	00eed1f1d302
 combat.corpse-explodes	Necromancer	24	0	0	Corpse Explosion	right	28	20c81cf6ac69
@@ -18,8 +19,8 @@ combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	7db34a7e6d0a
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	cdd11e873aa7
 combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	b30bde0c08ed
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	dd9a5c66cb44
-corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	c499f556c9b5
-corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	3f95f8ea9e2d
+corpse.stonyfield.death-retrieve	Paladin	7	0	0	Attack	left	10	e5620361ed1e
+corpse.stonyfield.death-retrieve	Sorceress	7	0	0	Fire Bolt	left	9	a176768923d8
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	27	a8dd143a2516
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	367bbb671ada

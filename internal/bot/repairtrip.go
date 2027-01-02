@@ -233,7 +233,7 @@ func (r *Runner) startRepairTrip(ctx context.Context, snap *d2.Snapshot, c contr
 	l.repairWaitSince, l.repairRetreats, l.repairLooted = time.Time{}, 0, false
 	plan := r.fullChores("repair trip")
 	l.trip = &trip{plan: plan, returnTo: returnTo, repair: true}
-	r.e.Log.Info("town trip", "reason", plan.Reason, "inTown", snap.Player.InTown(), "from", snap.Player.Area)
+	r.e.Log.Info("town trip", append([]any{"reason", plan.Reason, "inTown", snap.Player.InTown(), "from", snap.Player.Area}, r.tripInputKV(snap)...)...)
 	return r.advanceTrip(ctx, snap, c)
 }
 

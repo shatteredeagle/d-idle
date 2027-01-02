@@ -142,8 +142,9 @@ type Runner struct {
 	modeFor   string
 	modeApply atomic.Pointer[ModeApply] // character-load hook (SetModeApply)
 
-	sellMemo sellMemo  // the last sell count and its snapshot (sellable.go)
-	planWarn sync.Once // a failing town planner is logged once (routeguard.go kitPlanOf)
+	sellMemo sellMemo     // the last sell count and its snapshot (sellable.go)
+	tripRec  tripRecorder // the last trip verdict input and kit read, for the `town trip` line (tripinput.go)
+	planWarn sync.Once    // a failing town planner is logged once (routeguard.go kitPlanOf)
 	cfg      Config
 	ch       chan goals.Event
 	bus      *event.Bus

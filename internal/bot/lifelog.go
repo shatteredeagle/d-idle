@@ -33,12 +33,13 @@ func (r *Runner) vitalsKV(s *d2.Snapshot, p *d2.Player) []any {
 
 // tripTriggerKV is the trigger values of a starting town trip, added to the `town trip` line so trips per virtual hour and
 // their causes can be counted from the log: `life=<pct> gold=<n> heal=<belt+pack healing> beltMP=<n> tome=<n> resupplyPotions=<floor>
-// area=<id> inTown=<bool> sinceLastTripSec=<n>`. Logging only.
+// area=<id> inTown=<bool> sinceLastTripSec=<n> input=<json> tune=<hash>`; input is resource.TripRecord (card dtlog-trip). Logging only.
 func (r *Runner) tripTriggerKV(s *d2.Snapshot, since time.Duration) []any {
 	p := s.Player
 	k := r.kitOf(s)
-	return []any{"life", p.LifePct(), "gold", p.Gold, "heal", k.BeltHP + k.PackHP, "beltMP", k.BeltMP, "tome", k.TownPortals,
-		"resupplyPotions", r.e.Tune.Bot.ResupplyPotions, "area", p.Area, "inTown", p.InTown(), "sinceLastTripSec", int(since / time.Second)}
+	return append([]any{"life", p.LifePct(), "gold", p.Gold, "heal", k.BeltHP + k.PackHP, "beltMP", k.BeltMP, "tome", k.TownPortals,
+		"resupplyPotions", r.e.Tune.Bot.ResupplyPotions, "area", p.Area, "inTown", p.InTown(), "sinceLastTripSec", int(since / time.Second)},
+		r.tripInputKV(s)...)
 }
 
 // zoneEntry writes the one line per area change: `zone entry area=<id> clvl=<n> life=<n>/<n> heal=<n> mana=<n>/<n>

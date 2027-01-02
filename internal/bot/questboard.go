@@ -78,7 +78,7 @@ type boardRT struct {
 	lastFail   map[string]time.Time // chunk key: last failure that was counted
 	doneSince  map[string]time.Time // chunk key: when "all steps done, quest not read as finished" was first seen
 	noted      map[string]string    // visible-reason log lines already written
-	unpark     map[string]bool      // task groups the executor must lift the block of (Retry, knob quests.boardSM): the loop goroutine applies it
+	unpark     map[string]bool      // task groups the executor must lift the block of (Retry): the loop goroutine applies it
 	applied    string               // the between-chunks mode the hero acts on (boardmode.go); "" before the first tick
 	farming    bool                 // inside a farm-mode slice: the area choice farms
 	queued     string               // why an accepted chunk is not running yet ("" when it runs or none is accepted)
@@ -103,7 +103,7 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		lastFail: map[string]time.Time{}, doneSince: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
-		SM:               true, // the run machine (quests.boardSM graduated 2026-11-29)
+		SM:               true, // the run machine, always on
 		Release:          botReleaseID(),
 		Log:              func(msg string, kv ...any) { r.e.Log.Info(msg, kv...) },
 		Now:              r.e.Clock.Now,
