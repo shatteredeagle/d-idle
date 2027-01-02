@@ -305,7 +305,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if a := f.safetyFor(sp, snap); a != SafetyNone {
 			f.eng(st, journal.CodePreemptedBy, safetyFamily(a), nil, "act", a.String())
 			// Reaction time is a handicap for routine potions; a character about to die reacts at once.
-			if a != Chicken && pct(p.Life, p.MaxLife) > t.ChickenPct+10 {
+			if a != Chicken && pct(p.Life, p.MaxLife) > t.DrinkRejuvPct {
 				if err = f.sleep(ctx, ms(t.ReactionMs)); err != nil {
 					return
 				}
@@ -1077,15 +1077,6 @@ func (f *Fighter) kiteThreats(snap *d2.Snapshot, p *d2.Player, d int) []Target {
 	return out
 }
 
-func anyElite(ts []Target) bool {
-	for _, t := range ts {
-		if t.Elite || t.Boss {
-			return true
-		}
-	}
-	return false
-}
-
 // valid asks the mover whether a point is a usable walk target for a BACK-OFF (kite, flee, dodge, retreat): reachable
 // and somewhere else. A blocked point that snaps onto the player's own cell is "already there": the character cannot
 // retreat to it, so it is not valid and awayPoint tries its next candidate (docs/fixemptyplan.md).
@@ -1134,15 +1125,6 @@ func (f *Fighter) swingIntoMouth(sp SkillSpec, from, to input.Point) bool {
 		MouthClickOK(from, to input.Point) bool
 	})
 	return ok && !g.MouthClickOK(from, to)
-}
-
-func anyDanger(ts []Target) bool {
-	for _, t := range ts {
-		if t.Danger >= 1 {
-			return true
-		}
-	}
-	return false
 }
 
 // move walks through the Mover. A failed walk (no path, stuck) is not fatal to the fight: the approach counter

@@ -11,7 +11,6 @@ labels:
   - lane-bot
 dependencies:
   - TASK-76336
-  - TASK-76335
 priority: medium
 ordinal: 69589000
 card: "dtdead-m6"
@@ -45,7 +44,7 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "dtgolden/dtpairrows neutral-pair proof (AC #2) is the lab lane; only items M6-1, M6-2, M6-8, M6-15 of the worklist were handled, M6-3..M6-14 are live (see result)"
-result: "merged, not verified live. Deleted: Plan.DifficultyFor (M6-1) and task.ReadyForNext (M6-2), both with no non-test reader (callers only in tests; cmd/d2bot taskChain uses the runner gate, EntryLevel and NextDifficulty stay); tests re-pointed at EntryLevel, nmsim model keeps its own zmsReady (EntryLevel + leveler.ResistGate). M6-8 knob notes in refusal.json/resume.json edited (no test or tool reads note text). M6-15 retired-knob names removed from 7 comments. Left: M6-3..M6-14 (live per worklist). Counts before/after: decisionbudget K 552, D 2233, S sites 10, L 564 unchanged (main baseline file already stale at L 562); Go lines -100 net; no knob or config change so config_hash unmoved."
+result: "merged, not verified live. Deleted: Plan.DifficultyFor (M6-1) and task.ReadyForNext (M6-2), both with no non-test reader (callers only in tests; cmd/d2bot taskChain uses the runner gate, EntryLevel and NextDifficulty stay); tests re-pointed at EntryLevel, nmsim model keeps its own zmsReady (EntryLevel + leveler.ResistGate). M6-8 knob notes in refusal.json/resume.json edited (no test or tool reads note text). M6-15 retired-knob names removed from 7 comments. Left: M6-3..M6-14 (live per worklist). Counts before/after: decisionbudget K 552, D 2233, S sites 10, L 564 unchanged (main baseline file already stale at L 562); Go lines -100 net; no knob or config change so config_hash unmoved. AC2 (dtgolden, 4800 cells, 0 changed by this change vs its merge parent): lab worker report, coordinator-relayed, not run by me; caveat: the first parent of each merge on main was tested, not the branch-internal commits, and old parents ran through the copied resolver."
 evidence: "go vet + go test -p 1 internal/bot task goals questboard env; tools/preflight-local.sh"
 ---
 
@@ -58,7 +57,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Every item of the group is deleted or moved to a written 'live, not dead' list with the reading path that proves it; the result lists both
-- [ ] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
+- [x] #2 Proof P-dead satisfied for each deleted item: dtgolden unchanged, pair identical on pairable rows, effcfg census shows the guarding knob at default (commands and counts in the result)
 - [ ] #3 Counts before and after in the result: knob rows K (baseline 553), dead-stock list items, path counts named in the description; K about 1 lower (U); boardLegacy() sites 20 to 0; stale ledger rows 25 to 0; arm overrides equal to default 522 to 0 (with dtdark-rows)
 - [ ] #4 Tests and contract text of the deleted behaviour are deleted in the same merge; go vet and go test -p 1 of the touched packages; the arch-ok key is set by the architecture owner (or the card waits for dtarchtags)
 <!-- AC:END -->

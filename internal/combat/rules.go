@@ -52,15 +52,6 @@ func lightningImmune(t Target, diff d2.Difficulty) bool {
 	return t.Mon != nil && t.Mon.Immune(data.Lightning, data.Difficulty(diff))
 }
 
-func hasPrefixAny(key string, prefixes ...string) bool {
-	for _, p := range prefixes {
-		if strings.HasPrefix(key, p) {
-			return true
-		}
-	}
-	return false
-}
-
 func oneOf(key string, keys ...string) bool {
 	for _, k := range keys {
 		if key == k {
@@ -349,21 +340,6 @@ func (r PlayerResists) Effective(d d2.Difficulty) PlayerResists {
 		Fire: f(r.Fire, r.Max.Fire, r.AbsorbPct.Fire), Cold: f(r.Cold, r.Max.Cold, r.AbsorbPct.Cold),
 		Lightning: f(r.Lightning, r.Max.Lightning, r.AbsorbPct.Lightning), Poison: f(r.Poison, r.Max.Poison, 0),
 	}
-}
-
-// elementResist returns the effective resist against an elemental damage type.
-func (r PlayerResists) of(e data.DamageType) (int, bool) {
-	switch e {
-	case data.Fire:
-		return r.Fire, true
-	case data.Cold:
-		return r.Cold, true
-	case data.Lightning:
-		return r.Lightning, true
-	case data.Poison:
-		return r.Poison, true
-	}
-	return 0, false
 }
 
 // minSafeResist is the effective resist under which a monster of that element is rated one step more dangerous (R).

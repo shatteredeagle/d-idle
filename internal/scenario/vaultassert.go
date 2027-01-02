@@ -308,16 +308,6 @@ func BuildJournal(storeLog []byte, seedSeq int64, botLog []byte) []string {
 	return out
 }
 
-// NeedsVaultSample is true when an assertion reads the bot's GET /api/vault, so the runner must sample it.
-func NeedsVaultSample(s Scenario) bool {
-	for _, a := range s.Assert {
-		if a.Kind == AVaultMissed || a.Kind == AVaultAPI {
-			return true
-		}
-	}
-	return false
-}
-
 // NeedsVault is true when any assertion reads the Vault.
 func NeedsVault(s Scenario) bool {
 	for _, a := range s.Assert {

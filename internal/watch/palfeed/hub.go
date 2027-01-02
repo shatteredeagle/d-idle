@@ -357,5 +357,3 @@ func (h *Hub) Capability(o Options) http.Handler {
 		_, _ = w.Write(b)
 	})
 }
-
-func itoa(n int) string { return strconv.Itoa(n) }

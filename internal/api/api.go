@@ -3,7 +3,6 @@
 package api
 
 import (
-	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
@@ -13,7 +12,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 
 	"d2lod-bot/internal/goals"
 )
@@ -77,36 +75,6 @@ func IsLoopbackAddr(addr string) bool {
 }
 
 func (s *Server) Handler() http.Handler { return s.mux }
-
-// Listen opens the configured address; pass the listener to Serve (port 0 picks a free port).
-func (s *Server) Listen() (net.Listener, error) { return net.Listen("tcp", s.cfg.Addr) }
-
-// Serve runs until ctx is done, then shuts down gracefully. SSE streams are closed.
-func (s *Server) Serve(ctx context.Context, ln net.Listener) error {
-	base, stop := context.WithCancel(context.Background())
-	defer stop()
-	srv := &http.Server{
-		Handler:           s.mux,
-		ReadHeaderTimeout: 10 * time.Second,
-		ReadTimeout:       30 * time.Second,
-		IdleTimeout:       2 * time.Minute,
-		BaseContext:       func(net.Listener) context.Context { return base },
-	}
-	errc := make(chan error, 1)
-	go func() { errc <- srv.Serve(ln) }()
-	select {
-	case err := <-errc:
-		return err
-	case <-ctx.Done():
-	}
-	stop() // ends SSE handlers
-	sctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-	defer cancel()
-	if err := srv.Shutdown(sctx); err != nil {
-		srv.Close()
-	}
-	return nil
-}
 
 // ---- helpers -------------------------------------------------------------------------------------
 

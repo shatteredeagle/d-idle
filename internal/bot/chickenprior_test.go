@@ -15,7 +15,9 @@ import (
 var priorArtLines = map[string]float64{"combat.chickenPct": 10, "combat.drinkLifePct": 75, "combat.drinkManaPct": 55}
 
 // TestChickenPriorDefaultsUnchanged: with no treatment main behaves as before (zero diff), in both modes and for two
-// classes, and only the allowed range of the chicken knob widened.
+// classes, and only the allowed range of the chicken knob widened. The softcore chicken default is 10 since card chickenpct
+// (SoloLeveling LifeChicken softcore 10, hardcore 60: libs/config/<Class>.SoloLeveling.js:95-98, Tools/ToolsThread.js:698), so the
+// prior-art treatment's chickenPct 10 now equals the default; the treatment still moves the drink lines.
 func TestChickenPriorDefaultsUnchanged(t *testing.T) {
 	regOnceModevars.Do(func() { env.RegisterKnobs(resource.Knobs) })
 	ov, err := modevars.Load("../../data/modevars/hardcore.json", "hardcore", []string{"sorceress", "paladin"})
@@ -26,7 +28,7 @@ func TestChickenPriorDefaultsUnchanged(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if soft.Combat.ChickenPct != 25 || soft.Combat.DrinkLifePct != 55 || soft.Combat.DrinkManaPct != 25 {
+	if soft.Combat.ChickenPct != 10 || soft.Combat.DrinkLifePct != 55 || soft.Combat.DrinkManaPct != 25 {
 		t.Errorf("softcore defaults moved: %+v", soft.Combat)
 	}
 	for _, class := range []string{"sorceress", "paladin"} {

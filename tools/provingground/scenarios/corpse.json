@@ -54,10 +54,7 @@
     }
    },
    "trigger": {
-    "goals": "farm:Stony Field",
-    "knobs": {
-     "combat.chickenPct": 10
-    }
+    "goals": "farm:Stony Field"
    },
    "budget": {
     "virtual_min": 40

@@ -133,29 +133,6 @@ func (s *LayoutSlots) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
-// ids lists every panel id a cockpit names, in slot order.
-func (s *LayoutSlots) ids() []string {
-	var out []string
-	out = append(out, s.Band...)
-	out = append(out, s.Stage...)
-	out = append(out, s.Strip...)
-	out = append(out, s.Rail...)
-	if s.RailWide != nil {
-		out = append(out, s.RailWide.Top...)
-		out = append(out, s.RailWide.Left...)
-		out = append(out, s.RailWide.Right...)
-	}
-	tabs := make([]string, 0, len(s.PhoneTabs))
-	for n := range s.PhoneTabs {
-		tabs = append(tabs, n)
-	}
-	sort.Strings(tabs)
-	for _, n := range tabs {
-		out = append(out, s.PhoneTabs[n]...)
-	}
-	return out
-}
-
 // CheckSlots is the strict check of a cockpit file: the template is known, no unknown slot name, every id a panel
 // that fits a slot (slotOK) or an id that is not built yet (known says so, slotOK too), sizes in range. A file without
 // a template has nothing to check.

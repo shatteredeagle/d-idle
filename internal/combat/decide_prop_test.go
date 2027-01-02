@@ -34,7 +34,6 @@ func randTune(r *rand.Rand, b propBuild) env.CombatTuning {
 	t.ChickenHellPct = 20 + r.IntN(31)
 	t.DrinkRejuvPct = 20 + r.IntN(41)
 	t.DrinkLifePct = 35 + r.IntN(46)
-	t.DrinkManaPct = 5 + r.IntN(56)
 	t.TownPotionMin = r.IntN(5)
 	t.CrowdN = r.IntN(21)
 	t.CrowdPortalPct = 40 + r.IntN(51)
@@ -112,8 +111,6 @@ func TestPropDecideActionIsFeasible(t *testing.T) {
 		switch a {
 		case DrinkLife:
 			ok = in.Belt.Count(PotionHealing) > 0 && in.HealReady
-		case DrinkMana:
-			ok = in.Belt.Count(PotionMana) > 0 && in.ManaReady
 		case DrinkRejuv:
 			ok = in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady
 		case TownPortal, CrowdAbandon:

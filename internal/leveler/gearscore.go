@@ -9,7 +9,7 @@ import (
 )
 
 // Gear score equip (card slgear, knob leveler.gearScore, default 1 since card gsdefault). With the knob on, gearState and the shop's stock
-// are rated by internal/gearscore instead of scoreOf: ChooseGear, its margin and every other rule stay as they are,
+// are rated by internal/gearscore instead of scoreOf: ChooseGearFor, its margin and every other rule stay as they are,
 // only the number changes. Weights are data (internal/gearscore/weights.json). Items the score cannot read (stat list
 // not identified) are rated from their base alone: defense of armor, damage of weapons, belt columns. U: the margin
 // constants were tuned for scoreOf; they are kept unchanged for this experiment.
