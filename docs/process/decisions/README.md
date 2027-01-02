@@ -23,8 +23,8 @@ That is six pages, not seven: the review names seven maps (M1..M7) but says M1 a
 
 ## Governance links
 
-- `docs/process/decision-files.md` and `docs/process/architecture-owner.md`: once merged (branch dtcharter); they define the decision file tags, the `decision:` and `arch-ok:` card keys and the architect's veto. Until then the review text (5.3, 5.5) is the source.
-- `tools/ci/decisionbudget.py`: once merged; it generates and checks `tools/ci/decision-budget.json` with the four counters K (knob rows), D (data leaves), S (decision sites) and L (dark and undecided rows). The counters of these pages are the S list and the per-decision counts; K, D and L are read from the script, not from here. The existing report-only check today is `tools/ci/knobbudget.py`.
+- `docs/process/decision-files.md` and `docs/process/architecture-owner.md`: they define the decision file tags, the `decision:` and `arch-ok:` card keys and the architect's veto. Until then the review text (5.3, 5.5) is the source.
+- `tools/ci/decisionbudget.py`: it generates and checks `tools/ci/decision-budget.json` with the four counters K (knob rows), D (data leaves), S (decision sites) and L (dark and undecided rows). The counters of these pages are the S list and the per-decision counts; K, D and L are read from the script, not from here. The existing report-only check today is `tools/ci/knobbudget.py`.
 
 ## Weekly re-count (Phase 4)
 
