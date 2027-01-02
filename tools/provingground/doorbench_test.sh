@@ -106,6 +106,23 @@ assert p.returncode == 0, p.stderr
 k = json.loads(p.stdout)["trigger"]["knobs"]
 assert k.get("boss.barbDoor") == 1 and all(k.get(a) == b for a, b in row["trigger"]["knobs"].items())
 P
+# strong-mace (doorweapon): plan lists 2 jobs for the Barbarian key; door-apply wears two magic Morning Stars rhand/lhand; a Sorceress key is refused
+out=$("$D" plan --keys bar-earned-before-andariel-129566=Barbarian --variants strong-mace --seeds 2 2>&1)
+[ "$(echo "$out" | grep -c '^bar-earned-before-andariel-129566 Barbarian strong-mace ')" = 2 ] && echo "$out" | grep -q ' strong-mace 7500$' && ok "plan: 2 strong-mace jobs" || bad "plan strong-mace: $out"
+out=$("$D" plan --keys sorc-earned-before-andariel-2730 --variants strong-mace 2>&1); rc=$?; echo "$out" | grep -q 'plan skips strong-mace.*only for Barbarian' && ! echo "$out" | grep -q '^sorc-earned-before-andariel-2730 Sorceress strong-mace' && ok "strong-mace skipped for a Sorceress key" || bad "strong-mace sorc: $rc $out"
+python3 -I - "$repo" <<'P' && ok "strong-mace: two quality-4 mst worn rhand and lhand, CHEATED provenance, no knob" || bad "strong-mace apply"
+import json, subprocess, sys
+r = sys.argv[1]
+v = json.load(open(r + "/data/doorbench/variants.json"))["variants"]["strong-mace"]
+assert v["classes"] == ["Barbarian"] and v["seed_block"] == "baseline" and not v.get("knobs") and "CHEATED" in v["note"]
+row = [s for s in json.load(open(r + "/tools/provingground/scenarios/doorbench.json"))["scenarios"] if "barbarian" in s["id"]][0]
+row["pre"]["from_save"] = "bar-earned-before-andariel-129566"
+p = subprocess.run(["go", "run", "./cmd/d2scenario", "door-apply", "-variants", r + "/data/doorbench/variants.json", "strong-mace"], input=json.dumps(row), capture_output=True, text=True, cwd=r)
+assert p.returncode == 0, p.stderr
+o = json.loads(p.stdout)
+assert [(w["code"], w["slot"], w["quality"]) for w in o["pre"]["worn"]] == [("mst", "rhand", 4), ("mst", "lhand", 4)], o["pre"]
+assert "BENCH-ONLY CHEATED" in o["provenance"] and o["pre"]["bench_stage"]
+P
 # noop-a / noop-b (aavars): no-op controls; A/A on the baseline seeds, repeat on slot2; door-apply of noop-a is exactly the baseline row
 out=$(env "$D" plan --keys bar-earned-before-andariel-6807=Barbarian --variants baseline,noop-a,noop-b 2>&1)
 [ "$(echo "$out" | grep -c '^bar-earned-before-andariel-6807 Barbarian ')" = 30 ] && echo "$out" | grep -q ' noop-a 7500$' && echo "$out" | grep -q ' noop-b 7510$' && echo "$out" | grep -q ' noop-b 7519$' && ! echo "$out" | grep -q ' noop-b 750[0-9]$' && ok "plan: 30 jobs, noop-b on seeds 7510-7519" || bad "plan noop: $out"

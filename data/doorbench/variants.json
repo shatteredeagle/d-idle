@@ -377,6 +377,19 @@
     "Barbarian"
    ]
   },
+  "strong-mace": {
+   "note": "BENCH-ONLY CHEATED, mechanics only, never evidence for tuning (lab question: is damage the lever at Andariel). Two magic (quality 4) Morning Stars (code mst) worn rhand and lhand at the door by `debug give` + `item equip`, so the mods are random per run. Build sololeveling_barbarian_start uses Mace Mastery; the clvl-18 hero has Str 61 Dex 35. U: mst, mac and fla codes are not in a repo table (the item tables come from the game MPQs); alternatives mac, fla. U: whether the earned pack has room for the give",
+   "stage": {
+    "items": [
+     {"code": "mst", "slot": "rhand", "quality": 4},
+     {"code": "mst", "slot": "lhand", "quality": 4}
+    ]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
   "noop-a": {
    "note": "no-op control: identical to baseline; A/A and repeat trust tests (owner 2026-12-26); must read like baseline within the Wilson interval. Same seeds as baseline (A/A).",
    "seed_block": "baseline"

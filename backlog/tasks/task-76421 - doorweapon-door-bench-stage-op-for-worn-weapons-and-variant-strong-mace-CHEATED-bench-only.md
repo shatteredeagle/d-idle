@@ -21,7 +21,7 @@ verify: live
 verify_by:
   - "unit-only"
 verified: U
-result: "not started: card only"
+result: "verified offline, not live: DoorStage.items (worn at the door via Pre.Worn), variant strong-mace (Barbarian, two q4 mst worn rhand+lhand, CHEATED bench-only); unit and fake-runner tests pass; codes mst/mac/fla UNVERIFIED (no item table in repo, MPQ absent); lane-lab live run pending"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "doorbench.sh plan --keys bar-earned-before-andariel-129566=Barbarian --variants strong-mace --seeds 2 lists 2 jobs; go test -p 1 ./internal/scenario passes; lane-lab runs the arm afterwards"
@@ -31,6 +31,8 @@ owns:
   - "internal/scenario/doorbench_test.go"
   - "data/doorbench/variants.json"
   - "tools/provingground/doorbench_test.sh"
+  - "internal/scenario/earned.go"
+  - "internal/scenario/setup.go"
 exclusive: []
 contracts: []
 ---
@@ -43,8 +45,8 @@ Why: doorbarb5 baseline on the att5 earned clvl 18 Barbarian door saves kills 1 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 DoorStage gains an items field (list of {code, slot, quality}) that maps onto the Pre worn-item setup used by tools/provingground/scenarios/barbdualdrill.json (rhand/lhand); no new knob; the row provenance and ledger reason say BENCH-ONLY CHEATED
-- [ ] #2 data/doorbench/variants.json gets variant strong-mace (classes Barbarian, seed_block baseline): two magic (quality 4) Morning Stars (code mst; verify code and Str requirement 36 against the data tables and the build's Str 61 / Dex 35; if mst is wrong use mac or fla and say why) worn rhand and lhand, stage only, note says mechanics only, never evidence for tuning
-- [ ] #3 Go test for Apply with the new variant on the Barbarian row (two classes: Barbarian row and one other class refusing or accepting per Classes), doorbench_test.sh green, go vet ./internal/scenario, gofmt
+- [x] #1 DoorStage gains an items field (list of {code, slot, quality}) that maps onto the Pre worn-item setup used by tools/provingground/scenarios/barbdualdrill.json (rhand/lhand); no new knob; the row provenance and ledger reason say BENCH-ONLY CHEATED
+- [x] #2 data/doorbench/variants.json gets variant strong-mace (classes Barbarian, seed_block baseline): two magic (quality 4) Morning Stars (code mst; verify code and Str requirement 36 against the data tables and the build's Str 61 / Dex 35; if mst is wrong use mac or fla and say why) worn rhand and lhand, stage only, note says mechanics only, never evidence for tuning
+- [x] #3 Go test for Apply with the new variant on the Barbarian row (two classes: Barbarian row and one other class refusing or accepting per Classes), doorbench_test.sh green, go vet ./internal/scenario, gofmt
 - [ ] #4 Live check: doorbench.sh plan --keys bar-earned-before-andariel-129566=Barbarian --variants strong-mace --seeds 2 lists 2 jobs; go test -p 1 ./internal/scenario passes; lane-lab runs the arm afterwards (live check)
 <!-- AC:END -->

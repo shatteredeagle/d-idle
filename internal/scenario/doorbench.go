@@ -93,6 +93,9 @@ type DoorStage struct {
 	ClearKit bool `json:"clear_kit,omitempty"`
 	// ClearGold zeroes purse and stash gold (Pre.ClearGold) so the bot cannot restock in town.
 	ClearGold bool `json:"clear_gold,omitempty"`
+	// Items are worn at the door (Pre.Worn: `debug give` into the pack, then `item equip` to the slot, the path of
+	// barbdualdrill.json). The quality is the give verb's, so the mods are random: bench-only, CHEATED.
+	Items []WornItem `json:"items,omitempty"`
 }
 
 // LoadDoorVariants reads and checks the variants file; unknown fields are an error.
@@ -122,6 +125,18 @@ func LoadDoorVariants(path string) (DoorVariants, error) {
 		}
 		if dv.Blocked != "" && (dv.Build != "" || len(dv.Knobs) > 0 || dv.Stage != nil) {
 			return DoorVariants{}, fmt.Errorf("%s: variant %s is blocked and also sets fields", path, name)
+		}
+		if dv.Stage != nil {
+			seen := map[string]bool{}
+			for _, w := range dv.Stage.Items {
+				if err := w.Validate(); err != nil {
+					return DoorVariants{}, fmt.Errorf("%s: variant %s stage.items: %w", path, name, err)
+				}
+				if seen[w.Slot] {
+					return DoorVariants{}, fmt.Errorf("%s: variant %s stage.items: slot %s twice", path, name, w.Slot)
+				}
+				seen[w.Slot] = true
+			}
 		}
 		if dv.Blocked == "" && dv.Note == "" && name != "baseline" {
 			return DoorVariants{}, fmt.Errorf("%s: variant %s has no note", path, name)
@@ -222,7 +237,7 @@ func (v DoorVariants) Apply(base Scenario, names ...string) (Scenario, error) {
 	if len(stages) > 0 {
 		s.Pre.BenchStage = s.Pre.FromSave != ""
 		s.ExpectLabel = "Unverified"
-		s.Provenance = strings.TrimSpace(base.Provenance) + " BENCH-ONLY CHEATED: door variant " + strings.Join(stages, ", ") + " writes hero state at the door (potions or merc, SETUP); never evidence about play, only a comparison between variants of the same snapshot."
+		s.Provenance = strings.TrimSpace(base.Provenance) + " BENCH-ONLY CHEATED: door variant " + strings.Join(stages, ", ") + " writes hero state at the door (potions, merc or worn weapons, SETUP); never evidence about play, only a comparison between variants of the same snapshot."
 	}
 	return s, nil
 }
@@ -260,6 +275,12 @@ func mergeStage(pre *Pre, st *DoorStage, prev, name string) error {
 			return clash("clear_gold")
 		}
 		pre.ClearGold = true
+	}
+	if len(st.Items) > 0 {
+		if len(pre.Worn) > 0 {
+			return clash("items")
+		}
+		pre.Worn = append([]WornItem(nil), st.Items...)
 	}
 	if st.Merc != nil {
 		if pre.Merc != nil {
