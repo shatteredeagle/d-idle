@@ -24,6 +24,7 @@ owns:
   - "AGENTS.md"
   - "docs/adr/0010-licence-same-as-d2d.md"
   - "docs/process/dependencies.md"
+evidence: "docs only; tools/preflight-local.sh, git diff --stat origin/main shows only owned files"
 result: "Module authority recorded (owner 2027-01-05); docs only, not verified live; no go.mod change."
 exclusive: []
 contracts: []
