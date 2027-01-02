@@ -384,7 +384,7 @@
 | portalcast | proposed | - | `internal/resource/castguard.go`<br>`internal/combat/castguard.go`<br>`docs/portalcast.md` | - |
 | riskmapapply2 | proposed | - | `docs/research/d2d-fidelity-riskmap.md`<br>`docs/decomp-queue.md`<br>`docs/research/decomp-row27-trace.md`<br>`docs/upstream/pack-inventory-2026-12-17.md`<br>`docs/research/shrine-trace.md`<br>`docs/upstream/next-pack-pick-2026-12-23.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/sme/d2decomped-findings-2.md`<br>`backlog/tasks/task-76263*` | - |
 | corpserestart | proposed | - | `internal/bot/death.go` | - |
-| pairrace | proposed | - | `tools/d2ddet/pair.sh` | - |
+| pairrace | proposed | - | `tools/d2ddet/pair.sh`<br>`tools/d2ddet/pair_test.sh` | - |
 | combatcache | proposed | - | `internal/combat/` | - |
 | manatrip4 | proposed | - | `internal/resource/attack.go`<br>`internal/resource/attack_test.go`<br>`internal/combat/reach_test.go`<br>`docs/manatrip4.md` | - |
 | barbdualdrill | proposed | - | `tools/provingground/scenarios/barbdualdrill.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`backlog/tasks/task-76282*`<br>`tools/provingground/scenarios/tiers.json` | - |
@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3989ebe9e5 01-02 04:20 `Merge agent/pair-finaltick2: Merge branch 'main' into pair-finaltick2` (pair-finaltick2)
+- 24c4f412c1 01-02 04:17 `Merge branch 'main' into pair-finaltick2` (-)
 - 0f02bc44ff 01-02 04:12 `Merge agent/d4rufffix: Merge branch 'main' into d4rufffix` (d4rufffix)
 - 0a72316f59 01-02 04:10 `Merge branch 'main' into d4rufffix` (-)
 - 50aff55a81 01-02 04:09 `Merge agent/d4packfix: Merge branch 'main' into d4packfix` (d4packfix)
@@ -483,6 +485,4 @@
 - 5f0f5b769e 01-02 03:55 `Merge branch 'main' into dtbaseline` (-)
 - 9febe6f4fe 01-02 03:42 `Merge agent/necrodead: Merge branch 'main' into necrodead` (necrodead)
 - 419f5b5682 01-02 03:40 `Merge branch 'main' into necrodead` (-)
-- f3a4bc22c7 01-02 03:34 `Merge agent/mercdead2: Merge branch 'main' into mercdead2` (mercdead2)
-- c47d979b99 01-02 03:32 `Merge branch 'main' into mercdead2` (-)
 <!-- statusgen:end -->

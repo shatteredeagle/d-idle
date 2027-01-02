@@ -696,6 +696,7 @@ tools/ci/ownscheck.py  credit-runner  dtarchtags
 tools/ci/test_check_docsonly.sh  credit-runner  hygdocsonly
 tools/ci/test_ownscheck.py  credit-runner  dtarchtags
 tools/d2ddet/pair.sh  credit-runner  pairrace
+tools/d2ddet/pair_test.sh  credit-runner  pairrace
 tools/d2ddet/wirecheck.sh  credit-runner  d2dorphans
 tools/emu/act2fam_cells.py  credit-runner  act2fam-cells
 tools/emu/act2fam_cells.sh  credit-runner  act2fam-cells

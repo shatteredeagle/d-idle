@@ -1,7 +1,7 @@
 ---
 id: TASK-76390
 title: 'pairfinaltick2: pair.sh final tick is the last command tick (non-monotone journal clock)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T01:34:00Z'
@@ -30,6 +30,7 @@ result: 'merged, not verified live: final tick = tick of the last command record
 evidence: 'bash tools/d2ddet/pair_test.sh (all ok); tools/d2ddet/pair.sh --compare on dsb3 and pfx/pft A/B journals (offline, exit 0)'
 partial: true
 partial_reason: 'the lab lane reruns the live pair: 30000-tick row 5x same-binary and the 5000-tick row 5x'
+updated_date: '2027-01-02 09:17'
 ---
 
 ## Description

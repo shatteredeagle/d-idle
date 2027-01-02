@@ -1,7 +1,7 @@
 ---
 id: TASK-76381
 title: 'pairfinaltick: pair.sh ignores commands issued at the final tick'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T22:49:00Z'
@@ -28,6 +28,7 @@ owns:
   - "backlog/tasks/task-76268*"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 09:17'
 ---
 
 ## Description
