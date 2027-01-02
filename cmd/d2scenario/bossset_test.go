@@ -122,6 +122,8 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 			switch {
 			case l == "monsters":
 				c.Write([]byte(andyWake + "\nok 1\n"))
+			case l == "debug players":
+				c.Write([]byte("1\tHero\t10.00\t11.00\t-1\t-1\t0\nok 1\n"))
 			case l == "state":
 				c.Write([]byte("ok screen=ingame life=100/100\n"))
 			default:
@@ -131,7 +133,7 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	}()
 	led := filepath.Join(dir, "ledger.jsonl")
 	botLog := filepath.Join(dir, "bot.log")
-	if err := os.WriteFile(botLog, []byte(`{"msg":"boss phase","boss":"Andariel","phase":"hold-ring"}`+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(botLog, []byte(`{"msg":"boss start","kind":"blocked"}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	r, err := startBossRelay(bossSetPlan{Boss: "andariel", BossLifePct: 10, HeroLifePct: 30}, up, filepath.Join(dir, "relay.sock"), led, botLog)
@@ -143,11 +145,14 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 		t.Fatal(err)
 	}
 	crd := bufio.NewReader(c)
-	c.Write([]byte("monsters\n")) // the log shows hold-ring only: no write yet
+	c.Write([]byte("debug players\n"))
+	crd.ReadString('\n')
+	crd.ReadString('\n')
+	c.Write([]byte("monsters\n")) // the log shows no boss run start yet: no write
 	crd.ReadString('\n')
 	crd.ReadString('\n')
 	f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
-	f.WriteString(`{"msg":"boss phase","boss":"Andariel","phase":"outer-clear"}` + "\n")
+	f.WriteString(`{"msg":"boss start","kind":"run"}` + "\n")
 	f.Close()
 	c.Write([]byte("monsters\n"))
 	first, _ := crd.ReadString('\n')
@@ -161,7 +166,7 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	}
 	c.Close()
 	log := r.Stop()
-	want := []string{"monsters", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
+	want := []string{"debug players", "monsters", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}
