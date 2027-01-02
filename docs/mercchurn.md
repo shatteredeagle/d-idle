@@ -16,11 +16,11 @@ Behaviour change: Sorceress and Paladin also lose the early merc-down leave (the
 The only data is the att4 tally (lane-bot note 2027-01-01): guard entries with a dead merc were counted per arm (merc-down-leave lines: Sorceress 129557 49, Paladin 129450 14, Barbarian 129561 42), and Sorceress/Paladin left at a median 71 percent life with 2 to 3 potions. No analysis of whether a Sorceress or Paladin merc-down leave saved a hero was found (grep of the andyrecert arms and the att4 tally: none found). So the loss is argued from the rule's design (a dead merc at full life is no emergency; the crowd rule still portals at its own line) and the Barbarian numbers (median 89 percent, 12 potions, 0 gold spent), not from a measured benefit. Rollback: revert the commit.
 
 ## Scenario decisions
-`merc.down-unaffordable-stays` (mercdowndrill) is retired with its tiers and golden rows: its asserts read the mercbroke log lines that no longer exist and it could not fail without them. `merc.down-leave-gate-full-life` replaces it and discriminates (old code: 'leaving action=town-portal', new: none).
+`merc.down-unaffordable-stays` (mercdowndrill) is retired with its tiers and golden rows: its asserts read the mercbroke log lines that no longer exist and it could not fail without them. Its replacement `merc.down-leave-gate-full-life` (mercchurn.json) is RETIRED too (card mercchurndrill, TASK-76377, 2027-01-03): the lab ran both legs three times and both were GREEN, because a clvl 18 hero at full life kills the Blood Moor crowd before the old leave rule is evaluated (no 'merc: down in a crowd' line in either leg), so the scenario cannot discriminate. A scenario row that cannot go RED is clutter; the file, its tiers row and its golden rows are removed.
 
 ## Proof
-- Unit test `TestDeadMercNoPortalAtFullLife` (internal/combat): dead merc, crowd, full life, full belt gives no action with crowdN 8 and with the Barbarian profile's 4; fails on the old code (it answered TownPortal).
-- Proving Ground scenario `merc.down-leave-gate-full-life` (tools/provingground/scenarios/mercchurn.json, Paladin + Sorceress, clone of mercdowndrill): built, offline checks pass, not run live; the lab runs it.
+- Unit test `TestDeadMercNoPortalAtFullLife` (internal/combat): dead merc, crowd, full life, full belt gives no action with crowdN 8 and with the Barbarian profile's 4; fails on the old code (it answered TownPortal). This is the offline proof.
+- Live corroboration: att5 arm logs, count of merc-down leaves per game minute (baseline att4 0.022 per game minute).
 
 ## Requests (bot lane)
 Drop `SetMercWatch` calls (cmd/d2bot/boss.go), `merc.LeaveWithMercDown` (internal/merc/farm.go) and the boss script field `MercWatchOff`; a revive gap or holding the revive until the hero leaves the pack is a separate design item; the churn metric per game minute with a "spent 0 and belt full" sub-count.
