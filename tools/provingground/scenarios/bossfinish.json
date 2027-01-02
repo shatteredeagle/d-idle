@@ -76,21 +76,21 @@
    "assert": [
     {
      "kind": "log_line",
-     "pattern": "^combat decision .*\\blife_pct=(1[0-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
+     "pattern": "^combat decision .*\\blife_pct=(1[1-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
      "min": 1,
-     "why": "void-setup guard: a staged decision was logged with the hero at 10 to 39 percent (passes on both trees)"
+     "why": "void-setup guard: a staged decision was logged with the hero at 11 to 39 percent (passes on both trees)"
     },
     {
      "kind": "log_line",
-     "pattern": "^combat decision action=town-portal .*\\blife_pct=(1[0-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
+     "pattern": "^combat decision action=town-portal .*\\blife_pct=(1[1-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
      "max": 0,
      "why": "NEW: no portal-early trip while the staged boss is under 25 percent and the hero is above the row chicken line (RED on 3b4115bd32)"
     },
     {
      "kind": "log_line",
-     "pattern": "^combat decision .*BossFinish.*\\bstaged=true\\b",
+     "pattern": "^combat decision .*BossFinish.*\\blife_pct=(1[1-9]|2[0-9]|3[0-9]) .*\\bstaged=true\\b",
      "min": 1,
-     "why": "NEW: the decision input shows the boss-finish rule fired (absent on the tree without it)"
+     "why": "NEW: a decision at 11 to 39 percent shows in its input that the boss-finish rule fired (absent on the tree without it)"
     },
     {
      "kind": "log_line",
