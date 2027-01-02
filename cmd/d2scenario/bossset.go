@@ -19,7 +19,7 @@ import (
 // Card bossset: the timed boss-life write of trigger.boss_life_pct. The d2d takes ONE control client, and on a field start
 // the bot holds it, so the runner cannot poll `monsters` from the side (V docs: run.go runField). The bot therefore talks to a
 // relay (this file) on a second socket; the relay forwards every command and reply unchanged, reads the replies of the bot's
-// own `monsters` commands, and at the first one that shows the named boss while the bot's log says the staged boss run is in its pull-hold phase it sends, between two of the
+// own `monsters` commands, and at the first one that shows the named boss while the bot's log says the staged boss run is in its outer-clear phase it sends, between two of the
 // bot's commands, ONE `debug mon set <id> frac <n>` (the boss's life to boss_life_pct) and, when hero_life_pct is set, one
 // `debug hit <n>` (the hero to that life percent). Both are SETUP-class writes of a generated proof: ledgered with the reason
 // below, once per run, never by the bot (the bot's command journal, and so `writes after start`, does not see them).
@@ -59,10 +59,10 @@ type bossSet struct {
 }
 
 // stagePhase is the boss runner's phase (internal/boss/run.go r.phase, logged as `boss phase ... phase=<name>`) the write waits
-// for: pull-hold runs with the staging portal open and the fighter staged (clearOuterStaged, pullHold and the attack all call
+// for: outer-clear is the first phase with the staging portal open and the fighter staged (clearOuterStaged, pullHold and the attack all call
 // r.tune()). V live (card bossset, runs 3 and 4): a write keyed on the boss's life alone fired in a town-return walk, before any
 // boss run, with the fighter not staged, and the hero died; Andariel is listed `unique` at 1004/1024 already at the first read.
-const stagePhase = "pull-hold"
+const stagePhase = "outer-clear"
 
 // engaged reports the boss is worth the write: named, a unique or superunique, alive. Whether the staged fight is live is the gate.
 func (b *bossSet) engaged(m d2dctl.Monster) bool {

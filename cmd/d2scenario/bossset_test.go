@@ -147,7 +147,7 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	crd.ReadString('\n')
 	crd.ReadString('\n')
 	f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
-	f.WriteString(`{"msg":"boss phase","boss":"Andariel","phase":"pull-hold"}` + "\n")
+	f.WriteString(`{"msg":"boss phase","boss":"Andariel","phase":"outer-clear"}` + "\n")
 	f.Close()
 	c.Write([]byte("monsters\n"))
 	first, _ := crd.ReadString('\n')
