@@ -1,7 +1,7 @@
 ---
 id: TASK-76402
 title: 'd4rufffix: one-line ruff B007 fix on a new private fork branch fid/timedstate-d4-r2-fix, re-run presubmit and tests, update the pack (local only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T03:28:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive:
   - "fork-branch:fid/timedstate-d4-r2-fix"
 contracts: []
+updated_date: '2027-01-02 09:10'
 ---
 
 ## Description
