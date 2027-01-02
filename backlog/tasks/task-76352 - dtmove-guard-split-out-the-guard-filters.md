@@ -27,6 +27,10 @@ owns:
   - "internal/bot/guardfilters.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: 'AC2 commands-only neutral pair and dtgolden are lab-lane checks, left unticked'
+result: 'merged, not verified live. Moved walkHomeNoScroll (F-b), portalInFlight (F-c) and safetyDue (F-e) from internal/bot/loop.go to the new internal/bot/guardfilters.go, bodies and comments byte-identical (script check). Left in loop.go: F-a, F-d, F-f, F-g, F-h are inline in guardOnce/carryOut, not separable functions. Counts before/after: decisionbudget K 551 D 2231 L 562 unchanged; loop.go 1887 to 1855 lines, guardfilters.go 42 lines. New file for lanes.tsv (hero tag): internal/bot/guardfilters.go'
+evidence: 'go build and go vet ./internal/bot; decisionbudget.py identical before and after; identity script over git show origin/main:internal/bot/loop.go'
 ---
 
 ## Description
@@ -37,7 +41,7 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 File move only: the bot-side guard filters of the leave decision out of internal/bot/loop.go into their own file (pure move, no behaviour change); the function bodies are byte-identical apart from the receiver or package qualifier
+- [x] #1 File move only: the bot-side guard filters of the leave decision out of internal/bot/loop.go into their own file (pure move, no behaviour change); the function bodies are byte-identical apart from the receiver or package qualifier
 - [ ] #2 Proven neutral: go vet and go test -p 1 of the touched packages unchanged, commands-only pair identical on a pairable row, golden (dtgolden) unchanged
-- [ ] #3 New file paths listed in the result so dtarchtags adds them to tools/lanes/lanes.tsv with the hero lane tag (this card does not edit lanes.tsv)
+- [x] #3 New file paths listed in the result so dtarchtags adds them to tools/lanes/lanes.tsv with the hero lane tag (this card does not edit lanes.tsv)
 <!-- AC:END -->
