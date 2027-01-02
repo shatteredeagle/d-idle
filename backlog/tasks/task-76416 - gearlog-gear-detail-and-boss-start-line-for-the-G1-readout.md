@@ -1,0 +1,43 @@
+---
+id: TASK-76416
+title: 'gearlog: gear detail and boss-start line for the G1 readout'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2027-01-02T16:28:00Z'
+labels:
+  - bot
+  - feature
+  - lane-hero
+dependencies: []
+priority: medium
+ordinal: 69611000
+card: "gearlog"
+serves: "evidence"
+no_milestone: "logging-only card for the G1 readout, no initiative"
+branch: agent/gearlog
+lane: next
+verify_by:
+  - "unit-only"
+verified: U
+owns:
+  - "internal/town/gearlog.go"
+  - "internal/town/gearlog_test.go"
+  - "internal/town/gearlogrig_test.go"
+  - "internal/town/rebuy.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Data-only logging. Bot wiring (leveler equipped, gear equip, boss start line) is a bot card.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 equip: found gear worn carries quality, affixes, durability
+- [x] #2 BossStartKV/BossStartFields formatter with two-build test
+- [x] #3 no new knob, no behaviour change
+<!-- AC:END -->
