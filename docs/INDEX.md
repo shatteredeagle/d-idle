@@ -1638,6 +1638,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [druidlev-cause-2026-12-23.md](probes/druidlev-cause-2026-12-23.md): Druid seed 6283, Andariel: why the board run started with three potions and ended in 44 s, and how the... (status: study (card druidlevstudy, TASK-75528 for lab card TASK-75527), doc only; no code, data or knob changed,...)
 - [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
+- [dt-baseline.md](probes/dt-baseline.md): Decision-tree baseline (card dtbaseline, the "before" side of every Phase 2 and 3 behaviour card)
 - [dt-deadcode-experiment.md](probes/dt-deadcode-experiment.md): deadcode and staticcheck on the bot: adopt or skip (card deadcodeexp)
 - [dt-golden.md](probes/dt-golden.md): dt-golden: resolved thresholds and the layer that won (card dtgolden) (status: current. Instrument of the decision-tree review of 2027-01-02, Phase 0 step 2 (proof P-golden).)
 - [dt-pairable-rows.md](probes/dt-pairable-rows.md): Pairable scenario rows (decision-tree review, Phase 0, 2027-01-01) (status: current, card dtpairrows (TASK-76335), docs only. Source: lab-lane measurements on the lab worker, copied...)

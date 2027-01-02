@@ -12,7 +12,6 @@ labels:
 dependencies:
   - TASK-76339
   - TASK-76343
-  - TASK-76345
 priority: medium
 ordinal: 69592000
 card: "dttrip-rule"

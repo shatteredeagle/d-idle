@@ -1,7 +1,7 @@
 ---
 id: TASK-76345
 title: 'dtbaseline: promote the R4 scanner to the standing panel, freeze the baseline'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:42:00Z'
@@ -29,6 +29,7 @@ exclusive: []
 contracts: []
 result: "tools/churn/churn.py (python3 -I, stdlib, zstdcat for .zst) prints per arm and pooled: entries per game minute, gm in town by emitter, entry to first kill share, share of entries (all, guard) followed by an entry before a kill, zero-spend share, guard belt at the decision, deaths per 100 gm, deaths by gate; selftest on tools/churn/testdata/synthetic.bot.log via churn_test.py. docs/probes/dt-baseline.md freezes the att4 Barbarian (5 arms, 14494 gm), Sorceress (3 arms) and Paladin (3 arms) table with per-arm spread. Reproduced from finished logs: entries per gm Sorceress 0.343 and Paladin 0.293 exact, Barbarian att4 0.300 (review 0.31 was a running snapshot); entry to first kill 21.7% and 25.5% exact, Barbarian 24.0% (24.1%). NOT reproduced: guard entries followed by an entry 27% is 19.8% on the finished group (16.7% to 24.6% per arm); AC3 left unticked for that. Cross-check per arm agrees except seed 129564 (0.290 vs 0.27, unresolved). internal/churnmetric is not deleted (outside owns). Offline scan of archived logs; merged, not verified live. Build-specific: none (class is the log, not code)."
 evidence: "python3 -I tools/churn/churn.py --selftest; python3 -m unittest discover -s tools/churn -p churn_test.py; python3 -I tools/churn/churn.py --group att4 <5 archived bot.log.zst> (same for sorc and pal), logs extracted from the verified archive tars; tools/preflight-local.sh."
+updated_date: '2027-01-02 08:55'
 ---
 
 ## Description

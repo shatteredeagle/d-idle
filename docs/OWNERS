@@ -271,7 +271,6 @@ docs/probes/baregoldproof-2026-12-25.md  credit-runner  baregoldproof
 docs/probes/bossrunrecord-spec-2026-12-23.md  credit-runner  bossrunrecord
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/deathcards-2026-12-22.md  live-agent  catafarm
-docs/probes/dt-baseline.md  credit-runner  dtbaseline
 docs/probes/dt-corpus.md  credit-runner  dtcorpus
 docs/probes/dt-dark-rows.md  credit-runner  dtdark-rows
 docs/probes/dt-labprod.md  credit-runner  dtlabprod
@@ -688,7 +687,6 @@ tools/agentrun.sh  credit-runner  armlockblk
 tools/agentrun_test.sh  credit-runner  agentttl
 tools/agentrun_test.sh  credit-runner  armlockblk
 tools/areas/areas.tsv  credit-runner  churnmetric
-tools/churn/  credit-runner  dtbaseline
 tools/ci/check.sh  credit-runner  hygdocsonly
 tools/ci/decision-budget.json  credit-runner  dtdead-m3
 tools/ci/decision-budget.json  credit-runner  dtdead-m5
