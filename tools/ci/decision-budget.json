@@ -135,7 +135,7 @@
   "total": 2233
  },
  "K": {
-  "count": 552,
+  "count": 551,
   "pattern": "^\\|\\s*([a-z][A-Za-z0-9]*\\.[A-Za-z0-9_.]+)\\s*\\|",
   "rule": "distinct keys of KNOB_ROW rows between the knobdump markers of docs/knobs.md"
  },

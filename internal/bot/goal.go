@@ -473,7 +473,7 @@ func (r *Runner) rebuyDue(s *d2.Snapshot) (ChorePlan, bool) {
 		return ChorePlan{}, false
 	}
 	plan := r.fullChores("gear rebuy: " + reason)
-	plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+	plan.Poverty = true
 	return plan, true
 }
 
