@@ -6,7 +6,7 @@ import (
 )
 
 // Chain wires the difficulty chaining of campaign goals. It is injected because internal/task imports this package
-// (task.NextDifficulty, task.ReadyForNext and task.EntryLevel are the real implementations, wired in cmd/d2bot).
+// (task.NextDifficulty, task.EntryLevel is the real implementations, wired in cmd/d2bot).
 type Chain struct {
 	Next  func(cur string, baalDone bool) string // "" when there is nothing after cur
 	Ready func(next string, clvl int) (bool, string)

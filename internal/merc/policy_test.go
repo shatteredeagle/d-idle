@@ -6,7 +6,7 @@ import "testing"
 func ctx() Ctx {
 	k := DefaultKnobs()
 	k.ReviveKitPct = 0 // the shared fixture pins the rule without the kit floor; kitfloor_test.go covers the floor
-	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HaveTP: true, HavePotions: true, Knobs: k, FirstLutVisit: true}
+	return Ctx{Gold: 3000, Kit: 300, Level: 12, Act: 2, PlayerClass: "Sorceress", HavePotions: true, Knobs: k, FirstLutVisit: true}
 }
 
 func TestFormulas(t *testing.T) {
@@ -54,21 +54,18 @@ func TestAuraPrefs(t *testing.T) {
 	for _, c := range []struct {
 		class string
 		d     Difficulty
-		bow   bool
 		want  string
 	}{
-		{"Sorceress", Normal, false, "Defiance,Prayer"},
-		{"Necromancer", Hell, false, "Defiance,Prayer"},
-		{"Paladin", Normal, false, "Defiance,Prayer"},
-		{"Amazon", Normal, false, "Defiance,Prayer"},
-		{"Amazon", Normal, true, "Defiance,Prayer,Blessed Aim"},
-		{"Barbarian", Nightmare, true, "Might,Defiance,Prayer"},
-		{"Druid", Nightmare, false, "Holy Freeze,Defiance,Prayer"},
-		{"Amazon", Nightmare, true, "Might,Defiance,Prayer,Blessed Aim"},
-		{"Assassin", Hell, false, "Defiance,Prayer"},
+		{"Sorceress", Normal, "Defiance,Prayer"},
+		{"Necromancer", Hell, "Defiance,Prayer"},
+		{"Paladin", Normal, "Defiance,Prayer"},
+		{"Amazon", Normal, "Defiance,Prayer"},
+		{"Barbarian", Nightmare, "Might,Defiance,Prayer"},
+		{"Druid", Nightmare, "Holy Freeze,Defiance,Prayer"},
+		{"Assassin", Hell, "Defiance,Prayer"},
 	} {
 		got := ""
-		for i, a := range AuraPrefs(c.class, c.d, c.bow) {
+		for i, a := range AuraPrefs(c.class, c.d) {
 			if i > 0 {
 				got += ","
 			}
@@ -108,7 +105,6 @@ func TestShouldHire(t *testing.T) {
 		{"desert might nightmare barb", HireOffer{Class: ClassDesert, Aura: "Might", Price: 100}, none, mut(func(c *Ctx) { c.PlayerClass = "Barbarian"; c.Difficulty = Nightmare }), true, ReasonOK},
 		{"desert might nightmare caster ok? no", HireOffer{Class: ClassDesert, Aura: "Might", Price: 100}, none, mut(func(c *Ctx) { c.Difficulty = Nightmare }), false, ReasonAura},
 		{"blessed aim sorc", HireOffer{Class: ClassDesert, Aura: "Blessed Aim", Price: 100}, none, ctx(), false, ReasonAura},
-		{"blessed aim bow amazon", HireOffer{Class: ClassDesert, Aura: "Blessed Aim", Price: 100}, none, mut(func(c *Ctx) { c.PlayerClass = "Amazon"; c.BowOrJavelin = true }), true, ReasonOK},
 		{"kit eats gold", desert, none, mut(func(c *Ctx) { c.Gold = 899; c.Kit = 300 }), false, ReasonGold},
 		{"zero price", HireOffer{Class: ClassDesert, Aura: "Defiance"}, none, ctx(), false, ReasonGold},
 		{"iron wolf", HireOffer{Class: ClassIronWolf, Aura: "Defiance", Price: 10}, none, ctx(), false, ReasonClass},
@@ -187,10 +183,9 @@ func TestShouldRevive(t *testing.T) {
 		{"quote overrides formula", dead, mut(func(c *Ctx) { c.Gold = 799 }), 800, false, ReasonGold, 800},
 		{"cap", dead, mut(func(c *Ctx) { c.RevivesLastHour = 12 }), 0, false, ReasonCap, 750}, // merc.reviveMaxPerHour default 12 (was 2)
 		{"one more allowed", dead, mut(func(c *Ctx) { c.RevivesLastHour = 1 }), 0, true, ReasonOK, 750},
-		{"no tp: still revives", dead, mut(func(c *Ctx) { c.HaveTP = false }), 0, true, ReasonOK, 750},
 		{"no potions: still revives", dead, mut(func(c *Ctx) { c.HavePotions = false }), 0, true, ReasonOK, 750},
-		{"no kit, gold below price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HaveTP, c.HavePotions, c.Level, c.Gold = false, false, 14, 799 }), 0, false, ReasonGold, 750},
-		{"no kit, gold at price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HaveTP, c.HavePotions, c.Level, c.Gold = false, false, 14, 800 }), 0, true, ReasonOK, 750},
+		{"no kit, gold below price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HavePotions, c.Level, c.Gold = false, 14, 799 }), 0, false, ReasonGold, 750},
+		{"no kit, gold at price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HavePotions, c.Level, c.Gold = false, 14, 800 }), 0, true, ReasonOK, 750},
 		{"3 deaths still normal", dead, mut(func(c *Ctx) { c.DeathsLastHour = 3; c.Gold = 1200 }), 0, true, ReasonOK, 750},
 		{"13 deaths need the stop bar", dead, mut(func(c *Ctx) { c.DeathsLastHour = 13; c.Knobs.StopGoldMult = 5; c.Gold = 3749 }), 0, false, ReasonStopped, 750}, // stop deaths default 12 (was 3), mult 1 (was 5): restored here
 		{"13 deaths stop bar ok", dead, mut(func(c *Ctx) { c.DeathsLastHour = 13; c.Knobs.StopGoldMult = 5; c.Gold = 3750 }), 0, true, ReasonOK, 750},
@@ -205,35 +200,6 @@ func TestShouldRevive(t *testing.T) {
 		d, cost := ShouldRevive(c.s, c.c, c.price)
 		if d.Do != c.do || d.Reason != c.why || cost != c.cost {
 			t.Errorf("%s: %+v cost %d", c.name, d, cost)
-		}
-	}
-}
-
-func TestMercDied(t *testing.T) {
-	for _, c := range []struct{ was, now, town, leave bool }{
-		{true, false, false, true}, {true, false, true, false}, {false, false, false, false}, {true, true, false, false}, {false, true, false, false},
-	} {
-		if d := MercDied(c.was, c.now, c.town); d.LeaveArea != c.leave || d.Do != c.leave {
-			t.Errorf("%+v: %+v", c, d)
-		}
-	}
-}
-
-func TestMercAliveGate(t *testing.T) {
-	dead := MercState{Known: true, Owned: true}
-	alive := MercState{Known: true, Owned: true, Alive: true}
-	for _, c := range []struct {
-		name  string
-		s     MercState
-		gold  int
-		floor int
-		want  int
-	}{
-		{"dead poor", dead, 999, 15, 17}, {"dead exactly 1000", dead, 1000, 15, 15}, {"dead rich", dead, 5000, 15, 15},
-		{"alive poor", alive, 0, 15, 15}, {"unknown", MercState{}, 0, 15, 15}, {"none owned", MercState{Known: true}, 0, 15, 15},
-	} {
-		if got := MercAliveGate(c.floor, c.s, c.gold); got != c.want {
-			t.Errorf("%s: %d want %d", c.name, got, c.want)
 		}
 	}
 }

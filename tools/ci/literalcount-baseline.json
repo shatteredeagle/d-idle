@@ -1,7 +1,7 @@
 {
  "total": {
-  "class": 84,
-  "skill": 100
+  "class": 83,
+  "skill": 96
  },
  "files": {
   "internal/bot/actgate.go": {
@@ -80,13 +80,9 @@
    "class": 1,
    "skill": 0
   },
-  "internal/merc/auraplan.go": {
-   "class": 0,
-   "skill": 3
-  },
   "internal/merc/policy.go": {
-   "class": 8,
-   "skill": 5
+   "class": 7,
+   "skill": 4
   },
   "internal/power/archetype.go": {
    "class": 0,

@@ -29,9 +29,6 @@ var questFacts = []QuestFact{
 	{ID: "scroll_of_resistance", Word: 37, Act: 5, Status: "S"},
 }
 
-// QuestFacts returns a copy of the quest reward table.
-func QuestFacts() []QuestFact { return append([]QuestFact(nil), questFacts...) }
-
 func questFact(id string) (QuestFact, bool) {
 	for _, q := range questFacts {
 		if q.ID == id {

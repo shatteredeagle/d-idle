@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"testing"
 
-	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/task"
 )
@@ -73,14 +72,8 @@ func TestNextDifficulty(t *testing.T) {
 			t.Errorf("%+v got %q", c, got)
 		}
 	}
-	if ok, _ := task.ReadyForNext("nightmare", 35, nil); ok {
-		t.Error("nightmare at 35")
-	}
-	if ok, _ := task.ReadyForNext("nightmare", 40, nil); !ok {
-		t.Error("nightmare at 40")
-	}
-	if ok, _ := task.ReadyForNext("hell", 70, nil); ok {
-		t.Error("hell at 70")
+	if task.EntryLevel("nightmare") != 36 || task.EntryLevel("hell") <= 66-1 || task.EntryLevel("normal") != 0 {
+		t.Errorf("entry floors: nightmare %d hell %d", task.EntryLevel("nightmare"), task.EntryLevel("hell"))
 	}
 }
 
@@ -112,20 +105,5 @@ func TestFloorsCoveredByProgression(t *testing.T) {
 				t.Errorf("%s %s floor %d above the progression top %d", diff, e.Quest, e.MinLevel, top)
 			}
 		}
-	}
-}
-
-func TestReadyForNextResistGate(t *testing.T) {
-	good := d2.Resists{Fire: 60, Cold: 60, Lightning: 60, Poison: 50}
-	if ok, why := task.ReadyForNext("nightmare", 40, &good); !ok {
-		t.Errorf("capped resists refused: %s", why)
-	}
-	low := good
-	low.Cold = 40 // 40-40 = 0 after the Nightmare penalty
-	if ok, why := task.ReadyForNext("nightmare", 40, &low); ok || why == "" {
-		t.Errorf("low cold passed: %v %q", ok, why)
-	}
-	if ok, _ := task.ReadyForNext("hell", 80, &good); ok { // 60-100 < 25
-		t.Error("hell passed with 60 resists")
 	}
 }

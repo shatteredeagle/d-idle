@@ -396,12 +396,13 @@ func (g *bossGame) noteTown(cause string) {
 
 // BossSurvival tells the fighter a boss run with its staging portal is live and hands it the encounter row's chicken line
 // (boss.FightTuner, review G1): the survival ladder stays on and reads it; the shared combat.chickenPct knob is not written.
-func (a bossActs) BossSurvival(chickenPct int) func() {
+func (a bossActs) BossSurvival(chickenPct, finishBossPct int) func() {
 	if a.g.f == nil {
 		return func() {}
 	}
 	a.g.f.SetStaged(chickenPct)
-	return func() { a.g.f.SetStaged(0) }
+	a.g.f.SetStagedFinish(finishBossPct)
+	return func() { a.g.f.SetStaged(0); a.g.f.SetStagedFinish(0) }
 }
 
 // YieldBelow implements boss.RetreatYielder: the fighter ends a staged slice as soon as the row's retreat line is crossed.

@@ -1,6 +1,6 @@
 # OOG: menus, start, leave, crash restart (agent OOG)
 
-Code: `internal/launch/oog.go` (Flow: Start, LeaveGame, CreateCharacter), `oog_table.go` (coordinates), `oog_keeper.go` + `oog_wire.go` (restart after crash). Live tools: `cmd/oog` (explorer/driver, run with `tools/live.sh oog oog 'cmd' 'cmd' ...`), `tools/game.sh status|start|stop`.
+Code: `internal/launch/oog.go` (Flow: Start, LeaveGame, CreateCharacter), `oog_table.go` (coordinates), `oog_keeper.go` (restart after crash). Live tools: `cmd/oog` (explorer/driver, run with `tools/live.sh oog oog 'cmd' 'cmd' ...`), `tools/game.sh status|start|stop`.
 All values below VERIFIED LIVE on the worker host 2026-10-28 (1.14d, GE-Proton11-11, 800x600 windowed) unless marked UNVERIFIED.
 
 ## Key facts

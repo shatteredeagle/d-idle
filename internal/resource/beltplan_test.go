@@ -98,6 +98,7 @@ func TestPlanBuysKeepsKit(t *testing.T) {
 
 func TestTripBudget(t *testing.T) {
 	tn := DefaultTuning()
+	tn.ChickenPct, tn.ChickenHell = 25, 30 // the lines these cases were written at; the global default is 10 since card chickenpct
 	tn.RetreatBelt = 1
 	in := soaky()
 	in.Life, in.Belt.HP = 42, 1

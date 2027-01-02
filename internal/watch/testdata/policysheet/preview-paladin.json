@@ -13,8 +13,8 @@
   "lines": [
    {
     "key": "leave",
-    "text": "The hero would have retreated at 35% instead of 25%: 2 of the 10 fights dipped into that band and would have ended in a retreat.",
-    "delta": 2,
+    "text": "The hero would have retreated at 35% instead of 10%: 4 of the 10 fights dipped into that band and would have ended in a retreat.",
+    "delta": 4,
     "based": 10,
     "basis": "based on 10 fights in the last 17 minutes",
     "confidence": "medium",

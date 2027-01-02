@@ -125,14 +125,15 @@ type SafetyInput struct {
 	RejuvReady bool
 	CastGuard  resource.CastGuard // portal exposure test (resource/castguard.go); the zero value is the old count rule
 	Arrival    bool               // a crowd stood at the arrival in an area with an arrival row (arrival.go): leave at once
+	BossFinish bool               // a staged run sees the boss under the row's noRetreatBossPct with the hero above the row line: no portal-early trip
 	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
 	Softcore   bool               // softcore reflex (card earnedreflex): potion, then portal, then accept the fight; leaving the game only with neither. False keeps the hardcore rule (leave at the chicken line)
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
 	// Time-left rule (card leavetime, combat.leaveTime; leaveTimeDecide). NeedSec 0 = off.
-	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
-	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
-	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
-	Tune            env.CombatTuning
+	LeaveNeedSec    float64          // the portal trip time plus margin of the profile
+	LeaveLossPerSec float64          // life lost per second over the recent trail, 0 when life is not falling
+	Hostile         bool             // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
+	Tune            env.CombatTuning `json:"-"` // not in the decision line input (constant per run, logged as tune=<hash>)
 }
 
 // castBlocked reports whether a town portal cast is too exposed now, with the reason.
@@ -159,7 +160,6 @@ func pct(v, max int) int {
 //	                     character that low; out of a fight a potion is fine)
 //	life <  rejuv%:      rejuvenation
 //	life <  drink%:      healing potion; with no potion at all open a town portal
-//	mana <  mana%:       mana potion
 //	hurt, out of a fight and few healing potions left: town portal (free healing, restock)
 func Decide(in SafetyInput) SafetyAction {
 	return leaveFall(in, meleeCastGuard(in, decideBase(in)))
@@ -401,7 +401,7 @@ func decideBase(in SafetyInput) SafetyAction {
 		}
 	}
 	t := in.Tune
-	lp, mp := pct(in.Life, in.Max), pct(in.Mana, in.MMax)
+	lp := pct(in.Life, in.Max)
 	chicken := t.ChickenPct
 	if in.Diff == d2.Hell {
 		chicken = t.ChickenHellPct
@@ -424,7 +424,7 @@ func decideBase(in SafetyInput) SafetyAction {
 	// 15 to 30 life per s, so with a scroll a fight opens the portal below this line, above the chicken line. An
 	// exposed cast (castBlocked) is not chosen here: the guard would turn it into
 	// leaving the game above the chicken line when no potion is ready, so the old lines below decide instead.
-	if t.PortalEarlyPct > 0 && in.InFight && in.HasPortal && lp < t.PortalEarlyPct {
+	if t.PortalEarlyPct > 0 && in.InFight && !in.BossFinish && in.HasPortal && lp < t.PortalEarlyPct {
 		if blocked, _ := in.castBlocked(); !blocked {
 			return TownPortal
 		}
@@ -454,9 +454,6 @@ func decideBase(in SafetyInput) SafetyAction {
 		case !heal && !rejuv && in.HasPortal:
 			return TownPortal
 		}
-	}
-	if in.MMax > 0 && mp < t.DrinkManaPct && in.Belt.Count(PotionMana) > 0 && in.ManaReady {
-		return DrinkMana
 	}
 	return SafetyNone
 }

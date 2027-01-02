@@ -1187,13 +1187,6 @@ func (f *Fun) mapLadder() *MapLadder {
 	return l
 }
 
-func short(s string, n int) string {
-	if len(s) > n {
-		return s[:n]
-	}
-	return s
-}
-
 // returnWaiting is ReturnConfig.Waiting: what the quest board holds for the player (a pending item choice, a failed
 // hand-in). QuestBoard is bound after NewFun, so it is read at request time; no board or no desk: nothing waits.
 func (f *Fun) returnWaiting() []WaitingItem {

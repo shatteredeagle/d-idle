@@ -8,7 +8,7 @@ S secondary (Kolbot, Arreat), U unverified.
 
 | layer | file | content |
 |---|---|---|
-| quest | `act2.go` | area ids (V), NPC classes (V), object classes, quest item codes (V), `Act2` handlers as step data, `Act2Order`, `Act2Proxy` (item proofs for the fetch legs), `Act2Merc` |
+| quest | `act2.go` | area ids (V), NPC classes (V), object classes, quest item codes (V), `Act2` handlers as step data, `Act2Order`, `Act2Proxy` (item proofs for the fetch legs) |
 | quest | `act2_env.go` | `Act2Env` = `Env` + `Cube` + `UseItem`, `PlaceItem`, `OpenChest`, `HasObject`, `HireMerc`; `Act2Runner` (`Run`, `RunAll`), `FindTomb` |
 | quest | `act2_cube.go` | the `Cube.Transmute(inputs)` contract, the panel UI steps, 3x4 grid maths (`PlanCubeLayout`) |
 | quest | `act2_menus.go` | dialog rows of Atma, Drognan, Fara, Elzix, Lysander, Geglash, Greiz (V), Warriv A2, Cain A2, Tyrael, Meshif A3 (appended to `Menus` in `init`) |
@@ -33,7 +33,7 @@ Tests: `go test -p 1 -count=1 ./internal/quest ./internal/boss ./internal/task` 
    `HasObject` (presets). Place the staff, then object 100 (V "Duriel's Lair") leads to area 73.
 6. **Arcane Sanctuary / Summoner** (optional): Drognan, Jerhyn, Palace Cellar 3 (54), portal object 298 (U), area 74 (V), kill The Summoner (class 250, V), journal object 357 (V exists as "Tome", S that it is the journal), red portal 60 to the Canyon (U).
 7. **Duriel** (class 211, V): kill in 73, Tyrael (class 251 "tyrael1", V) talk, town, Jerhyn, Meshif (210, V) "Sail East" to Kurast Docktown (75, V) = existing `Hops[1]`.
-8. **Mercenary** (`Act2Merc`, `merc_act2`): Greiz (198, V live) Talk / Hire / Cancel; Normal rows Prayer (Combat, Id 6), Defiance (Defensive, Id 7), Blessed Aim (Offensive, Id 8), V hireling.txt. Default Defiance.
+8. **Mercenary** (the `Act2Merc` handler was deleted by card dtdead-m4; the hire is the task node): Greiz (198, V live) Talk / Hire / Cancel; Normal rows Prayer (Combat, Id 6), Defiance (Defensive, Id 7), Blessed Aim (Offensive, Id 8), V hireling.txt. Default Defiance.
 
 ### Corrections to older docs (V from levels.txt)
 `docs/goals/execution.md` / `catalog.md` list Halls of the Dead 3 as 58 and Claw Viper 2 as 61 and Maggot Lair 3 as 64 "from memory". The table says
@@ -71,7 +71,7 @@ Throwaway character on a worker host instance, cheated to the state named, stand
 | D1 | Duriel: Normal stats from the table (life 3,995 = MonStats HP percent 4,757 at level 22 via `ScaledHP`, V run; 4,757 is the column, not life; cold resist 50) vs observed; `Teleport = 2` in the lair (clear-line hop allowed, docs/fixlair.md); where `ColdAura` should fire (radius 7, life < 55%) | the script walks (Teleport 2 allows a clear-line hop, docs/fixlair.md); the chill is visible | screenshot at melee range, life readings |
 | D2 | Tyrael (251) appears after the kill; talk row; word 14 | word 14 Done after Tyrael, word 15 after Jerhyn | dialog screenshot |
 | H1 | Jerhyn talk then Meshif "Sail East" row (existing hop) | `Player.Area == 75` | row index |
-| M1 | Greiz hire with `Act2Merc` (aura Defiance): `town.MercWant{Act: 2, Diff: Normal, Aura: "Defiance", Row: n}` | gold drops, merc unit appears | hire window screenshot |
+| M1 | Greiz hire (aura Defiance): `town.MercWant{Act: 2, Diff: Normal, Aura: "Defiance", Row: n}` | gold drops, merc unit appears | hire window screenshot |
 
 ## New bot capabilities needed (none implemented here)
 
