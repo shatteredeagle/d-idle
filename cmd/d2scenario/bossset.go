@@ -2,8 +2,10 @@ package main
 
 import (
 	"bufio"
+	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net"
 	"os"
 	"strings"
@@ -17,7 +19,7 @@ import (
 // Card bossset: the timed boss-life write of trigger.boss_life_pct. The d2d takes ONE control client, and on a field start
 // the bot holds it, so the runner cannot poll `monsters` from the side (V docs: run.go runField). The bot therefore talks to a
 // relay (this file) on a second socket; the relay forwards every command and reply unchanged, reads the replies of the bot's
-// own `monsters` commands, and at the first one that shows the named boss engaged (under 90 percent life) it sends, between two of the
+// own `monsters` commands, and at the first one that shows the named boss while the bot's log says the staged boss run is in its pull-hold phase it sends, between two of the
 // bot's commands, ONE `debug mon set <id> frac <n>` (the boss's life to boss_life_pct) and, when hero_life_pct is set, one
 // `debug hit <n>` (the hero to that life percent). Both are SETUP-class writes of a generated proof: ledgered with the reason
 // below, once per run, never by the bot (the bot's command journal, and so `writes after start`, does not see them).
@@ -49,29 +51,31 @@ type exchangeFn func(line string) (lines []string, rest string, err error)
 type bossSet struct {
 	plan   bossSetPlan
 	ledger func(verb, reply string)
+	gate   func() bool // nil: always open; the relay's gate is the bot log's `boss phase` line
 	done   bool
 	seen   int
 	last   string
 	Log    []string
 }
 
-// engagedBelowPct: the boss counts as engaged once its life is under this percent of the maximum. V live (card bossset, first
-// run): Andariel is listed `unique` (not superunique) and already at 1004/1024 in mode NU or SC at the first read, before the pull,
-// so her mode and a hurt boss alone do not say the pull fight has begun; a boss a tenth down does.
-const engagedBelowPct = 90
+// stagePhase is the boss runner's phase (internal/boss/run.go r.phase, logged as `boss phase ... phase=<name>`) the write waits
+// for: pull-hold runs with the staging portal open and the fighter staged (clearOuterStaged, pullHold and the attack all call
+// r.tune()). V live (card bossset, runs 3 and 4): a write keyed on the boss's life alone fired in a town-return walk, before any
+// boss run, with the fighter not staged, and the hero died; Andariel is listed `unique` at 1004/1024 already at the first read.
+const stagePhase = "pull-hold"
 
-// engaged reports the boss is worth the write: named, a unique or superunique, alive, and engaged by the hero.
+// engaged reports the boss is worth the write: named, a unique or superunique, alive. Whether the staged fight is live is the gate.
 func (b *bossSet) engaged(m d2dctl.Monster) bool {
 	if (m.Boss != "unique" && m.Boss != "superunique") || m.Dead() || !strings.Contains(strings.ToLower(m.Name), strings.ToLower(b.plan.Boss)) {
 		return false
 	}
-	return m.HP.Max > 0 && m.HP.Cur*100 < m.HP.Max*engagedBelowPct
+	return m.HP.Max > 0
 }
 
 // after is called with the payload lines of one `monsters` reply the bot received. It sends the writes through do when the
 // trigger holds and reports whether it fired. A failed write is logged and the trigger stays spent (one attempt per run).
 func (b *bossSet) after(monsters []string, do exchangeFn) bool {
-	if b.done {
+	if b.done || (b.gate != nil && !b.gate()) {
 		return false
 	}
 	for _, l := range monsters {
@@ -137,14 +141,14 @@ type bossRelay struct {
 }
 
 // startBossRelay listens on listen and relays to upstream; the returned relay's Stop ends it and returns the write log.
-func startBossRelay(plan bossSetPlan, upstream, listen, ledger string) (*bossRelay, error) {
+func startBossRelay(plan bossSetPlan, upstream, listen, ledger, botLog string) (*bossRelay, error) {
 	_ = os.Remove(listen)
 	ln, err := net.Listen("unix", listen)
 	if err != nil {
 		return nil, err
 	}
 	r := &bossRelay{Listen: listen, Upstream: upstream, ln: ln, done: make(chan struct{})}
-	r.set = &bossSet{plan: plan, ledger: func(verb, reply string) { appendLedger(ledger, verb, reply) }}
+	r.set = &bossSet{plan: plan, gate: (&logWatch{path: botLog}).phaseSeen, ledger: func(verb, reply string) { appendLedger(ledger, verb, reply) }}
 	r.wg.Add(1)
 	go r.accept()
 	return r, nil
@@ -274,4 +278,35 @@ func relayExchange(up net.Conn, urd *bufio.Reader, line string) (string, error) 
 			return sb.String(), nil
 		}
 	}
+}
+
+// logWatch reads the bot's log file as it grows and remembers that the staged boss run reached stagePhase.
+type logWatch struct {
+	path string
+	off  int64
+	seen bool
+}
+
+func (w *logWatch) phaseSeen() bool {
+	if w.seen {
+		return true
+	}
+	f, err := os.Open(w.path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	if _, err := f.Seek(w.off, 0); err != nil {
+		return false
+	}
+	b, _ := io.ReadAll(f)
+	if i := bytes.LastIndexByte(b, '\n'); i >= 0 { // whole lines only
+		w.off += int64(i + 1)
+		for _, l := range bytes.Split(b[:i], []byte("\n")) {
+			if bytes.Contains(l, []byte(`"msg":"boss phase"`)) && bytes.Contains(l, []byte(`"phase":"`+stagePhase+`"`)) {
+				w.seen = true
+			}
+		}
+	}
+	return w.seen
 }

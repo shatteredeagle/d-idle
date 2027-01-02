@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"net"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -49,13 +50,19 @@ func TestFracFor(t *testing.T) {
 
 func TestBossSetWaitsForAnEngagedBossThenFiresOnce(t *testing.T) {
 	b, s := newSet(10, 25)
+	open := false
+	b.gate = func() bool { return open }
 	if b.after([]string{fallen, andyIdle}, s.do) || len(s.sent) != 0 {
-		t.Fatalf("a boss under 10 percent down must not trigger: %v", s.sent)
+		t.Fatalf("a closed gate (no staged pull-hold yet) must not trigger: %v", s.sent)
 	}
-	if !b.after([]string{fallen, andyWake}, s.do) {
-		t.Fatal("an engaged boss must trigger")
+	open = true
+	if b.after([]string{fallen}, s.do) || len(s.sent) != 0 {
+		t.Fatalf("no boss listed, no write: %v", s.sent)
 	}
-	want := []string{"debug mon set 81 frac 230", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
+	if !b.after([]string{fallen, andyIdle}, s.do) {
+		t.Fatal("a listed boss with the gate open must trigger")
+	}
+	want := []string{"debug mon set 4 frac 230", "state", "debug hit 150"} // 200 life to 25 percent = 50: a hit of 150
 	if strings.Join(s.sent, "|") != strings.Join(want, "|") {
 		t.Fatalf("sent %v, want %v", s.sent, want)
 	}
@@ -123,7 +130,11 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 		}
 	}()
 	led := filepath.Join(dir, "ledger.jsonl")
-	r, err := startBossRelay(bossSetPlan{Boss: "andariel", BossLifePct: 10, HeroLifePct: 30}, up, filepath.Join(dir, "relay.sock"), led)
+	botLog := filepath.Join(dir, "bot.log")
+	if err := os.WriteFile(botLog, []byte(`{"msg":"boss phase","boss":"Andariel","phase":"hold-ring"}`+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	r, err := startBossRelay(bossSetPlan{Boss: "andariel", BossLifePct: 10, HeroLifePct: 30}, up, filepath.Join(dir, "relay.sock"), led, botLog)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -132,6 +143,12 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 		t.Fatal(err)
 	}
 	crd := bufio.NewReader(c)
+	c.Write([]byte("monsters\n")) // the log shows hold-ring only: no write yet
+	crd.ReadString('\n')
+	crd.ReadString('\n')
+	f, _ := os.OpenFile(botLog, os.O_APPEND|os.O_WRONLY, 0o644)
+	f.WriteString(`{"msg":"boss phase","boss":"Andariel","phase":"pull-hold"}` + "\n")
+	f.Close()
 	c.Write([]byte("monsters\n"))
 	first, _ := crd.ReadString('\n')
 	second, _ := crd.ReadString('\n')
@@ -144,7 +161,7 @@ func TestBossRelayInjectsAfterTheMonstersReply(t *testing.T) {
 	}
 	c.Close()
 	log := r.Stop()
-	want := []string{"monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
+	want := []string{"monsters", "monsters", "debug mon set 81 frac 230", "state", "debug hit 70", "ping"}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("the game saw %v, want %v", got, want)
 	}

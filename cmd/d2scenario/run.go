@@ -1229,7 +1229,7 @@ func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scen
 	var relay *bossRelay
 	if plan := planOf(s.Trigger); plan != nil { // card bossset: the timed boss-life write rides the bot's own socket
 		var err error
-		if relay, err = startBossRelay(*plan, sock, filepath.Join(filepath.Dir(sock), "bossset-"+inst+".sock"), ledger); err != nil {
+		if relay, err = startBossRelay(*plan, sock, filepath.Join(filepath.Dir(sock), "bossset-"+inst+".sock"), ledger, trace); err != nil {
 			_ = prep.Stop()
 			return withVerdict(res, blocked("boss-life relay: %v", err))
 		}
