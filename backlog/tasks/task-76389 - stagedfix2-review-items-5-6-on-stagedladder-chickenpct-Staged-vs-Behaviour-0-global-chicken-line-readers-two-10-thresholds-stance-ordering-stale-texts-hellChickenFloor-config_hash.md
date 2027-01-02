@@ -33,6 +33,26 @@ owns:
   - "GLOSSARY.md"
   - "docs/stagedfix2.md"
   - "release/gates.json"
+  - "internal/combat/bandhealth.json"
+  - "internal/combat/sim_test.go"
+  - "internal/resource/hell.go"
+  - "internal/resource/hell_test.go"
+  - "internal/resource/policy_test.go"
+  - "internal/resource/beltplan_test.go"
+  - "internal/decide/parity_oracle_test.go"
+  - "docs/chickenpct.md"
+  - "backlog/tasks/task-76300 - chickenpct-chicken-threshold-follows-SoloLeveling-owner-Q15-as-class-profile-data.md"
+  - "docs/knobs.md"
+  - "internal/combat/chickenpct_test.go"
+  - "internal/combat/bandhealth_test.go"
+  - "internal/combat/castguard_test.go"
+  - "internal/combat/crowd_test.go"
+  - "internal/combat/packdrink_test.go"
+  - "internal/combat/pure_test.go"
+  - "internal/combat/safety_test.go"
+  - "internal/combat/softleave_test.go"
+result: "Carries agent/chickenpct (TASK-76300). D2-2 Staged() now honors boss.behaviour (one stagedTune helper applies the row line and the hardcore max); D2-3 CastExposed reads stagedTune, fight.go and hard.go no longer read the chicken line; D6-4 the two thresholds are fixed values again (35 reaction sleep, 40 Hell antidote), pinned by TestPinnedLifeThresholds; D6-3 stance ordering DOCUMENTED not retuned (docs/stagedfix2.md), stale texts fixed (policy Balanced says, bandhealth note; GLOSSARY already current); resource.HellTuning Hell floor 25 removed so one Hell line exists; chickenpct left resource/decide/combat tests red, fixed by pinning 25/30 in test tunings (resource TestAbortFight/TestTripBudget, decide parity oracle) and life 60 in TestDeadIsReported. Counts: knobs 0/0 (chickenPct/chickenHellPct defaults 25/30 to 10 came with chickenpct), decision paths -1 (Hell floor), override rows unchanged, fixed constants +2. config_hash 65ee39f6e4e7 to 597b54dc936f. Offline, merged not verified live; whole-repo tests not run here."
+evidence: "go test -count=1 -short ./internal/combat ./internal/resource ./internal/decide ./internal/boss ./internal/env; go run ./cmd/effcfg --app --check"
 exclusive: []
 contracts: []
 ---
@@ -45,7 +65,7 @@ Review ~/.cache/tick/review-stagedladder-2027-01-03.md items 5-6. chickenpct TAS
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 D2-2 Staged() true while Behaviour 0 ignores the row line: make Staged() honor it or document; D2-3 fight.go:308, castguard.go:175, hard.go:101 still read the global chicken line: route through the staged tune or document
-- [ ] #2 D6-4 the two +10 thresholds (reaction-sleep 35 to 20, Hell antidote 40 to 20) moved by chickenpct: pin with a test or a fixed value, no new knob
-- [ ] #3 chickenpct D6-3: stance ordering in policy_chores.json retuned relative to the new default 10 or the layering documented; stale texts fixed (policy says, GLOSSARY.md:245, bandhealth.json 25/30); hell.go hellChickenFloor 25 vs safety.go 10 reconciled; config_hash bumped last (effcfg --app --check)
+- [x] #1 D2-2 Staged() true while Behaviour 0 ignores the row line: make Staged() honor it or document; D2-3 fight.go:308, castguard.go:175, hard.go:101 still read the global chicken line: route through the staged tune or document
+- [x] #2 D6-4 the two +10 thresholds (reaction-sleep 35 to 20, Hell antidote 40 to 20) moved by chickenpct: pin with a test or a fixed value, no new knob
+- [x] #3 chickenpct D6-3: stance ordering in policy_chores.json retuned relative to the new default 10 or the layering documented; stale texts fixed (policy says, GLOSSARY.md:245, bandhealth.json 25/30); hell.go hellChickenFloor 25 vs safety.go 10 reconciled; config_hash bumped last (effcfg --app --check)
 <!-- AC:END -->

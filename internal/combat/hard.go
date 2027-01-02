@@ -98,7 +98,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 		return nil
 	}
 	hc := f.hellCtx(snap, hs)
-	if resource.AntidoteNeeded(p.Difficulty, hc) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
+	if resource.AntidoteNeeded(p.Difficulty, hc) && pct(p.Life, p.MaxLife) > antidoteAbovePct {
 		if f.antidoteReady() {
 			if err := f.Antidote(ctx); err == nil {
 				return errHardActed

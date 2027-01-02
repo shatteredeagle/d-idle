@@ -224,6 +224,13 @@ func (f *Fighter) Hotkeys() map[int]string {
 }
 
 // tune is the combat knobs with the selected profile's drink rule on top (drinkrule.go).
+// Fixed life lines that used to be the chicken line plus 10 (35 and 40 with the old defaults 25 and 30). Card chickenpct moved the
+// chicken defaults to 10 and with them these two to 20 by accident (review D6-4); they are pinned here, not knobs (stagedfix2).
+const (
+	reactionSleepAbovePct = 35 // above this life percent a survival action waits the reaction time (fight.go)
+	antidoteAbovePct      = 40 // above this life percent a Hell antidote is drunk before the fight goes on (hard.go)
+)
+
 func (f *Fighter) tune() env.CombatTuning { return f.drinkRule.Load().apply(f.e.Tune.Combat) }
 func (f *Fighter) now() time.Time         { return f.e.Clock.Now() }
 func (f *Fighter) log() *slog.Logger {
@@ -362,15 +369,11 @@ func (f *Fighter) safety(emitter string, snap *d2.Snapshot) SafetyAction {
 	}
 	in.Softcore = !f.hardcore.Load()
 	in.Walking = f.walking.Load()
-	if line := int(f.stagedLine.Load()); line > 0 && f.e.Tune.Boss.Behaviour != 0 {
-		// a live boss run: the same ladder, with the encounter row's leave line in place of the field line (no write to the shared knob)
+	if f.Staged() {
+		// a live boss run: the same ladder, with the encounter row's leave line (stagedTune) in place of the field line
 		in.Staged = true
-		if !f.hardcore.Load() {
-			in.Tune.ChickenPct, in.Tune.ChickenHellPct = line, line // the row line replaces the field line, Hell included (owner, review question 6)
-		} else {
-			// hardcore is unbuilt and its rows carry no modes.hardcore line: the hero keeps the higher of the row and its mode line
-			in.Tune.ChickenPct, in.Tune.ChickenHellPct = max(in.Tune.ChickenPct, line), max(in.Tune.ChickenHellPct, line)
-		}
+		in.Tune = f.stagedTune(in.Tune)
+		line := int(f.stagedLine.Load())
 		if fin := int(f.stagedFinish.Load()); fin > 0 && pct(p.Life, p.MaxLife) >= line {
 			for _, h := range hs {
 				if h.Boss && h.LifePct < fin {
@@ -606,7 +609,22 @@ func (f *Fighter) killPath() string {
 func (f *Fighter) SetMercWatch(on bool) {}
 
 // Staged reports SetStaged.
-func (f *Fighter) Staged() bool { return f.stagedLine.Load() > 0 }
+func (f *Fighter) Staged() bool { return f.stagedLine.Load() > 0 && f.e.Tune.Boss.Behaviour != 0 }
+
+// stagedTune is t with the live boss run's chicken line (SetStaged): the row line replaces the field line, Hell included (owner,
+// review question 6), and hardcore keeps the higher of the row and its mode line. t unchanged when no boss run is live.
+func (f *Fighter) stagedTune(t env.CombatTuning) env.CombatTuning {
+	line := int(f.stagedLine.Load())
+	if line <= 0 || f.e.Tune.Boss.Behaviour == 0 {
+		return t
+	}
+	if f.hardcore.Load() {
+		t.ChickenPct, t.ChickenHellPct = max(t.ChickenPct, line), max(t.ChickenHellPct, line)
+	} else {
+		t.ChickenPct, t.ChickenHellPct = line, line
+	}
+	return t
+}
 
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
