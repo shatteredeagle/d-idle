@@ -148,7 +148,7 @@ func (r *Runner) gearStep(ctx context.Context, snap *d2.Snapshot, c control) boo
 			r.e.Log.Info("gear shop", "budget", budget, "bought", rep.Bought, "spent", rep.Spent, "err", err)
 		}
 		rep, err := r.d.Gear.Equip(ctx)
-		r.e.Log.Info("gear equip", "swaps", rep.Swaps, "err", err)
+		r.e.Log.Info("gear equip", append([]any{"swaps", rep.Swaps, "err", err}, rep.Worn...)...)
 		return ctx.Err()
 	})
 	return true

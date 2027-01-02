@@ -201,6 +201,26 @@ func (r *runner) note(f string, args ...any) {
 	r.res.Notes = append(r.res.Notes, fmt.Sprintf(f, args...))
 }
 
+// StartLogger is the optional World extension that reads the hero's worn gear, skills and supplies for the
+// `boss start gear` line (card gearlogwire). Nil fields log nothing. Logging only.
+type StartLogger interface {
+	StartFields(ctx context.Context) []any
+}
+
+// logStart writes `boss start gear boss=<name> ...` once per run, before the first phase.
+func (r *runner) logStart(ctx context.Context) {
+	if r.o.Log == nil {
+		return
+	}
+	sl, ok := r.w.(StartLogger)
+	if !ok {
+		return
+	}
+	if kv := sl.StartFields(ctx); len(kv) > 0 {
+		r.o.Log("boss start gear", append([]any{"boss", r.s.Name}, kv...)...)
+	}
+}
+
 func (r *runner) run(ctx context.Context) error {
 	v, err := r.w.View(ctx)
 	if err != nil {
@@ -209,6 +229,7 @@ func (r *runner) run(ctx context.Context) error {
 	if v.Dead {
 		return ErrDead
 	}
+	r.logStart(ctx)
 	if f := r.floor(v.Difficulty); f > 0 && v.Level < f && !(r.o.FloorOff != nil && r.o.FloorOff()) {
 		return fmt.Errorf("%w: %s needs clvl %d, have %d", ErrTooWeak, r.s.Name, f, v.Level)
 	}
