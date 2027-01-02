@@ -1,7 +1,7 @@
 ---
 id: TASK-76340
 title: 'dtlog-merc: input logging at the merc seam'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:39:00Z'
@@ -34,6 +34,7 @@ result: "merged-ready, not verified live. The `merc: revive skipped` and `merc: 
 evidence: "go test -p 1 ./internal/merc (TestReviveAttrsRoundTrip: Barbarian+Sorceress, all 7 bars replay to the logged verdict and price; TestKnobsHashStable); go vet ./internal/merc ./cmd/d2bot; go test -short -run Merc ./cmd/d2bot; python3 -I tools/ci/decisionbudget.py --strict ok (K 552, D 2233, L 562 unchanged)"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 04:20'
 ---
 
 ## Description

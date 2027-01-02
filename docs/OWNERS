@@ -434,7 +434,6 @@ internal/combat/fighter.go  credit-runner  leavefall2
 internal/combat/fighter.go  credit-runner  slchicken10
 internal/combat/leavefalllog_test.go  credit-runner  leavefall2
 internal/combat/mercfield.go  credit-runner  dtdead-m4
-internal/combat/mercfield.go  credit-runner  dtlog-merc
 internal/combat/mercfield.go  credit-runner  dtown-merc
 internal/combat/portalverb.go  credit-runner  portalio
 internal/combat/reach_test.go  credit-runner  manatrip4
@@ -513,7 +512,6 @@ internal/lootrules/starter.json  credit-runner  amazonjunkbow
 internal/merc/  credit-runner  dtdead-m4
 internal/merc/  credit-runner  dtown-merc
 internal/merc/auraplan.go  credit-runner  palmercprayer
-internal/merc/logs.go  credit-runner  dtlog-merc
 internal/merc/policy_test.go  credit-runner  necromerc
 internal/merc/policy_test.go  credit-runner  palmercprayer
 internal/nav/  credit-runner  census2-bot
