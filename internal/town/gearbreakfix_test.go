@@ -24,8 +24,6 @@ func TestGearbreakShortPurseIsNotARefusal(t *testing.T) {
 				}
 			}
 		}
-		wear(0)
-		r.W.RepairBtn = town.RepairAll
 		visit := func() (ran bool) {
 			rep, err := r.T.Chores(context.Background(), town.ChorePlan{Repair: true})
 			if err != nil {
@@ -36,13 +34,9 @@ func TestGearbreakShortPurseIsNotARefusal(t *testing.T) {
 			}
 			return ran
 		}
-		g := r.W.Player.Gold
-		visit() // a confirmed repair: the price the smith took is learned
-		price := g - r.W.Player.Gold
-		if price < 20 {
-			t.Skipf("%v: the rig repairs for %d", cls, price)
-		}
-		wear(10) // less damage: the estimate is below the purse, the last price is above it
+		const price = 500 // the sim's smith is free: the last full repair is set by hand
+		r.T.SetRepairPaidForTest(price)
+		wear(10) // heavily damaged, but the estimate is far below the purse
 		r.W.RepairBtn = panel.Pt{}
 		r.W.Player.Gold = price - 1
 		attempts := 0

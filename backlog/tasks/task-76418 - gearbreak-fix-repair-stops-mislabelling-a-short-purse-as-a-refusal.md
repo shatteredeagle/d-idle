@@ -19,7 +19,7 @@ branch: agent/gearbreak-fix
 lane: next
 verify_by:
   - "unit-only"
-verified: U
+verified: offline
 owns:
   - "internal/town/chores.go"
   - "internal/town/basicsfix.go"
@@ -37,5 +37,5 @@ Changes 1-3 of docs/research/gearbreak.md (agent/gearbreak): mark unrepairable o
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a short-purse press changes no unrepairable entry; latch holds until the purse grew; a due repair holds shop spend
+- [x] #1 a short-purse press changes no unrepairable entry; latch holds until the purse grew; a due repair holds shop spend
 <!-- AC:END -->

@@ -15,3 +15,6 @@ func (t *Town) RepairHoldForTest(s *d2.Snapshot) int { return t.repairHold(s) }
 
 // UnrepairableForTest counts the worn items the smith is believed to refuse.
 func (t *Town) UnrepairableForTest() int { return len(t.unrepairable) }
+
+// SetRepairPaidForTest sets what the last confirmed Repair All took (the sim's smith is free).
+func (t *Town) SetRepairPaidForTest(n int) { t.repairFail.paid = n }
