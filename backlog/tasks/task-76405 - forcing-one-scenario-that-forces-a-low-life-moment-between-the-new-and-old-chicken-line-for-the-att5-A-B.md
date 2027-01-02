@@ -19,6 +19,8 @@ branch: agent/forcing
 lane: next
 epic: epic-decisiontree
 verified: U
+partial: true
+partial_reason: 'the BASE (RED) and NEW (GREEN) live runs belong to the lab lane; the row was validated offline only'
 result: 'scenario forcing.lowlife.chickenband (field start, 18 percent life, scroll and potions, two Fallen) forces the chicken band 10 to 25; NOT run live. The boss-finish half is not forcible: stagedfix is already in 3d07c92752 and no op sets boss life.'
 evidence: 'go run ./cmd/d2scenario validate; setup-golden -write'
 owns:
