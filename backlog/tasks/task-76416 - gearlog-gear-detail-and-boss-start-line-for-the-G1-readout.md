@@ -19,7 +19,9 @@ branch: agent/gearlog
 lane: next
 verify_by:
   - "unit-only"
-verified: U
+verified: offline
+result: 'merged, not verified live: found-gear line carries detail=<name q= affixes il dur sock dmg ac>; town.BossStartFields and BossStartKV formatter added, unwired (bot wires it). Knobs 0 before, 0 after.'
+evidence: 'go test -p 1 ./internal/town on the worker host (TestBossStartKVTwoBuilds, TestBossStartFieldsRig)'
 owns:
   - "internal/town/gearlog.go"
   - "internal/town/gearlog_test.go"
