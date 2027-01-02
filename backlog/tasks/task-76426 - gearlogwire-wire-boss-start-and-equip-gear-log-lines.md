@@ -1,7 +1,7 @@
 ---
 id: TASK-76426
 title: 'gearlogwire: wire boss-start and equip gear log lines'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-02T17:13:00Z'
@@ -37,6 +37,7 @@ result: 'merged, not verified live: new line `boss start gear boss=<name> <slots
 evidence: 'go test -p 1 ./internal/boss ./internal/leveler ./cmd/d2bot ./internal/bot (TestLogStartTwoBuilds, TestEquipReportsItemKV, TestBossGameStartFields)'
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 18:46'
 ---
 
 ## Description

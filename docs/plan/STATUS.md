@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d1ac332b5e 01-02 13:51 `Merge agent/gearlogwire: Merge branch 'main' into gearlogwire` (gearlogwire)
+- 0d396132a2 01-02 13:46 `Merge branch 'main' into gearlogwire` (-)
 - 7da6f039d1 01-02 13:30 `Merge agent/slotguard: Merge branch 'main' into slotguard` (slotguard)
 - 0c81cf5815 01-02 13:27 `Merge branch 'main' into slotguard` (-)
 - 728aff7c59 01-02 13:03 `Merge agent/antidotegate: Merge branch 'main' into antidotegate` (antidotegate)
@@ -483,6 +485,4 @@
 - bdddc5c310 01-02 12:42 `Merge branch 'main' into andarielloop` (-)
 - 0258ad2827 01-02 12:30 `Merge agent/potionstock-fix: Merge branch 'main' into potionstock-fix` (potionstock-fix)
 - 2422388199 01-02 12:27 `Merge branch 'main' into potionstock-fix` (-)
-- 4c69e5a169 01-02 12:15 `Merge agent/gearbreak-fix: Merge branch 'main' into gearbreak-fix` (gearbreak-fix)
-- eb011979cd 01-02 12:12 `Merge branch 'main' into gearbreak-fix` (-)
 <!-- statusgen:end -->
