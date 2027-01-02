@@ -65,6 +65,7 @@ type boardRT struct {
 	explain  map[string]questboard.Readiness // the full answers behind ready, when the margin query ran
 	gateSeen map[string]string               // quest id -> the gate items found short at the last log line (act gate stall made visible)
 	gateErr  string                          // the last act gate error logged
+	kitGate  map[string]bool                 // Andariel quest id -> the act gate is open but for the antidotes (actgate.go noteKitGate)
 	assessN  int                             // recomputes of the readiness words, so the act gate pass knows a fresh set
 	bossArea map[string]int                  // chunk key: the area of the chunk's own boss, from the margin query
 	// parkedBoss is the cached answer of parkedBossAreas, read at parkedAt.
