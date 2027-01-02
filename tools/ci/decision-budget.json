@@ -34,16 +34,6 @@
     "leaves": 727,
     "numeric": 680
    },
-   "combat_bandhealth": {
-    "boolean": 0,
-    "exclude": [],
-    "files": 1,
-    "globs": [
-     "internal/combat/bandhealth.json"
-    ],
-    "leaves": 2,
-    "numeric": 2
-   },
    "decide": {
     "boolean": 48,
     "exclude": [],
