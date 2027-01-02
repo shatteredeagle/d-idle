@@ -171,7 +171,6 @@ cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/ladder.go  credit-runner  autopayerwire
 cmd/d2bot/mercwire.go  credit-runner  dtdead-m4
-cmd/d2bot/mercwire.go  credit-runner  dtmove-mercwire
 cmd/d2bot/mercwire.go  credit-runner  dtown-merc
 cmd/d2bot/pointswire.go  credit-runner  barbpoints
 cmd/d2bot/sorcready_test.go  credit-runner  palsldefault

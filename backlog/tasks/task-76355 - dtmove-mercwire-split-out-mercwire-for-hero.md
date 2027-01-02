@@ -1,7 +1,7 @@
 ---
 id: TASK-76355
 title: 'dtmove-mercwire: split out mercwire for hero'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:48:00Z'
@@ -31,6 +31,7 @@ partial: true
 partial_reason: "commands-only pair on the barbdual row and dtgolden are the lab's; offline proof only"
 result: "Pure move: 25 merc decision functions and 4 const groups from cmd/d2bot/mercwire.go to the new cmd/d2bot/mercdecide.go (605 lines; mercwire.go 1135 to 546). New path for dtarchtags (hero tag): cmd/d2bot/mercdecide.go. Not verified live; pair and dtgolden pending (lab)."
 evidence: "purity check: no line removed from mercwire.go that is not in mercdecide.go, only package/import/header added; gofmt -l empty; go vet ./cmd/d2bot clean; go test -short -p 1 -count=1 -v ./cmd/d2bot 501 PASS before and after, 0 FAIL; decisionbudget --strict ok K 551 D 2231 L 562 before and after"
+updated_date: '2027-01-02 07:18'
 ---
 
 ## Description
