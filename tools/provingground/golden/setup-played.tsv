@@ -5,6 +5,7 @@ arena.andariel.sorceress-atk.l18-t10-merc	Sorceress	18	0	0	Fire Bolt	left	19	9ba
 arena.andariel.sorceress-atk.l18-t10-merc-hc	Sorceress	18	0	0	Fire Bolt	left	19	adf6db08cfdf
 assassin.soak-3h-kit	Assassin	14	0	0	Wake of Fire Sentry	right	17	3a2963ad14d0
 barbarian.soak-3h-kit	Barbarian	14	0	0	Bash	left	17	a83010d5a424
+boss.finish.andariel	Paladin	19	0	0	Zeal	left	22	12ef44105d27
 combat.army-holds	Necromancer	24	0	0	Corpse Explosion	right	27	d5bb73e00b87
 combat.army-holds.control	Necromancer	24	0	0	Corpse Explosion	right	27	00eed1f1d302
 combat.corpse-explodes	Necromancer	24	0	0	Corpse Explosion	right	28	20c81cf6ac69
