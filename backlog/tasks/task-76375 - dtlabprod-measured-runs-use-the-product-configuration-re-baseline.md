@@ -10,7 +10,6 @@ labels:
   - chore
   - lane-lab
 dependencies:
-  - TASK-76345
   - TASK-76360
 priority: medium
 ordinal: 69602000

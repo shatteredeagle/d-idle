@@ -48,16 +48,6 @@ func renumber(api *d2dctl.VaultFake, h *fakeHand, by int) {
 	h.body, h.names = body, names
 }
 
-func (d *drig) wornNorm(slot string) string {
-	u := d.h.wornIn(slot)
-	for _, c := range d.api.VaultFake.Carried {
-		if c.Rec.UnitID == u {
-			return c.Rec.Norm
-		}
-	}
-	return ""
-}
-
 // N2: the reply is lost, the look fails too (the order stays open), then a new game renumbers the units. The verdict must
 // come from the item bytes. Scenario A: nothing was swapped and the ids shifted. Scenario B: the swap ran and the new item
 // got the old item's number.

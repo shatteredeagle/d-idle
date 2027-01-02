@@ -289,20 +289,6 @@ func logSummary(path string) string {
 	return out.String()
 }
 
-// progressFromLog reads the bot log's minute lines and judges them; a missing log or none judged is an empty report.
-func progressFromLog(path string, lim ProgressLimits) ProgressReport {
-	if path == "" {
-		return ProgressReport{}
-	}
-	f, err := os.Open(resolveBotLog(path))
-	if err != nil {
-		return ProgressReport{}
-	}
-	defer f.Close()
-	ms, _ := ParseMinuteLines(f)
-	return AnalyzeMinutes(ms, lim)
-}
-
 // exitCode: 0 pass, 1 fail, 3 nothing to judge (fewer than 2 samples).
 func exitCode(r Report) int {
 	switch {

@@ -27,8 +27,7 @@ type Paths interface {
 // DirPaths is the trivial Paths.
 type DirPaths struct{ Save, Backup string }
 
-func (d DirPaths) SaveDir() string   { return d.Save }
-func (d DirPaths) BackupDir() string { return d.Backup }
+func (d DirPaths) SaveDir() string { return d.Save }
 
 // GameState tells whether the instance's game is currently inside a game (character file may be
 // written at any moment) as opposed to at a menu or not running. Supplied by the caller (mem/env/launch).

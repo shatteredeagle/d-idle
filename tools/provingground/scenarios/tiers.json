@@ -55,6 +55,11 @@
    "tier": "T2",
    "source": "catalogue"
   },
+  "boss.finish.andariel": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "board.auto.chain-safe-only": {
    "tier": "T3",
    "source": "map",
@@ -1532,6 +1537,11 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "evid.threat-dodge": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "forcing.lowlife.chickenband": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"

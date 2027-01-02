@@ -5,36 +5,6 @@ import (
 	"strings"
 )
 
-// EffectiveRows returns the rows the hero really walks when src has an enabled respec step for difficulty ("" means
-// normal): the source rows below the step's AtClvl, then the table after the reset (RespecStep.After). reset is the
-// index of the pool row, the first row whose skill points are the whole re-spent allocation (rows before it were
-// refunded); -1 and src.Rows unchanged when no enabled step applies. Pure; load fetches the target by name.
-func EffectiveRows(src *Build, difficulty string, load func(name string) (*Build, error)) (rows []Row, reset int, err error) {
-	if difficulty == "" {
-		difficulty = "normal"
-	}
-	for _, st := range src.RespecSteps {
-		if !st.Enabled || st.Difficulty != difficulty {
-			continue
-		}
-		to, err := load(st.To)
-		if err != nil {
-			return nil, -1, err
-		}
-		after, err := st.After(to, src.Class)
-		if err != nil {
-			return nil, -1, err
-		}
-		for _, r := range src.Rows {
-			if r.Clvl < st.AtClvl {
-				rows = append(rows, r)
-			}
-		}
-		return append(rows, after.Rows...), len(rows), nil
-	}
-	return src.Rows, -1, nil
-}
-
 // RespecNote is the line plan export carries for an enabled respec step: the exported rows are the source table only,
 // the respec is a game event the build file cannot express.
 func RespecNote(s RespecStep) string {

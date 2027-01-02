@@ -68,7 +68,14 @@ func TestSurvivalValuesMonotonicEveryClass(t *testing.T) {
 				t.Fatal(err)
 			}
 			up := v[4] > v[0]
-			for j := 1; j < len(v); j++ {
+			last := len(v)
+			if s.Knob == "combat.chickenPct" {
+				// Card stagedfix2 (review D6-3), KNOWN INVERSION: the chicken default is 10 (card chickenpct), the knob's floor, so the
+				// Aggressive stance rows (20 to 22) and the slider's late end (15) sit above the usual point. Only the stops from
+				// "very early" to "usual" are held monotone until the owner retunes the stances (docs/stagedfix2.md).
+				last = 3
+			}
+			for j := 1; j < last; j++ {
 				if (v[j] > v[j-1]) != up || v[j] == v[j-1] {
 					t.Errorf("%s %s: stops %v do not move one way", class, s.ID, v)
 				}

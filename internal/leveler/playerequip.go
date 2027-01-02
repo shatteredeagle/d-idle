@@ -13,7 +13,7 @@ import (
 // PlayerEquip at a calm point. The click path is the one Equip uses (doSwapRetry: pick up, click the slot, prove the
 // item is worn); nothing here writes game memory.
 
-// pinnedScore makes a pinned slot unbeatable for ChooseGear, so Equip and Shop never plan a swap away from what the
+// pinnedScore makes a pinned slot unbeatable for ChooseGearFor, so Equip and Shop never plan a swap away from what the
 // player put there. A finite value: scores are added and compared.
 const pinnedScore = 1e9
 

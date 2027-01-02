@@ -33,6 +33,11 @@ func TestGoalSitesReadSnapTuning(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	more, err := os.ReadFile("choresdue.go") // choresDue moved here (card dtmove-chores)
+	if err != nil {
+		t.Fatal(err)
+	}
+	src = append(src, more...)
 	for _, name := range []string{"choresDue", "lowLifeGate", "fieldVerdict"} {
 		re := regexp.MustCompile(`(?s)\nfunc \(r \*Runner\) ` + name + `\(.*?\n}\n`)
 		body := re.Find(src)
