@@ -407,7 +407,6 @@
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtpairrows | proposed | - | `docs/probes/dt-pairable-rows.md` | `d2d-lab-binary` |
 | dtgolden | proposed | - | `cmd/effcfg/`<br>`internal/decide/`<br>`docs/probes/dt-golden.md` | - |
-| dtlog-safety | proposed | - | `internal/combat/decisionlog.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/drinklog.go` | - |
 | dtlog-trip | proposed | - | `internal/resource/town.go`<br>`internal/town/trip.go` | - |
 | dtlog-merc | proposed | - | `internal/combat/mercfield.go`<br>`internal/merc/logs.go` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
@@ -484,14 +483,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8782bea258 01-01 20:32 `Merge agent/dtlogsafety: Merge branch 'main' into dtlogsafety` (dtlogsafety)
+- 04f805ef45 01-01 20:29 `Merge branch 'main' into dtlogsafety` (-)
 - a0c27a1ec0 01-01 20:22 `Merge agent/stageddrill: Merge origin/main into stageddrill` (stageddrill)
 - 387269c128 01-01 20:14 `Merge origin/main into stageddrill` (-)
+- 5a5778f163 01-01 20:03 `Merge branch 'main' into dtlogsafety` (-)
 - 128fec8912 01-01 19:43 `Merge agent/stagedfix: Merge branch 'main' into stagedfix` (stagedfix)
 - 3f2cfdf0d0 01-01 19:40 `Merge branch 'main' into stagedfix` (-)
 - 6ce40570ac 01-01 19:27 `Merge agent/dtlog-bossstart: Merge branch 'main' into dtlog-bossstart` (dtlog-bossstart)
 - f07015502a 01-01 19:25 `Merge branch 'main' into dtlog-bossstart` (-)
 - 6fc9431748 01-01 19:23 `Merge agent/sharedgenfix: Merge branch 'main' into sharedgenfix` (sharedgenfix)
-- cb5a15824d 01-01 19:02 `Merge branch 'main' into dtlog-bossstart` (-)
-- 2d558ecdb2 01-01 19:01 `Merge branch 'main' into sharedgenfix` (-)
-- f7c8a526d4 01-01 18:57 `Merge agent/dtcharter: Merge branch 'main' into dtcharter` (dtcharter)
 <!-- statusgen:end -->

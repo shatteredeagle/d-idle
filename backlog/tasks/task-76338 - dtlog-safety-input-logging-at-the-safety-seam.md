@@ -1,7 +1,7 @@
 ---
 id: TASK-76338
 title: 'dtlog-safety: input logging at the safety seam'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:37:00Z'
@@ -36,6 +36,7 @@ result: "Partial (log only, merged-not-verified-live). The `combat decision` lin
 evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat ok; TestDecisionLineInputRoundTrip, TestSafetyInputEncodeAllFields, TestDecisionLineNoneAndSize; lab neutral pair (coordinator report 2027-01-03)"
 partial: true
 partial_reason: "AC1 open: the rule id needs the decideBase refactor (owner-function card) and the card text still lists the merc state (rule removed by mercchurn)"
+updated_date: '2027-01-02 01:29'
 ---
 
 ## Description
