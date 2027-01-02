@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-hero
-dependencies:
-  - TASK-76335
+dependencies: []
 priority: medium
 ordinal: 69571000
 card: "dtlog-merc"

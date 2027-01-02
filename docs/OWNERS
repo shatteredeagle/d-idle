@@ -266,7 +266,6 @@ docs/probes/dt-baseline.md  credit-runner  dtbaseline
 docs/probes/dt-corpus.md  credit-runner  dtcorpus
 docs/probes/dt-dark-rows.md  credit-runner  dtdark-rows
 docs/probes/dt-labprod.md  credit-runner  dtlabprod
-docs/probes/dt-pairable-rows.md  credit-runner  dtpairrows
 docs/probes/dt-trip-rule.md  credit-runner  dttrip-rule
 docs/probes/dt-vendor-reserve.md  credit-runner  dtvendor-reserve
 docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck

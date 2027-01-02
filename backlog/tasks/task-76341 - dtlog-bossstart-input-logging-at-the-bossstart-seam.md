@@ -9,8 +9,7 @@ labels:
   - bot
   - feature
   - lane-bot
-dependencies:
-  - TASK-76335
+dependencies: []
 priority: medium
 ordinal: 69572000
 card: "dtlog-bossstart"

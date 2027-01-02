@@ -11,7 +11,6 @@ labels:
   - lane-bot
 dependencies:
   - TASK-76336
-  - TASK-76335
 priority: medium
 ordinal: 69590000
 card: "dtdead-m7"

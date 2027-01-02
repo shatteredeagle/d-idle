@@ -1,7 +1,7 @@
 ---
 id: TASK-76335
 title: 'dtpairrows: list the pairable rows (six same-binary runs per class)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:35:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+updated_date: '2027-01-02 05:30'
 ---
 
 ## Description
