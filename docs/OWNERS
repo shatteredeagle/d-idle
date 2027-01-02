@@ -300,7 +300,6 @@ docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
 docs/process/decision-files.md  credit-runner  dtdead-m3
-docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
 docs/process/lab-cold-journals.md  live-agent  coldjnldoc

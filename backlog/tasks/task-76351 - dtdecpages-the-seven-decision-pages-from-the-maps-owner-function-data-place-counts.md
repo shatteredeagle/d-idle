@@ -1,7 +1,7 @@
 ---
 id: TASK-76351
 title: 'dtdecpages: the seven decision pages from the maps (owner function, data place, counts)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:45:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 result: "six pages (survival merges M1 and M3; M7 is character building) plus a README under docs/process/decisions/; docs only, not verified live (U)"
 evidence: "git grep and sed recounts per page (command next to each count); nice -n 19 tools/preflight-local.sh"
+updated_date: '2027-01-02 14:02'
 ---
 
 ## Description

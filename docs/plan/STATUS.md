@@ -406,7 +406,6 @@
 | srconfirm | proposed | - | `docs/probes/upstream-runner-confirm-2027-01-02.md`<br>`backlog/tasks/task-76308 - srhash1-hash-coverage-quest-records.md`<br>`backlog/tasks/task-76309 - srhash2-hash-coverage-Monster-stats-props-Missile-src-HitRecords-blows-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76312 - srhash3-hash-coverage-lay-fields-World-day-Player-members-config-header-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76313 - srevents1-1.4-events-hit-miss-block-in-the-Event-variant-tick-order-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76314 - srevents2-1.4-events-kill-and-death-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76315 - srevents3-1.4-event-drop-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76316 - srevents4-1.4-events-state-on-and-off-upstream-PR-SR-program.md`<br>`backlog/tasks/task-76323 - srdebuginv-inventory-of-devctl-debug-setters-vs-the-8-runner-ops-and-of-tests-_d2d.py-users-SR-program.md`<br>`backlog/tasks/task-76324 - pr4difflab-lab-card-for-lane-lab-game.exe-oracle-run-for-the-8-PR4-setup-ops-SR-program.md` | - |
 | provedocs-c | proposed | - | `docs/contracts`<br>`docs/process` | - |
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
-| dtdecpages | proposed | - | `docs/process/decisions/` | - |
 | dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go`<br>`internal/bot/goal_drink_sites_test.go` | - |
 | dtarchtags | proposed | - | `tools/lanes/lanes.tsv`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py` | - |
 | dtdead-m1 | proposed | - | `internal/combat/`<br>`internal/bot/loop.go` | - |
@@ -475,6 +474,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 23087fa369 01-02 09:04 `Merge agent/dtdecpages: Merge branch 'main' into dtdecpages` (dtdecpages)
+- 0295fda9fb 01-02 09:02 `Merge branch 'main' into dtdecpages` (-)
 - 3989ebe9e5 01-02 04:20 `Merge agent/pair-finaltick2: Merge branch 'main' into pair-finaltick2` (pair-finaltick2)
 - 24c4f412c1 01-02 04:17 `Merge branch 'main' into pair-finaltick2` (-)
 - 0f02bc44ff 01-02 04:12 `Merge agent/d4rufffix: Merge branch 'main' into d4rufffix` (d4rufffix)
@@ -483,6 +484,4 @@
 - e282d6d0f4 01-02 04:07 `Merge branch 'main' into d4packfix` (-)
 - 7c05c59e93 01-02 03:58 `Merge agent/dtbaseline: Merge branch 'main' into dtbaseline` (dtbaseline)
 - 5f0f5b769e 01-02 03:55 `Merge branch 'main' into dtbaseline` (-)
-- 9febe6f4fe 01-02 03:42 `Merge agent/necrodead: Merge branch 'main' into necrodead` (necrodead)
-- 419f5b5682 01-02 03:40 `Merge branch 'main' into necrodead` (-)
 <!-- statusgen:end -->

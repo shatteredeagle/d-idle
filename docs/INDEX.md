@@ -1256,6 +1256,19 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dead-code-report.md](process/dead-code-report.md): Dead-code report (advisory) (status: advisory since card deadcodeci (TASK-76408). Neither script gates anything until the owner flips them....)
 - [decision-budget.md](process/decision-budget.md): Decision budget: the failing ratchet (status: current. Owner decisions 2027-01-03 (docs/decisions.md, Q2 knob gate); spec: systemic decision-tree review...)
 - [decision-files.md](process/decision-files.md): Decision files: which files carry which decision (status: proposed (card TASK-76350, `dtcharter`). Source: decision-tree review of 2027-01-02, sections 4 and 5.4,...)
+
+`process/decisions/`
+
+- [decisions/README.md](process/decisions/README.md): Decision pages (status: proposed (card dtdecpages, TASK-76351). Source: the systemic decision-tree review of 2027-01-02 (maps...)
+- [character-building.md](process/decisions/character-building.md): Decision: character building (stat and skill points, which table) (status: proposed (card dtdecpages). Not in force; Numbers are the review's Phase 2g targets (section 7). Map M7....)
+- [gear-and-shopping.md](process/decisions/gear-and-shopping.md): Decision: gear and shopping (what to wear, what to buy) (status: proposed (card dtdecpages). Not in force; Numbers are the review's Phase 2f targets (section 7). Map M5....)
+- [mercenary.md](process/decisions/mercenary.md): Decision: mercenary (hire, revive, hold, leave) (status: proposed (card dtdecpages). Not in force; Numbers are the review's Phase 2e targets (section 7). Map M4....)
+- [supply-trip.md](process/decisions/supply-trip.md): Decision: supply trip (go to town for supplies) (status: proposed (card dtdecpages). Not in force; Numbers are the review's Phase 2b targets (section 7). Map M2....)
+- [survival.md](process/decisions/survival.md): Decision: survival (leave the field, fight or flee, drink) (status: proposed (card dtdecpages). Not in force; the Numbers are targets of the review of 2027-01-02, section 7...)
+- [what-next.md](process/decisions/what-next.md): Decision: what to do next (goals, quest board, routes, gates, boss start) (status: proposed (card dtdecpages). Not in force; Numbers are the review's Phase 2d targets (section 7). Map M6....)
+
+`process/`
+
 - [dependencies.md](process/dependencies.md): Go modules and tools: rule and register
 - [didle-0.1.8-board-2026-12-10.md](process/didle-0.1.8-board-2026-12-10.md): d.idle 0.1.8 candidate board (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
 - [didle-0.1.8-group1-cards-2026-12-10.md](process/didle-0.1.8-group1-cards-2026-12-10.md): d.idle 0.1.8 Group 1: ready-to-run work cards (2026-12-10) (status: archived 2027-01-02 (dated-naming triage, card namefix): overtaken or finished. Full text:...)
