@@ -29,3 +29,10 @@ open a portal inside a boss run.
 
 ## Scenario
 The Proving Ground scenario `stagedladder.andariel.low-life-escape` is RETIRED (card stageddrill, TASK-76386, 2027-01-03). As reported by the coordinator (lab legs on the new branch fa8b1c61b8 and on the parent, not re-checked here): both legs were RED with identical results and 0 staged=true decisions, because a field start in area 37 never enters a staged fight (staged is set by the Andariel boss script). The scenario file, its tiers.json row and its golden rows are removed. The proof is the two unit tests `TestStagedRunStillEscapesAtLowLife` and `TestDecideIgnoresStagedFlag` (both fail on the parent) plus the att5 Andariel-area escape counts (`combat escape blocked` lines with staged=true and final=none).
+
+## Card stagedfix (review follow-up, 2027-01-03)
+- Portal-early is skipped while the boss is seen under the row's `noRetreatBossPct` and the hero is above the row line (`SafetyInput.BossFinish`, `Fighter.SetStagedFinish`): the hero drinks and finishes the boss instead of leaving it to regenerate.
+- The row line replaces ChickenPct and ChickenHellPct alike (owner intent, review question 6); docs/boss-staging.md no longer says Hell is untouched. Hardcore keeps `max(row, its mode line)` (45/50) in a staged run; the potion-first drink stays deleted.
+- Next to question 6: the potion burst rule (internal/bot/earlyexit.go) no longer has a staged exception either, so a burst in a boss run becomes a scroll portal (`TestStagedPotionBurstBecomesPortal`). Intended, same decision.
+- Tests: `TestStagedRowLineDecidesNotTheFieldLine` (row 20 vs field 10 and the reverse, Hell too), `TestStagedHardcoreKeepsItsModeLine`, `TestStagedPortalEarlySkippedForANearlyDeadBoss`.
+- Counts: decision branches +1 (`BossFinish` skip), knobs 0 added, 0 removed; one setter (`SetStagedFinish`) and one interface parameter (`FightTuner.BossSurvival`) added.

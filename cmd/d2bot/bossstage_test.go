@@ -123,7 +123,7 @@ func TestBossSurvivalLeavesTheChickenKnobAlone(t *testing.T) {
 	e := newE()
 	base := e.Tune.Combat.ChickenPct
 	a := bossActs{&bossGame{e: e}}
-	restore := a.BossSurvival(10)
+	restore := a.BossSurvival(10, 0)
 	if e.Tune.Combat.ChickenPct != base {
 		t.Fatalf("knob written: %d want %d", e.Tune.Combat.ChickenPct, base)
 	}
