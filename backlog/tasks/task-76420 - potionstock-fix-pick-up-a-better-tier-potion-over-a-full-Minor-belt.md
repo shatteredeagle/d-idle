@@ -1,7 +1,7 @@
 ---
 id: TASK-76420
 title: 'potionstock-fix: pick up a better-tier potion over a full Minor belt'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2027-01-02T16:52:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/loot/fixpickup_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 17:27'
 ---
 
 ## Description

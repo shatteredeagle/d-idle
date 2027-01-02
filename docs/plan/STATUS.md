@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0258ad2827 01-02 12:30 `Merge agent/potionstock-fix: Merge branch 'main' into potionstock-fix` (potionstock-fix)
+- 2422388199 01-02 12:27 `Merge branch 'main' into potionstock-fix` (-)
 - 4c69e5a169 01-02 12:15 `Merge agent/gearbreak-fix: Merge branch 'main' into gearbreak-fix` (gearbreak-fix)
 - eb011979cd 01-02 12:12 `Merge branch 'main' into gearbreak-fix` (-)
 - f3ce8a8b85 01-02 11:51 `Merge agent/gearlog: Merge branch 'main' into gearlog` (gearlog)
@@ -483,6 +485,4 @@
 - bb08e3a7cd 01-02 11:35 `Merge branch 'main' into mercdel1` (-)
 - de2a744305 01-02 11:23 `Merge agent/mercdel3: Merge branch 'main' into mercdel3` (mercdel3)
 - a92df8be93 01-02 11:20 `Merge branch 'main' into mercdel3` (-)
-- aeaff2183e 01-02 11:15 `Merge agent/lab-cards-2027-01-02: doorbarb5: lab card, Barbarian door bench on the att5 earned saves` (lab-cards-2027-01-02)
-- 5243714de3 01-02 10:59 `Merge agent/mercdel2: Merge branch 'main' into mercdel2` (mercdel2)
 <!-- statusgen:end -->
