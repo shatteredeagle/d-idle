@@ -414,7 +414,6 @@
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtbudget-gate | proposed | - | `tools/ci/check.sh`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`tools/ci/knobbudget.py`<br>`docs/process/decision-budget.md` | - |
-| dtcharter | proposed | - | `docs/process/architecture-owner.md`<br>`docs/process/decision-files.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
 | dtmove-guard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/guardfilters.go` | - |
 | dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
@@ -486,14 +485,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f7c8a526d4 01-01 18:57 `Merge agent/dtcharter: Merge branch 'main' into dtcharter` (dtcharter)
+- 7f5347146c 01-01 18:55 `Merge branch 'main' into dtcharter` (-)
+- b149ed08d1 01-01 18:42 `Merge agent/mercchurn-drill: Merge branch 'main' into mercchurn-drill` (mercchurn-drill)
+- abf1d88171 01-01 18:38 `Merge branch 'main' into mercchurn-drill` (-)
+- 287acf58f4 01-01 18:22 `Merge agent/stagedladder: Merge branch 'main' into stagedladder` (stagedladder)
+- a3b94e2af7 01-01 18:17 `Merge branch 'main' into stagedladder` (-)
 - 7986bf825a 01-01 18:09 `Merge agent/dtbudget-count: Merge branch 'main' into dtbudget-count` (dtbudget-count)
+- 691079b39f 01-01 18:09 `Merge origin/main into mercchurn-drill` (-)
 - 5060c924cb 01-01 18:06 `Merge branch 'main' into dtbudget-count` (-)
 - c8e9b23d78 01-01 18:05 `Merge agent/epicrule: Merge branch 'main' into epicrule` (epicrule)
-- c6c15652b1 01-01 18:03 `Merge branch 'main' into epicrule` (-)
-- 58f69126dc 01-01 18:02 `Merge branch 'main' into dtbudget-count` (-)
-- f30ef44058 01-01 17:55 `Merge agent/revcards: Merge remote-tracking branch 'origin/main' into agent/revcards` (revcards)
-- 9ea7d94e89 01-01 17:52 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- f42e9f6f2d 01-01 17:33 `Merge agent/namefix: namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (namefix)
-- bc0b106f16 01-01 17:20 `Merge remote-tracking branch 'origin/main' into agent/revcards` (-)
-- a4b237f7b3 01-01 17:18 `namefix: merge origin/main (mercchurn), config_hash 65ee39f6e4e7` (-)
 <!-- statusgen:end -->

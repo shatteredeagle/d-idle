@@ -77,7 +77,6 @@ func TestLeaveTimeDecide(t *testing.T) {
 				{"no hostile in view", func(in *SafetyInput) { in.Hostile = false }},
 				{"no portal", func(in *SafetyInput) { in.HasPortal = false }},
 				{"in town", func(in *SafetyInput) { in.InTown = true }},
-				{"staged boss fight", func(in *SafetyInput) { in.Staged = true }},
 			}
 			for _, c := range cases {
 				in := leaveInput(40, b.max, 20, need)

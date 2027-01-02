@@ -9,8 +9,7 @@ labels:
   - docs
   - chore
   - lane-ops
-dependencies:
-  - TASK-76350
+dependencies: []
 priority: medium
 ordinal: 69578000
 card: "dtdecpages"

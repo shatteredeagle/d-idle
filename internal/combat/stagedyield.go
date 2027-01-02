@@ -23,7 +23,7 @@ func (f *Fighter) SetStagedYield(fn StagedYieldFn) {
 // stagedYieldNow asks the installed line with the hostiles of this tick.
 func (f *Fighter) stagedYieldNow(lifePct int, hs []Target) bool {
 	fp := f.stagedYield.Load()
-	if fp == nil || !f.staged.Load() || f.e.Tune.Boss.Behaviour == 0 {
+	if fp == nil || f.stagedLine.Load() <= 0 || f.e.Tune.Boss.Behaviour == 0 {
 		return false
 	}
 	return (*fp)(lifePct, func(radius int) int { return crowdNoBoss(hs, float64(radius)) })

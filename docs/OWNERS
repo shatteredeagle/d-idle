@@ -279,9 +279,7 @@ docs/probes/tunesheet.md  credit-runner  tunesheet
 docs/probes/upstream-runner-confirm-2027-01-02.md  credit-runner  srconfirm
 docs/process  credit-runner  provedocs-b
 docs/process  credit-runner  provedocs-c
-docs/process/architecture-owner.md  credit-runner  dtcharter
 docs/process/decision-budget.md  credit-runner  dtbudget-gate
-docs/process/decision-files.md  credit-runner  dtcharter
 docs/process/decisions/  credit-runner  dtdecpages
 docs/process/fork-sync-cadence.md  credit-runner  forkcad
 docs/process/fork-sync-cadence.md  credit-runner  forkgaps
