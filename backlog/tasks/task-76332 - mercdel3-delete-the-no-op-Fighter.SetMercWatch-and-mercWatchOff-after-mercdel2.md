@@ -1,7 +1,7 @@
 ---
 id: TASK-76332
 title: 'mercdel3: delete the no-op Fighter.SetMercWatch and mercWatchOff (after mercdel2)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T20:37:00Z'
@@ -25,6 +25,7 @@ owns:
   - "internal/combat/mercfield_test.go"
 exclusive: []
 contracts: []
+updated_date: '2027-01-02 16:20'
 ---
 
 ## Description
