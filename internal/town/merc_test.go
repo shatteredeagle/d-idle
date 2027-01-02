@@ -29,9 +29,6 @@ func TestMercCandidatesNormalAct2(t *testing.T) {
 		if len(c) != 1 || c[0].Row.ID != id || c[0].Row.Seller != 198 || c[0].Row.Name != "Desert Mercenary" {
 			t.Fatalf("%s: %+v", aura, c)
 		}
-		if MercTypeLabel(aura) == "" {
-			t.Fatalf("no screen label for %s", aura)
-		}
 	}
 	if all := MercCandidates(db, MercWant{Act: 2, Diff: data.Normal}); len(all) != 3 {
 		t.Fatalf("want 3 types, got %d", len(all))

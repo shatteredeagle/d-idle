@@ -14,7 +14,6 @@ type FakeAct2Env struct {
 	Chests  map[int][]string    // chest class -> item codes that drop on OpenChest
 	Dropped []string            // items on the ground, taken by the next Pickup of that code
 	Placed  []string
-	Hired   []string
 }
 
 func NewFakeAct2Env(area int) *FakeAct2Env {
@@ -79,14 +78,6 @@ func (f *FakeAct2Env) hasObj(class int) bool {
 }
 
 func (f *FakeAct2Env) HasObject(_ context.Context, class int) bool { return f.hasObj(class) }
-
-func (f *FakeAct2Env) HireMerc(_ context.Context, act int, aura string, _ int) error {
-	if err := f.op("hire", act, aura); err != nil {
-		return err
-	}
-	f.Hired = append(f.Hired, aura)
-	return nil
-}
 
 func (f *FakeAct2Env) Transmute(_ context.Context, in []string) ([]string, error) {
 	if err := f.op("transmute", in); err != nil {

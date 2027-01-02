@@ -8,8 +8,8 @@ import (
 	"d2lod-bot/internal/town"
 )
 
-// HireMerc makes townAdapter a bot.MercTown. Hire stops with ErrMercRowUnknown until a RowPicker is
-// set (the aura of a hire-window row is only readable on screen, U); the bot logs it and retries after its backoff.
+// HireMerc makes townAdapter a bot.MercTown. Hire stops with ErrMercRowUnknown until a row is
+// given (the aura of a hire-window row is only readable on screen, U); the bot logs it and retries after its backoff.
 func (a townAdapter) HireMerc(ctx context.Context, s *d2.Snapshot) (bool, error) {
 	w, ok, err := town.HirePolicy(s.Player.Class, data.Difficulty(s.Player.Difficulty), d2.FindMerc(s), s.Player.Gold)
 	if err != nil || !ok {
