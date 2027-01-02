@@ -62,6 +62,15 @@
    },
    "seed_block": "baseline"
   },
+  "potions-high-clean": {
+   "note": "potions-high on a key whose pack is already full: clear_kit first (debug belt clear, debug clearinv run before any give), then the same belt (4 hp5, 4 mp5) and pack (8 hp5, 4 mp5). BENCH-ONLY CHEATED; card doorpotclean (potions-high gave 'd2d: no room' on keys -129567/-129568). Clears the whole pack, so any other pack items of the snapshot are gone",
+   "stage": {
+    "clear_kit": true,
+    "belt": ["hp5","hp5","hp5","hp5","mp5","mp5","mp5","mp5"],
+    "pack": [{"code": "hp5", "count": 8}, {"code": "mp5", "count": 4}]
+   },
+   "seed_block": "baseline"
+  },
   "no-kit": {
    "note": "known-bad control for the discrimination test (owner 2026-12-26): must hurt kills or fight length on a class that kills. no potions at all at the door: belt and pack emptied (stage clear_kit), nothing given",
    "stage": {
@@ -380,6 +389,20 @@
   "strong-mace": {
    "note": "BENCH-ONLY CHEATED, mechanics only, never evidence for tuning (lab question: is damage the lever at Andariel). Two magic (quality 4) Morning Stars (code mst) worn rhand and lhand at the door by `debug give` + `item equip`, so the mods are random per run. Build sololeveling_barbarian_start uses Mace Mastery; the clvl-18 hero has Str 61 Dex 35. U: mst, mac and fla codes are not in a repo table (the item tables come from the game MPQs); alternatives mac, fla. U: whether the earned pack has room for the give",
    "stage": {
+    "items": [
+     {"code": "mst", "slot": "rhand", "quality": 4},
+     {"code": "mst", "slot": "lhand", "quality": 4}
+    ]
+   },
+   "seed_block": "baseline",
+   "classes": [
+    "Barbarian"
+   ]
+  },
+  "strong-mace-clean": {
+   "note": "strong-mace on a key whose pack is full: clear_kit first (debug clearinv empties the pack so the two `debug give mst pack` fit; U: clearinv leaves worn gear alone), then the same two magic Morning Stars worn rhand and lhand. BENCH-ONLY CHEATED, mechanics only, never evidence for tuning; card doorpotclean. The hero also has no potions at the door (belt and pack cleared)",
+   "stage": {
+    "clear_kit": true,
     "items": [
      {"code": "mst", "slot": "rhand", "quality": 4},
      {"code": "mst", "slot": "lhand", "quality": 4}
