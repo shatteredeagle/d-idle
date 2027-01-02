@@ -408,7 +408,6 @@
 | dtcorpus | proposed | - | `docs/probes/dt-corpus.md` | - |
 | dtbaseline | proposed | - | `tools/churn/`<br>`docs/probes/dt-baseline.md` | - |
 | dtdecpages | proposed | - | `docs/process/decisions/` | - |
-| dtmove-guard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/guardfilters.go` | - |
 | dtmove-bosslife | proposed | - | `internal/boss/run.go`<br>`internal/boss/survival.go` | - |
 | dtmove-chores | proposed | - | `internal/bot/goal.go`<br>`internal/bot/choresdue.go` | - |
 | dtmove-mercwire | proposed | - | `cmd/d2bot/mercwire.go` | - |
@@ -478,6 +477,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a51a4f4c04 01-02 01:49 `Merge agent/dtmove-guard: Merge branch 'main' into dtmove-guard` (dtmove-guard)
+- 8f88ed5717 01-02 01:46 `Merge branch 'main' into dtmove-guard` (-)
 - 674c6eb663 01-02 01:40 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
 - af960aa482 01-02 01:38 `Merge branch 'main' into deadm3` (-)
 - bee257b806 01-02 01:32 `Merge agent/dtlogmerc: Merge branch 'main' into dtlogmerc` (dtlogmerc)
@@ -486,6 +487,4 @@
 - cb4020217d 01-02 01:25 `Merge branch 'main' into deadcodeexp` (-)
 - 3feb1cdcb0 01-02 01:22 `Merge agent/deadcodeci: Merge branch 'main' into deadcodeci` (deadcodeci)
 - 3b044a48e0 01-02 01:18 `Merge branch 'main' into deadcodeci` (-)
-- 113ac4ccf6 01-02 00:53 `Merge agent/deadfn1: Merge branch 'main' into deadfn1` (deadfn1)
-- 44c35198e9 01-02 00:50 `Merge branch 'main' into deadfn1` (-)
 <!-- statusgen:end -->

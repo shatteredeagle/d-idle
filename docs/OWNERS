@@ -385,14 +385,12 @@ internal/bot/gatedoorctx_proposal.md  credit-runner  gatedoorctx
 internal/bot/goal.go  credit-runner  dtdead-m5
 internal/bot/goal.go  credit-runner  dtmove-chores
 internal/bot/goal.go  credit-runner  voiddoor
-internal/bot/guardfilters.go  credit-runner  dtmove-guard
 internal/bot/invariants.go  credit-runner  builddrift3
 internal/bot/invariants.go  credit-runner  econlinequiet
 internal/bot/invariants_test.go  credit-runner  builddrift3
 internal/bot/invariants_test.go  credit-runner  econlinequiet
 internal/bot/leveling.go  credit-runner  ammolean
 internal/bot/loop.go  credit-runner  dtdead-m1
-internal/bot/loop.go  credit-runner  dtmove-guard
 internal/bot/loop.go  credit-runner  dtown-survival
 internal/bot/merc_test.go  credit-runner  dtdead-m6
 internal/bot/minute_signals_test.go  credit-runner  tslogescape

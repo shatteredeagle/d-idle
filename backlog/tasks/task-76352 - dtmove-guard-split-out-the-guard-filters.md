@@ -1,7 +1,7 @@
 ---
 id: TASK-76352
 title: 'dtmove-guard: split out the guard filters'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2027-01-01T21:46:00Z'
@@ -31,6 +31,7 @@ partial: true
 partial_reason: 'AC2 commands-only neutral pair and dtgolden are lab-lane checks, left unticked'
 result: 'merged, not verified live. Moved walkHomeNoScroll (F-b), portalInFlight (F-c) and safetyDue (F-e) from internal/bot/loop.go to the new internal/bot/guardfilters.go, bodies and comments byte-identical (script check). Left in loop.go: F-a, F-d, F-f, F-g, F-h are inline in guardOnce/carryOut, not separable functions. Counts before/after: decisionbudget K 551 D 2231 L 562 unchanged; loop.go 1887 to 1855 lines, guardfilters.go 42 lines. New file for lanes.tsv (hero tag): internal/bot/guardfilters.go'
 evidence: 'go build and go vet ./internal/bot; decisionbudget.py identical before and after; identity script over git show origin/main:internal/bot/loop.go'
+updated_date: '2027-01-02 06:46'
 ---
 
 ## Description
