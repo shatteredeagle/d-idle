@@ -226,13 +226,6 @@ func (f *Fighter) Hotkeys() map[int]string {
 }
 
 // tune is the combat knobs with the selected profile's drink rule on top (drinkrule.go).
-// Fixed life lines that used to be the chicken line plus 10 (35 and 40 with the old defaults 25 and 30). Card chickenpct moved the
-// chicken defaults to 10 and with them these two to 20 by accident (review D6-4); they are pinned here, not knobs (stagedfix2).
-const (
-	reactionSleepAbovePct = 35 // above this life percent a survival action waits the reaction time (fight.go)
-	antidoteAbovePct      = 40 // above this life percent a Hell antidote is drunk before the fight goes on (hard.go)
-)
-
 func (f *Fighter) tune() env.CombatTuning { return f.drinkRule.Load().apply(f.e.Tune.Combat) }
 func (f *Fighter) now() time.Time         { return f.e.Clock.Now() }
 func (f *Fighter) log() *slog.Logger {

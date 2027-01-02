@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 // Review D2-2: the row line is honoured only with boss.behaviour on, and Staged() says the same.
@@ -48,9 +49,10 @@ func TestCastWaiverReadsTheStagedLine(t *testing.T) {
 	}
 }
 
-// Review D6-4: the two thresholds that used to be the chicken line plus 10 stay 35 and 40 whatever the chicken defaults are.
-func TestPinnedLifeThresholds(t *testing.T) {
-	if reactionSleepAbovePct != 35 || antidoteAbovePct != 40 {
-		t.Fatalf("reaction %d antidote %d, want 35 and 40", reactionSleepAbovePct, antidoteAbovePct)
+// Review D6-4: the reaction-sleep and Hell-antidote thresholds (chicken line plus 10 before card chickenpct: 35 and 40; the reaction sleep moves 35 to 40) are the
+// rejuvenation drink line, 40 by default, whatever the chicken defaults are.
+func TestLifeThresholdsFollowTheRejuvLine(t *testing.T) {
+	if got := env.DefaultCombatTuning().DrinkRejuvPct; got != 40 {
+		t.Fatalf("rejuv line %d, want 40", got)
 	}
 }

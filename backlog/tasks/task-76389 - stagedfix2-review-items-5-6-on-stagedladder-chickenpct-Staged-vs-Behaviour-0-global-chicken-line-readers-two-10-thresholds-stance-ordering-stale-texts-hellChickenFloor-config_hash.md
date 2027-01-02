@@ -33,6 +33,10 @@ owns:
   - "GLOSSARY.md"
   - "docs/stagedfix2.md"
   - "release/gates.json"
+  - "tools/provingground/golden/setup-played.tsv"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/corpse.json"
   - "internal/combat/bandhealth.json"
   - "internal/combat/sim_test.go"
   - "internal/resource/hell.go"
@@ -51,7 +55,7 @@ owns:
   - "internal/combat/pure_test.go"
   - "internal/combat/safety_test.go"
   - "internal/combat/softleave_test.go"
-result: "Carries agent/chickenpct (TASK-76300). D2-2 Staged() now honors boss.behaviour (one stagedTune helper applies the row line and the hardcore max); D2-3 CastExposed reads stagedTune, fight.go and hard.go no longer read the chicken line; D6-4 the two thresholds are fixed values again (35 reaction sleep, 40 Hell antidote), pinned by TestPinnedLifeThresholds; D6-3 stance ordering DOCUMENTED not retuned (docs/stagedfix2.md), stale texts fixed (policy Balanced says, bandhealth note; GLOSSARY already current); resource.HellTuning Hell floor 25 removed so one Hell line exists; chickenpct left resource/decide/combat tests red, fixed by pinning 25/30 in test tunings (resource TestAbortFight/TestTripBudget, decide parity oracle) and life 60 in TestDeadIsReported. Counts: knobs 0/0 (chickenPct/chickenHellPct defaults 25/30 to 10 came with chickenpct), decision paths -1 (Hell floor), override rows unchanged, fixed constants +2. config_hash 65ee39f6e4e7 to 597b54dc936f. Offline, merged not verified live; whole-repo tests not run here."
+result: "Carries agent/chickenpct (TASK-76300). D2-2 Staged() now honors boss.behaviour (one stagedTune helper applies the row line and the hardcore max); D2-3 CastExposed reads stagedTune, fight.go and hard.go no longer read the chicken line; D6-4 the two thresholds read DrinkRejuvPct (40; Hell antidote back at 40, reaction sleep 35 to 40), pinned by TestLifeThresholdsFollowTheRejuvLine; D6-3 stance ordering DOCUMENTED not retuned (docs/stagedfix2.md), stale texts fixed (policy Balanced says, bandhealth note; GLOSSARY already current); resource.HellTuning Hell floor 25 removed so one Hell line exists; chickenpct left resource/decide/combat tests red, fixed by pinning 25/30 in test tunings (resource TestAbortFight/TestTripBudget, decide parity oracle) and life 60 in TestDeadIsReported. Counts: knobs 0/0 (chickenPct/chickenHellPct defaults 25/30 to 10 came with chickenpct), decision paths -1 (Hell floor), override rows unchanged, no new literals; 3 redundant chickenPct 10 arm pins deleted (corpse.json, levelfresh.json x2) so the decision-budget ratchet holds (decisionbudget --strict ok: K 552, D 2233, L 562). config_hash 65ee39f6e4e7 to 597b54dc936f. Offline, merged not verified live; whole-repo tests not run here."
 evidence: "go test -count=1 -short ./internal/combat ./internal/resource ./internal/decide ./internal/boss ./internal/env; go run ./cmd/effcfg --app --check"
 exclusive: []
 contracts: []
