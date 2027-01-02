@@ -88,7 +88,7 @@ func TestCampaignFloorsHaveNoProgressionGap(t *testing.T) {
 	}
 }
 
-// The first entry floor is what ReadyForNext asks for: it rises with each difficulty and stays within reach of the
+// The first entry floor is what EntryLevel returns: it rises with each difficulty and stays within reach of the
 // previous difficulty's top floor (the gap is the farming stretch the progression file covers).
 func TestDifficultyEntryFloorsChain(t *testing.T) {
 	var prevTop, prevFirst int
