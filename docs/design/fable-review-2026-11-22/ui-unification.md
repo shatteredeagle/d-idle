@@ -1,5 +1,7 @@
 # UI unification review: navigation, cruft and readable build pages (2026-11-22)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; E11 has since run.
+
 > status: DESIGN REVIEW, nothing built (card fableui). Docs only. The user decides the open questions in section F; no ADR or decision line is written here. Page table: [ui-unification-appendix-pages.md](ui-unification-appendix-pages.md).
 
 Tags: **V** = verified by reading the named file at commit `28eb917f2` or by looking at the named picture in `docs/ui/`; **U** = unverified (inferred, or needs a browser); **EXP** = Diablo II play experience, not looked up and not measured. Paths are relative to `internal/watch/` unless they start with another top directory. No page was opened in a browser and no new screenshot was taken for this review (section G).

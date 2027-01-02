@@ -20,12 +20,12 @@ func TestChooseGearFillsEmptySlotsAndRespectsMargin(t *testing.T) {
 		cand(3, "gloves", 4, true, d2.BodyGloves),
 		cand(4, "boots", 3, false, d2.BodyFeet), // not usable
 	}
-	sw := ChooseGear(eq, pack)
+	sw := ChooseGearFor("", 0, eq, pack)
 	if len(sw) != 1 || sw[0].Slot != d2.BodyGloves {
 		t.Fatalf("swaps %v", sw)
 	}
 	pack[0].Score = 20
-	sw = ChooseGear(eq, pack)
+	sw = ChooseGearFor("", 0, eq, pack)
 	if len(sw) != 2 || sw[0].Slot != d2.BodyHead || sw[0].Item.ID() != 2 {
 		t.Fatalf("swaps %v", sw)
 	}
@@ -38,12 +38,12 @@ func TestChooseGearTwoHandersAndShields(t *testing.T) {
 	sword := cand(6, "sword", 12, true, d2.BodyRHand)
 	shield := cand(7, "shield", 15, true, d2.BodyLHand)
 	// nothing worn: the staff wins the hand, the shield is skipped because the staff is two-handed
-	sw := ChooseGear(map[int]Cand{}, []Cand{staff, sword, shield})
+	sw := ChooseGearFor("", 0, map[int]Cand{}, []Cand{staff, sword, shield})
 	if len(sw) != 1 || sw[0].Item.ID() != 5 {
 		t.Fatalf("swaps %v", sw)
 	}
 	// a shield is worn: the two-hander is never planned (it would need an unequip), the sword is
-	sw = ChooseGear(map[int]Cand{d2.BodyLHand: shield}, []Cand{staff, sword})
+	sw = ChooseGearFor("", 0, map[int]Cand{d2.BodyLHand: shield}, []Cand{staff, sword})
 	if len(sw) != 1 || sw[0].Item.ID() != 6 {
 		t.Fatalf("swaps %v", sw)
 	}
@@ -53,12 +53,12 @@ func TestChooseGearRingsFillBothSlotsThenReplaceTheWeaker(t *testing.T) {
 	r := func(id uint32, s float64) Cand {
 		return cand(id, "ring", s, true, d2.BodyRRing, d2.BodyLRing)
 	}
-	sw := ChooseGear(map[int]Cand{}, []Cand{r(1, 10), r(2, 8), r(3, 6)})
+	sw := ChooseGearFor("", 0, map[int]Cand{}, []Cand{r(1, 10), r(2, 8), r(3, 6)})
 	if len(sw) != 2 || sw[0].Slot == sw[1].Slot {
 		t.Fatalf("empty slots: %v", sw)
 	}
 	eq := map[int]Cand{d2.BodyRRing: r(8, 5), d2.BodyLRing: r(9, 9)}
-	sw = ChooseGear(eq, []Cand{r(1, 10)})
+	sw = ChooseGearFor("", 0, eq, []Cand{r(1, 10)})
 	if len(sw) != 1 || sw[0].Slot != d2.BodyRRing { // the 5 gives way, not the 9
 		t.Fatalf("replace the weaker: %v", sw)
 	}
@@ -71,7 +71,7 @@ func TestPlanBuysPicksBestValueWithinBudgetAndCountsPackAsWorn(t *testing.T) {
 	cap1.Price = 40
 	cap2 := cand(3, "helm", 8, true, d2.BodyHead)
 	cap2.Price = 300
-	got := PlanBuys(map[int]Cand{}, nil, []Cand{armor, cap1, cap2}, 500)
+	got := PlanBuysFor("", 0, map[int]Cand{}, nil, []Cand{armor, cap1, cap2}, 500)
 	// armor: gain 20 for 400 (0.05/gold), cap: 6 for 40 (0.15/gold) first; then the budget (460) cannot also fit armor+helm
 	// better than... cap first, armor second (360 left cannot afford armor at 400 -> helm 300 is not better than the cap by the margin)
 	if len(got) == 0 || got[0].ID() != 2 {
@@ -84,7 +84,7 @@ func TestPlanBuysPicksBestValueWithinBudgetAndCountsPackAsWorn(t *testing.T) {
 	}
 	// a better cap already in the pack: no head purchase
 	pack := []Cand{cand(9, "pack cap", 9, true, d2.BodyHead)}
-	got = PlanBuys(map[int]Cand{}, pack, []Cand{cap1, cap2}, 500)
+	got = PlanBuysFor("", 0, map[int]Cand{}, pack, []Cand{cap1, cap2}, 500)
 	if len(got) != 0 {
 		t.Fatalf("bought %v although the pack holds a better cap", got)
 	}

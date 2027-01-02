@@ -1,6 +1,6 @@
 # d2dfarm: distributed d2d test nodes
 
-> status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden d2d only,
+> status: v1 (ssh push). Spec: now `docs/contracts/d2d-farm.md` (the retired OpenSpec text is `git show openspec-final:openspec/changes/d2dfarm/specs/d2d-farm/spec.md`). Tags: V = run, U = not run. Hidden d2d only,
 > never an original-game instance, never the private fork source (a fork change goes in a doc).
 
 ## Use

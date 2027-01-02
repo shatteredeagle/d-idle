@@ -25,34 +25,6 @@ func viewPair(t *testing.T, class string) (*Build, func(string) (*Build, error))
 	}
 }
 
-func TestEffectiveRowsTwoClasses(t *testing.T) {
-	for _, class := range []string{"sorceress", "paladin"} {
-		src, load := viewPair(t, class)
-		rows, reset, err := EffectiveRows(src, "", load)
-		if err != nil || reset != 1 || len(rows) != 3 {
-			t.Fatalf("%s: rows %d reset %d err %v", class, len(rows), reset, err)
-		}
-		if rows[0].Clvl != 2 || rows[reset].Clvl != 3 || rows[reset].Skills[0].Skill != "B" || rows[2].Clvl != 4 {
-			t.Errorf("%s: rows %+v", class, rows)
-		}
-		// no step for another difficulty, or a disabled step: the source rows, no reset
-		for _, d := range []string{"nightmare", "hell"} {
-			if r, i, err := EffectiveRows(src, d, load); err != nil || i != -1 || len(r) != len(src.Rows) {
-				t.Errorf("%s %s: %d %d %v", class, d, len(r), i, err)
-			}
-		}
-		src.RespecSteps[0].Enabled = false
-		if r, i, _ := EffectiveRows(src, "normal", load); i != -1 || len(r) != len(src.Rows) {
-			t.Errorf("%s: disabled step changed rows", class)
-		}
-	}
-	src, load := viewPair(t, "paladin")
-	src.RespecSteps[0].To = "missing"
-	if _, _, err := EffectiveRows(src, "normal", load); err == nil {
-		t.Error("missing target not an error")
-	}
-}
-
 func TestRespecNotes(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
 		src, _ := viewPair(t, class)

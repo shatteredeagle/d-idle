@@ -1,6 +1,6 @@
 # Legit hero audit (internal/legit)
 
-> status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator-2026-11-28.md).
+> status: current (cards legitfacts, legitcore, legitcli; Phase 1 of docs/design/legit-hero-generator.md).
 
 Tags: V = verified (how is named), S = secondary, U = unverified.
 

@@ -1,6 +1,6 @@
 # Can the Andariel recert drain run on the Mac host tonight? (2026-12-11)
 
-> status: current (task 62200, read-only dry run). Question: can the 3 Sorceress drain slots (seeds 6110 to 6112, row `level.fresh-andariel-sorc-b-recert`, `tools/night.sh drain` / `tools/provingground/andyrecert.sh`) run on the Mac host instead of the worker host. Tags: V = seen on the Mac host or in a file this run, S = secondary (a doc), U = unverified. Nothing was started, stopped or copied on the Mac host.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: (task 62200, read-only dry run). Question: can the 3 Sorceress drain slots (seeds 6110 to 6112, row `level.fresh-andariel-sorc-b-recert`, `tools/night.sh drain` / `tools/provingground/andyrecert.sh`) run on the Mac host instead of the worker host. Tags: V = seen on the Mac host or in a file this run, S = secondary (a doc), U = unverified. Nothing was started, stopped or copied on the Mac host.
 
 ## Answer: NO for 00:00 tonight
 

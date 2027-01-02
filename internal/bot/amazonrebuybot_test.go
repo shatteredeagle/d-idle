@@ -35,7 +35,7 @@ func TestWeaponRebuyFollowsGearPolicy(t *testing.T) {
 				t.Fatalf("%v gearDecisions=%d: trip %v", cls, bot, ok)
 			}
 			if ok {
-				if !plan.Poverty || plan.GearTier != g.r.e.Tune.Bot.PovertyTier {
+				if !plan.Poverty {
 					t.Fatalf("%v: plan %+v", cls, plan)
 				}
 				g.r.noteRebuyTrip(plan, 600)

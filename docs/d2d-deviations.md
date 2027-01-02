@@ -29,6 +29,14 @@ Key = `file:identifier` as the checker sees it. "Last verified" = date the row w
 | R08 | right skill (aura) selection | the hotkey switches the aura in about 200 ms, no cast | `cmd skill` casts at a point and `cmd select` leaves rskill unchanged (V live palready, docs/palready.md), so the aura is picked through the right popup and read back | `internal/combat/aura.go:D2D` `internal/combat/bindleft.go:D2D` | SHIM | with R02 | delete when `cmd select` sets rskill on d2d | 2026-11-08 |
 | R09 | standalone bundle packer (cmd wiring) | n/a | `didlepack` takes the fork's d2d binary through the `--d2d` flag and writes it into the bundle | `cmd/didlepack/main.go:D2D` `cmd/didlepack/pack.go:D2D` `cmd/didlepack/pack.go:d2d` | MODEL | n/a | none (the bundle ships the d2d engine on purpose) | 2026-11-30 |
 
+## Rows added by owner decision (not yet in the checker)
+
+| id | area | game.exe rule | d2d behaviour | kind | removal condition |
+|---|---|---|---|---|---|
+| R10 | ladder runewords | the 1.14d classic rules have no ladder-only runewords (U: not re-read against game.exe here) | the fork enables them with `--ladder-runewords`; ON everywhere in d.idle, gates and fidelity differentials included (owner 2027-01-01, ADR 0024 amended; accepted audit recommendation Q9) | SHIM (listed, owner-approved; the ON default is about the runewords existing in the game rules, the earned unlock of the 2026-12-27 line is about the bot making them) | none planned; the owner decides |
+
+Code keys for R10 are not listed yet (`tools/shims/check.py` does not know it): a card adds them.
+
 ## Seen only in comments or data (not checked by the script)
 
 | id | where | what | kind (proposed) |

@@ -7,14 +7,14 @@ enforced_by: prose
 # vault-tabs contract
 
 ## Purpose
-How the vault becomes a set of tabs with physical grid space, where a drop goes (the placement chains), what happens to an item with nowhere to go, how identical items stay safe through a crash (invariant P1), when the shop, affinity and filter are revealed, and which filter fields exist. Source: `docs/design/vault-tabs-2026-11-28.md` (card lootspec2, TASK-1186; user decisions B1 to B6 of 2026-11-28, the answers to its questions 1, 2, 4, 5 and 8 as defaults) and `docs/design/loot-vault-player-agency-2026-11-28.md` (v1, where v2 does not replace it).
+How the vault becomes a set of tabs with physical grid space, where a drop goes (the placement chains), what happens to an item with nowhere to go, how identical items stay safe through a crash (invariant P1), when the shop, affinity and filter are revealed, and which filter fields exist. Source: `docs/design/vault-tabs-design.md` (card lootspec2, TASK-1186; user decisions B1 to B6 of 2026-11-28, the answers to its questions 1, 2, 4, 5 and 8 as defaults) and `docs/design/loot-vault-player-agency-2026-11-28.md` (v1, where v2 does not replace it).
 
-> status: the rules are agreed (user, 2026-11-28); the code follows in the cards of design section 14 behind the single knob `loot.vaultTabs` (not in `docs/knobs.md` until card tabstore lands, so no knob value is cited here). Until then nothing enforces them and `enforced_by` is prose; each card adds its test paths to the header as it lands. Geometry, prices, tiers and caps are placeholders owned by the user and live in `data/vault/tabs.json` (card tabplace); they are not copied here.
+> status: in force. The knob `loot.vaultTabs` graduated and is retired (2026-12-05, card vaultgrad): the vault always works in tabs (`internal/env/retired_loot_vaultTabs.go` exists, V by file listing). The rules were agreed by the user on 2026-11-28; `enforced_by` stays prose until the tests are listed (UNVERIFIED); each card adds its test paths to the header as it lands. Geometry, prices, tiers and caps are placeholders owned by the user and live in `data/vault/tabs.json` (card tabplace); they are not copied here.
 
 ## Requirements
 
 ### Requirement: Capacity is cells and shape
-A tab SHALL be a grid of cells and an item SHALL occupy its real footprint (width by height from the game's item table for its base code, stored in the log line at placement so a replay needs no game tables). Capacity MUST NOT be an item count while `loot.vaultTabs` is on. Only gems and runes stack, at most 5 units per cell and only units of one content hash; every unit stays its own record with its own state machine. Source: user decisions B1 and B3, 2026-11-28; design sections 4.2 and 4.3.
+A tab SHALL be a grid of cells and an item SHALL occupy its real footprint (width by height from the game's item table for its base code, stored in the log line at placement so a replay needs no game tables). Capacity MUST NOT be an item count (always; the knob `loot.vaultTabs` is retired). Only gems and runes stack, at most 5 units per cell and only units of one content hash; every unit stays its own record with its own state machine. Source: user decisions B1 and B3, 2026-11-28; design sections 4.2 and 4.3.
 
 #### Scenario: A 2 by 3 armor and scattered free cells
 - **WHEN** the main tab has 5 free cells with no free 2 by 3 rectangle and every other tab is full

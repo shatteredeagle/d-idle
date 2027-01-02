@@ -1,5 +1,7 @@
 # Backlog drift, 2026-12-07
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; counts are as of 2026-12-07.
+
 Source: `python3 -I tools/backlog/drift.py` on origin/main (2cbf85d2a), read-only. Counts before the change: A 28 (open, every box ticked), B 188 (Done with unticked boxes), C 1, D 116 (branch merged, task not Done), E 24 (In Progress, no recent activity).
 
 ## (a) Open tasks with every box ticked: 28 found, 9 set to Done, 19 skipped

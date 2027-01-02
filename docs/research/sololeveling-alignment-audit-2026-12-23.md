@@ -256,7 +256,7 @@ Expected value ranking inside Tier 1 (U, my judgement from the probe studies): M
 
 ## 4. Not aligned for a reason other than N: the owner decides each
 
-Patch drift (P): **none found.** KS targets 1.14d (`README.md:160-164`, V), its skill and item ids are the 1.14d ids our tables carry (S deep read 5), and our repo has no patch note that changes a value SoloLeveling relies on (the only patch note cited in our docs is 1.13's respec, which SoloLeveling uses as we do, `docs/design/respec-2026-11-30.md:18`, V). Potion values: our potion model and the Akara stock come from the 1.14d game files (S potiontier finding 3); no patch moved them after SoloPlay's target. So under the owner's rule no current difference is an accepted disagreement by itself.
+Patch drift (P): **none found.** KS targets 1.14d (`README.md:160-164`, V), its skill and item ids are the 1.14d ids our tables carry (S deep read 5), and our repo has no patch note that changes a value SoloLeveling relies on (the only patch note cited in our docs is 1.13's respec, which SoloLeveling uses as we do, `docs/design/respec-free-akara.md:18`, V). Potion values: our potion model and the Akara stock come from the 1.14d game files (S potiontier finding 3); no patch moved them after SoloPlay's target. So under the owner's rule no current difference is an accepted disagreement by itself.
 
 | # | Difference | Class | Evidence | Still stands? (my reading, U) |
 |---|---|---|---|---|

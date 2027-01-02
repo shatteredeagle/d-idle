@@ -2,7 +2,7 @@ package points
 
 import "time"
 
-// Free-respec hero state (docs/design/respec-2026-11-30.md sections 3.2 and 3.3). The stages of one respec:
+// Free-respec hero state (docs/design/respec-free-akara.md sections 3.2 and 3.3). The stages of one respec:
 // BeginRespec (intent, phase reset, before any click) -> the game resets -> ResetDone (phase spend) -> CompleteRespec
 // (activeTable set, freeRespecs done, intent cleared). A crash anywhere resumes through ResumeRespec.
 

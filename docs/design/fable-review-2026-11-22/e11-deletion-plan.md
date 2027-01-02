@@ -1,5 +1,7 @@
 # E11 deletion plan (PLAN ONLY: nothing is deleted by this document)
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; E11a appears to have been executed (internal/watch/e11a_test.go references it, U).
+
 > status: proposal for the user to approve. Source: ui-unification.md C2, C3, C4, C9, C15, F2; user answers 2026-11-22 (Q2 compatibility relaxed for shipped presets, Q3 move rule revoking and alert settings, DROP Cain's notes, Atlas, Spend, Still locked; Q8 `Old layout` with a Switch back bar; Q11 keep the Stream page). E10 (the Settings sheet, card uisettings) is the precondition.
 > Claims are from grep of the tree at the E10 merge: V = read from the files, U = not checked live.
 

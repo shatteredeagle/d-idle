@@ -154,9 +154,12 @@ python3 -I tools/ci/test_knobs3way_check.py >/dev/null 2>&1 || bad 'tools/ci/tes
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1
 selftest tools/ci/test_ownscheck.py
 
-# --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; the evidence-row half fails; the knob count is reported only (--report) ---
-shared knobbudget python3 -I tools/ci/knobbudget.py --report
+# --- threshold governance (P10, docs/process/threshold-governance.md): evidence rows and the rule-3 knob additions both FAIL (owner 2027-01-03; no --report mode left) ---
+shared knobbudget python3 -I tools/ci/knobbudget.py
 selftest tools/ci/test_knobbudget.py
+# --- decision budget (docs/process/decision-budget.md): K, D, S, L above tools/ci/decision-budget.json fail; credit is the baseline rewrite at merge (tools/sharedgen regen) ---
+shared decisionbudget python3 -I tools/ci/decisionbudget.py --strict
+selftest tools/ci/test_decisionbudget.py
 
 # --- input layer I6: pointer call sites outside the adapters may fall, never rise (docs/design/input-i5-i7.md) ---
 shared pointercount python3 -I tools/ci/pointercount.py
@@ -209,7 +212,7 @@ if ! out=$(go test -count=1 ./internal/plandata -run TestBuildTablesConsistent 2
 if ! out=$(go run ./cmd/effcfg --app --check 2>&1 >/dev/null); then bad "effective config (release/features.json):"$'\n'"$out"; fi
 if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config tests (internal/effcfg):"$'\n'"$out"; fi
 
-# --- Windows build gate (tools/ci/windows-check.sh; docs/process/red-main-prevention-2026-12-11.md): GOOS=windows vet and test compile of the Windows job's packages and the changed ones ---
+# --- Windows build gate (tools/ci/windows-check.sh; docs/process/red-main-prevention.md): GOOS=windows vet and test compile of the Windows job's packages and the changed ones ---
 if command -v go >/dev/null 2>&1; then
   if ! out=$(tools/ci/windows-check.sh 2>&1); then bad "windows-check (GOOS=windows vet / test compile):"$'\n'"$out"; fi
   selftest tools/ci/test_windows_check.py

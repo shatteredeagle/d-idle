@@ -1,6 +1,6 @@
 # The "wrought" host, the decomp containers, and moving oracle work off the worker host (2026-12-11)
 
-> status: current research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.
+> status: point-in-time (marked "current" when written; banner 2027-01-02, dated-name triage; not kept up to date, today's rules are in docs/decisions.md). Original: research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.
 
 Tags: **V** seen today on the machine or in a file (how stated), **S** secondary (a memory note), **U** unverified.
 
@@ -57,6 +57,8 @@ Cannot move (needs the worker host):
 - U: oracle scripts that read files only present in the worker host lab checkout (the private fork's lab patch set); check each script's inputs first.
 
 ## 6. Recommendation
+
+> Outcome: no owner answer is recorded for the three open questions at the end of this section (UNVERIFIED).
 
 1. Leave `wrought-lab` stopped; remove the `wrought` auto-route for `oracle.py` or point it at `d2-decomp`, because the pattern matches our own `oracle` files and would send D2 work to the wrong, down host.
 2. Add `d2-decomp` to `labrun`, run one proof job, then move oracle reruns off the worker host. Keep one job at a time because the box is shared with a resident agent.

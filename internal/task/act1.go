@@ -78,8 +78,7 @@ func stageIs(q string, s Stage) Pred { return func(w World) bool { return w.Ques
 func stageAtLeast(q string, s Stage) Pred {
 	return func(w World) bool { return w.Quest(q).Stage >= s }
 }
-func not(p Pred) Pred         { return func(w World) bool { return !p(w) } }
-func levelAtLeast(n int) Pred { return func(w World) bool { return w.Level >= n } }
+func not(p Pred) Pred { return func(w World) bool { return !p(w) } }
 
 // turnIn runs while the objective is met and the reward is not claimed.
 func turnIn(q string) Pred { return stageIs(q, StageCleared) }
@@ -276,7 +275,7 @@ func cainReportNodes() []Node {
 		stageAtLeast(QCain, StageDone), stageAtLeast(QCain, StageCleared))}}
 }
 
-// Pick words of the three one-time item services. The PLAYER aims them in the UI (docs/design/imbue-socket-ui-2026-12-07.md):
+// Pick words of the three one-time item services. The PLAYER aims them in the UI (docs/design/imbue-socket-ui.md):
 // a step that carries one of these never chooses an item itself; the dialogue layer refuses it (talk.ErrChoiceNeeded) and
 // the quest board spends the reward on the item the player picked (questboard Chunk.Choice).
 const (

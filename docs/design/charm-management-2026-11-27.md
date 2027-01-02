@@ -1,5 +1,7 @@
 # Charm management: carry, pack budget, build wants, Vault and Inventory UI
 
+> status: point-in-time (banner added 2027-01-02, dated-name triage): a dated record, not kept up to date; today's rules are in docs/decisions.md; it was built, see docs/charms.md.
+
 > status: design note, docs only (2026-11-27, agent charms). Nothing here is built. Tags: V = read in this tree at commit 388dcc3da, or a page I fetched (URL given); S = secondary or snippet; U = unverified or from memory. Target: classic 1.14d, not D2R (D2R-only facts are flagged). Consumers: the four cards in section 7.
 
 ## 1. Game facts (classic LoD 1.14d)

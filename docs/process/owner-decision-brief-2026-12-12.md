@@ -1,6 +1,8 @@
 # Owner decision brief for the morning of 2026-12-12
 
-> status: current, docs only, nothing run. Written 2026-12-11 evening from the repo docs and the coordinator log. Tags: V = read in the cited doc this session, S = my reading or arithmetic from V facts, U = uncertain or not found. Classic 1.14d. Items are in the order they block work; a recommendation is mine, not a decision. Where a doc was not on main (item 2 switch doc, branch `agent/longrows`) it is marked.
+> status: point-in-time 2026-12-12, answered or superseded (live source is docs/decisions.md); docs only, nothing run. Written 2026-12-11 evening from the repo docs and the coordinator log. Tags: V = read in the cited doc this session, S = my reading or arithmetic from V facts, U = uncertain or not found. Classic 1.14d. Items are in the order they block work; a recommendation is mine, not a decision. Where a doc was not on main (item 2 switch doc, branch `agent/longrows`) it is marked.
+
+> Q2 (window) and Q3 are answered or superseded: the worker host is open all day (2027-01-01 question 2); the PR cap text 'not counting #855' is superseded (#855 closed 2026-12-27; cap 5 is for fidelity PRs only since 2027-01-02).
 
 ## A. Release path (blocks the 0.1.7 cut and everything queued behind it)
 
@@ -58,7 +60,7 @@
 ### 7. Imbue PR after the oracle rerun; open PR count
 - Question: post the Charsi imbue PR once the game.exe oracle rerun closes risk R1 (the verifier compared against committed game lines, not a fresh run)?
 - Options: post after a clean rerun (expect parent 240 of 300 differ, tip 0; V `oracle-rerun-night-2026-12-11.md`); post now on the existing verification; wait.
-- Recommendation: wait for the rerun. Fix the draft's "How to re-check" first (`mixed` is not a valid third argument), reorder commits so the wand test sits with the fix, and make the test pin the fix (both mutants currently still pass `test_drops`, V per the imbue verification note quoted in the coordinator log). Open PR count: your limit is 5 not counting #855; open now are #855, #1049 (Radament search), #1051 (Council rounds). So #1049 and #1051 use 2 of 5; imbue would be the third. (#1041, #1042 and #1043 are merged: the coordinator log at 09:58 shows #855 as the only other open PR, V.)
+- Recommendation: wait for the rerun. Fix the draft's "How to re-check" first (`mixed` is not a valid third argument), reorder commits so the wand test sits with the fix, and make the test pin the fix (both mutants currently still pass `test_drops`, V per the imbue verification note quoted in the coordinator log). Open PR count: your limit was 5 not counting #855 (history, see the banner); open now are #855, #1049 (Radament search), #1051 (Council rounds). So #1049 and #1051 use 2 of 5; imbue would be the third. (#1041, #1042 and #1043 are merged: the coordinator log at 09:58 shows #855 as the only other open PR, V.)
 - If no answer: imbue stays a draft; the rerun still runs on a night when the host is free.
 
 ## E. Lab hygiene (small, can wait one day)

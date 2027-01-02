@@ -1,0 +1,89 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "forcing.lowlife.chickenband",
+   "title": "Forcing row (card forcing): a hero at about 18 percent life with a potion and a scroll, in a fight, stands between the new chicken line (10) and the old one (25)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "resource.chicken"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 12,
+    "gold": 20,
+    "start": "field",
+    "area": 2,
+    "clear_kit": true,
+    "pack": [
+     {
+      "code": "tsc",
+      "count": 1
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 2
+     }
+    ],
+    "life_pct": 18
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {}
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED by SETUP verbs (setup class generated): level 12, 20 gold, field start in Blood Moor (debug goto 2), one town portal scroll, two healing potions, two Fallen by debug spawn, life brought to 18 percent by pre.life_pct (debug hit, a START value). Mechanics only; no knob is set so the row reads the build's own chicken default (BASE 25, NEW 10).",
+   "notes": "Card forcing (lab lane, owner 2027-01-05). Purpose: the att5 proofs (48280c8af3 vs 3d07c92752) were identical on drill.andariel.clvl19 and the barbarian dual row because no fight there put the hero between the chicken lines of the two trees. What this row forces: the hero starts INSIDE a fight at 14 to 22 percent life (18 asked, slack 4) with a scroll and potions. Expected NEW (chickenPct default 10): no chicken line fires (life above 10): decisions in the window are town-portal (portal-early: life under 40, scroll in hand; rule life-or-belt) or drink-life (rule life-line); no 'early portal skipped ... gate=earlier-rule' line. Expected BASE (chickenPct 25): softcoreReflex answers first, so action=drink-life with rule=chicken-line at life_pct 18, plus 'combat early portal skipped ... gate=earlier-rule' (the portal-early rung is never reached). With neither potion nor scroll BASE would log action=chicken; this row keeps both so the hero is not left to die, and the chicken action is asserted absent anyway. NOT staged on purpose: in a staged boss fight both trees use the encounter row's chicken line (10 for Andariel; stagedTune in 48280c8af3 vs the same assignment inline in 3d07c92752, V read of fighter.go at both commits), so the 10 to 25 band cannot separate them there. The boss-finish half (nearly dead boss under the portal-early line) is NOT forced here: boss-finish (a89091e4a7, stagedfix) is already an ancestor of 3d07c92752 (V git merge-base), so that pair of trees cannot differ on it, and no scenario op sets a boss's life (the fork verb `debug mon set <id> life` exists, docs/cheats.md, but needs a live unit id and has no pre field; trigger.api calls only reach the bot's HTTP listeners, not debug verbs). Read by hand in bot.log: lines starting 'combat decision action=' with life_pct 11 to 25 (log attributes are printed sorted: action first, rule after life_pct). U: not run live; whether the Fallen leave the hero at 18 percent long enough for one decision is shown only by a run; a void setup (no decision line in the window) fails the first assert, it is not a pass. measures (genlabel, not merged, no field yet): chicken line 10 vs 25 in a field fight at low life.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision action=(town-portal|drink-life|drink-rejuv) .*\\blife_pct=(1[1-9]|2[0-5]) ",
+     "min": 1,
+     "why": "void-setup guard: the hero made an acting survival decision inside the 11 to 25 percent band (passes on both trees)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision action=chicken .*\\blife_pct=(1[1-9]|2[0-5]) ",
+     "max": 0,
+     "why": "NEW: no chicken exit between the new line (10) and the old one (25)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat decision .*\\blife_pct=(1[1-9]|2[0-5]) .*rule=chicken-line",
+     "max": 0,
+     "why": "NEW: the chicken-line rule does not decide at 11 to 25 percent; BASE answers drink-life with rule chicken-line here (RED on BASE)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat early portal skipped .*gate=earlier-rule .*life=(1[1-9]|2[0-5]) ",
+     "max": 0,
+     "why": "NEW: the portal-early rung is reached at this life (scroll in hand); BASE never reaches it because the chicken rung answers first"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}

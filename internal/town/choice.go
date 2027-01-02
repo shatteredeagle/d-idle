@@ -13,7 +13,7 @@ import (
 	"d2lod-bot/internal/plandata"
 )
 
-// The item choice (docs/design/imbue-socket-ui-2026-12-07.md, card C2): the player picks the item of Charsi's imbue,
+// The item choice (docs/design/imbue-socket-ui.md, card C2): the player picks the item of Charsi's imbue,
 // Larzuk's sockets and Anya's personalize in the UI. This file is the town's side: the list of items a service can take
 // (Town.ChoiceCandidates, the split of PickImbue and PickSocket), the take-off of a worn pick (PrepareChoice) and the walk
 // to the NPC (WalkToService). The talk layer (internal/talk/choice.go) turns it into the board's ChoiceSource.

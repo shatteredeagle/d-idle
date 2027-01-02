@@ -1,9 +1,12 @@
 # Standing route sweeps: prove every Act 1 and Act 2 quest and area
 
+> Act 2 segments are regression evidence, never progress toward "Act 2 proven" (freeze, per-act rule 2027-01-01; "act proven" = earned entry to Act 3). Act 1 segments are unaffected.
+
 > status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S = derived or offline, U = not shown. The coverage matrix is generated: [route-coverage-2026-12-04](../research/route-coverage-2026-12-04.md). The first run is [route-sweep-first-2026-12-04](../probes/route-sweep-first-2026-12-04.md). Rules that bind a measuring card: [variable-control](variable-control.md) and [labels-and-claims](labels-and-claims.md).
+> Window text superseded 2027-01-01 (owner): the worker host is open all day (docs/decisions.md section 2027-01-01).
 
 ## 1. What it is for, and what it is not
-The long 24 to 72 hour soaks start only after Act 2 is proven. The sweeps prove it a stretch at a time, every night, on many fresh seeds, and keep a trend: navigation errors, quest bugs (a step stalled, a hold refused, a hand-in failed, the board never started the chunk), parks and stalls. A kill of the boss is the goal of a boss segment; deaths and potions do not matter, behaviour failures do (memory d2-solid-build-definition).
+The long 24 to 72 hour soaks start only after Act 2 is proven. The sweeps guard it a stretch at a time, every night, on many fresh seeds, and keep a trend: navigation errors, quest bugs (a step stalled, a hold refused, a hand-in failed, the board never started the chunk), parks and stalls. A kill of the boss is the goal of a boss segment; deaths and potions do not matter, behaviour failures do (memory d2-solid-build-definition).
 - Every run is EXPLORATORY and SETUP before the run (level, gold, quest and waypoint words, the fixed gear tier of the level), through the ledger, `writes after start: 0` (the `no_writes` assertion). Act 2 segments also have a CHEATED position (a field start inside Lut Gholein, as the drills have: a hero cannot be saved in Act 2 without a played save). Route evidence only: never a claim about a solid build, a balance number or a release gate. The seeds (700 to 799, `data/seeds/heldout.json` key `sweeps`) are regression seeds, reusable, never held out.
 - The clock is virtual minutes; wall minutes are a VOID cap only (a run cut by it is VOID and is run again with the same seed).
 

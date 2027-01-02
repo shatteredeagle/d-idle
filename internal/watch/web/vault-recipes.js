@@ -1,4 +1,4 @@
-// The Horadric Cube's recipe book (card vaultrecipes; docs/design/vault-tabs-2026-11-28.md section 12.1). A sheet of the
+// The Horadric Cube's recipe book (card vaultrecipes; docs/design/vault-tabs-design.md section 12.1). A sheet of the
 // recipes the game's cube knows, from GET /api/vault/recipes: a recipe the hero has not worked out shows its name and
 // output and "???" for its ingredients (the server sends none); a worked-out one shows its ingredients and a small
 // "discovered" mark. The Can make now filter is an earned unlock: locked (lock icon and "earned unlock") until the server

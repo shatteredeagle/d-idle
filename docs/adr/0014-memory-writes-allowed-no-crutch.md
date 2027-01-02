@@ -1,5 +1,5 @@
 ---
-status: accepted (amended 2026-11-21 by ADR 0029: a fifth write purpose, a player-paid vault cost)
+status: accepted (amended 2026-11-21 by ADR 0029: a fifth write purpose, a player-paid vault cost); CHEATED here means run integrity (tampered run); the wider 2027-01-01 meaning is in GLOSSARY and docs/decisions.md section 2027-01-01
 date: 2026-11-02
 decision-makers: user
 ---
@@ -16,6 +16,9 @@ Reading is always allowed. Writing is allowed for four purposes: SETUP, INSTRUME
 The CRUTCH RULE: the bot's play never depends on memory writes. In a measured run (gate, soak, baseline, fidelity) there is no gameplay-affecting write after the start; setup writes come before and are declared. Otherwise the run is CHEATED, reported and never counted. Each soak or gate record carries `writes after start: N`; a feature is done only when its live drill passes with writes disabled. Injected code is INSTRUMENTATION only and needs the user's go per hook set.
 
 ## Consequences
+
+> Character creation: see the provenance rule (docs/probes/test-characters.md) and docs/process/test-heroes.md; created test characters are allowed through the OOG tooling since 2026-11-07.
+
 
 * Enforcement: `d2cheat runstart` and `d2cheat ledger --since-run` (card memrules); the gate judge in the private repo should read the same count.
 * Delta spec: lab-rules requirements "Memory access" and "Crutch rule" (card memrules).

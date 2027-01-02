@@ -16,7 +16,7 @@ ordinal: 546000
 card: "specfix"
 lane: next
 owns:
-  - "docs/design/legit-hero-generator-2026-11-28.md"
+  - "docs/design/legit-hero-generator.md"
   - "docs/process/test-heroes.md"
   - "docs/process/gamecode-guard.md"
 exclusive: []

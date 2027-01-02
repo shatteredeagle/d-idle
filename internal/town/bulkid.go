@@ -11,7 +11,7 @@ import (
 	"d2lod-bot/internal/loot"
 )
 
-// BulkID wires the bulk identify chore (docs/design/bulk-identify-2026-11-18.md): the policy, the filter table and the
+// BulkID wires the bulk identify chore (docs/design/bulk-identify.md): the policy, the filter table and the
 // journal that survives a restart. The chore never starts a visit of its own.
 type BulkID struct {
 	Filter   *bulkid.Filter

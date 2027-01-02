@@ -6,7 +6,7 @@ enforced_by: prose
 ---
 # Proposed contract text: m3-andariel (act1-campaign)
 
-> status: PROPOSED, not in force. Converted at OpenSpec removal stage 3 from the delta spec of card `m3-andariel` (git tag `openspec-final`, path `openspec/changes/m3-andariel/specs/act1-campaign/spec.md`). When the work lands, the branch that implements it folds this text into `docs/contracts/act1-campaign.md` and deletes this file. Backlog task: title starts with `m3-andariel:`.
+> status: PROPOSED, not in force; the kit numbers here are proposals, merc-policy and docs/knobs.md own the kit. Converted at OpenSpec removal stage 3 from the delta spec of card `m3-andariel` (git tag `openspec-final`, path `openspec/changes/m3-andariel/specs/act1-campaign/spec.md`). When the work lands, the branch that implements it folds this text into `docs/contracts/act1-campaign.md` and deletes this file. Backlog task: title starts with `m3-andariel:`.
 
 # Act 1 campaign specification
 

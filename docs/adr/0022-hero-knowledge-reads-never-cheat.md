@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; "never cheat" means run integrity (ADR 0014); the 2027-01-01 setup split is in GLOSSARY (CHEATED)
 date: 2026-11-19
 decision-makers: user (popup, Fable review 2026-11-19)
 ---
@@ -16,6 +16,8 @@ What the hero may know about a level was open (Q5). Without level layout the her
 K1: the fork may expose the level room layout and the quest-object rooms on entry as a READ-only verb. General rule: any engine fact exposed as a read never makes a run CHEATED. Writes still follow ADR 0014 and the crutch rule.
 
 ## Consequences
+
+- Note 2027-01-01: CHEATED is split (docs/decisions.md section 2027-01-01); reads stay outside both halves. What the hero may act on from reads is scoped by the 2026-12-28 line (Q2 scope: quest objects, waypoints, exits and named bosses on arrival yes; ordinary monster packs of rooms not yet up no).
 
 - The crutch rule in AGENTS.md is unchanged for writes; reads of engine state are allowed in measured runs.
 - The read verb is part of the fork and flag-gated like other verbs; it is recorded in the run record.

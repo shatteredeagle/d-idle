@@ -1,5 +1,5 @@
 {
-  "_note": "Vault tabs (design docs/design/vault-tabs-2026-11-28.md, card tabplace). EVERY number here is a PLACEHOLDER (U) owned by the user: grid size, starting tabs, stack depth, caps, prices. Type codes are game item type codes; item sizes and type membership are NOT here, they come from the game tables at runtime. Codes tagged U where not yet checked against the tables on the worker host.",
+  "_note": "Vault tabs (design docs/design/vault-tabs-design.md, card tabplace). EVERY number here is a PLACEHOLDER (U) owned by the user: grid size, starting tabs, stack depth, caps, prices. Type codes are game item type codes; item sizes and type membership are NOT here, they come from the game tables at runtime. Codes tagged U where not yet checked against the tables on the worker host.",
   "v": 1,
   "grid": {"cols": 8, "rows": 12},
   "stackDepth": 5,

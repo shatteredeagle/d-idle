@@ -55,6 +55,11 @@
    "tier": "T2",
    "source": "catalogue"
   },
+  "boss.finish.andariel": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "board.auto.chain-safe-only": {
    "tier": "T3",
    "source": "map",
@@ -1536,6 +1541,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "forcing.lowlife.chickenband": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "loadout.paladin-example-fresh": {
    "tier": "T4",
    "source": "map",
@@ -2242,11 +2252,6 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "savepoint.corpse-inplace": {
-   "tier": "T3",
-   "source": "map",
-   "note": "not in the catalogue; tier full mapped"
-  },
-  "merc.down-unaffordable-stays": {
    "tier": "T3",
    "source": "map",
    "note": "not in the catalogue; tier full mapped"

@@ -41,11 +41,6 @@ func (in *Installer) logf(f string, a ...any) {
 	}
 }
 
-func (in *Installer) desktop() string {
-	// Proton's default user inside the prefix is "steamuser". VERIFIED.
-	return filepath.Join(in.Cfg.PrefixDir, "pfx", "drive_c", "users", "steamuser", "Desktop")
-}
-
 func (in *Installer) patchPath() string {
 	d := in.PatchDir
 	if d == "" {
@@ -103,25 +98,6 @@ func (in *Installer) Steps() []Step {
 			Verify: in.verifyVersion,
 		},
 	}
-}
-
-// Run executes the plan: for each step, skip if Verify passes, else Do then Verify.
-func (in *Installer) Run(ctx context.Context) error {
-	for _, s := range in.Steps() {
-		if s.Verify() == nil {
-			in.logf("%s: already done", s.Name)
-			continue
-		}
-		in.logf("%s: running", s.Name)
-		if err := s.Do(ctx); err != nil {
-			return fmt.Errorf("%s: %w", s.Name, err)
-		}
-		if err := s.Verify(); err != nil {
-			return fmt.Errorf("%s: verify: %w", s.Name, err)
-		}
-		in.logf("%s: ok", s.Name)
-	}
-	return nil
 }
 
 func needFile(p string) error {

@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Offline tests of the item choice board state (card choiceboard, docs/design/imbue-socket-ui-2026-12-07.md). The quest is
+// Offline tests of the item choice board state (card choiceboard, docs/design/imbue-socket-ui.md). The quest is
 // Tools of the Trade with its chunk flagged `choice` per case: the state machine does not care which of the three services
 // it is, the data flag decides, and the two builds (Sorceress, Paladin) prove nothing in it is class bound.
 

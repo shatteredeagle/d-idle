@@ -456,7 +456,7 @@ type Stager interface {
 // FightTuner is the optional Actions extension that lets a row replace the fighter's own leave-game line for the
 // duration of the fight (G1). The returned func restores it.
 type FightTuner interface {
-	BossSurvival(chickenPct int) (restore func())
+	BossSurvival(chickenPct, finishBossPct int) (restore func())
 }
 
 // pickEncounter returns the row of the boss that fits the hero best (class over style over unscoped). The winner decides
@@ -705,7 +705,7 @@ func (r *runner) tune() func() {
 	}
 	undo := []func(){}
 	if t, ok := r.a.(FightTuner); ok {
-		undo = append(undo, t.BossSurvival(r.enc.ChickenPct))
+		undo = append(undo, t.BossSurvival(r.enc.ChickenPct, r.enc.NoRetreatBossPct))
 	}
 	if y, ok := r.a.(RetreatYielder); ok && r.o.Behaviour {
 		undo = append(undo, y.YieldBelow(r.yieldLine))

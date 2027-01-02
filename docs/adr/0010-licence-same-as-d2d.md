@@ -1,9 +1,11 @@
 ---
-status: accepted
+status: accepted; the fork is also on the public GitHub fork (0003 amendment 2026-11-07); patches still never enter this repo
 date: 2026-10-30
 decision-makers: user, coordinator
 ---
 # 0010: d2lod-bot is licensed under the same licence as d2d (GPL-3.0-or-later)
+
+> status: amended 2027-01-05 (owner): third-party Go modules are now allowed with a licence check, see docs/process/dependencies.md; the licence itself is unchanged.
 
 ## Context and Problem Statement
 
@@ -33,7 +35,7 @@ Third-party code policy:
 * No code copied from projects without a compatible licence. Redivivus has no licence: numbers and paths only (V-S, per THIRD_PARTY/prior-art notes; not re-checked here). Kolbot has no licence file: ideas only. Tyniann is source-available (UNVERIFIED terms): ideas only, check before release.
 * D2MOO is MIT (V, `gh api repos/ThePhrozenKeep/D2MOO --jq .license`, 2026-10-30), GPL-compatible; copying would still need its notice kept. Decompiled Blizzard code never enters the repo.
 * The zlib-licensed explode port (internal/data/mpq/explode.go) is GPL-compatible; keep its notice.
-* The Go module has no third-party dependencies (V: `go list -m all` prints only d2lod-bot), so no dependency licence conflicts.
+* The Go module had no third-party dependencies on 2026-12-xx (V: `go list -m all` printed only d2lod-bot). From 2027-01-05 dependencies are allowed with a licence check per docs/process/dependencies.md.
 
 ### Open follow-up question for the user
 

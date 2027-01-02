@@ -12,17 +12,19 @@ adr: [0009, 0013, 0015]
 # Soak gates contract
 
 ## Purpose
-Numeric pass criteria for the d2d gate ladder (Gate 1 2 h, Gate 2 8 h, Gate 3 24 h; the old G1/G2 names are retired, see docs/decisions.md Current truth) and the health guard that decides when a soak may start, so a run is judged by numbers and not by opinion. Evidence: docs/review-strategy.md (G1 criteria), docs/soak24.md section 3 (profile m24), docs/g1-log.md (attempt log), docs/plan/plan-v2.md section 5.
+Numeric pass criteria for the d2d gate ladder (Gate 1 2 h, Gate 2 8 h, Gate 3 24 h; the old G1/G2 names are retired, see docs/decisions.md Current truth; G2 to G8 are also the release gates of `release/gates.json`, the retired meaning is the Game.exe soak) and the health guard that decides when a soak may start, so a run is judged by numbers and not by opinion. Evidence: docs/review-strategy.md (G1 criteria), docs/soak24.md section 3 (profile m24), docs/g1-log.md (attempt log), docs/plan/plan-v2.md section 5.
 
 > status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: d2d-container-soak (superseded by ADR 0015, container deferred; stays on its card, not folded)
 
 ## Requirements
 
 ### Requirement: Gate 2 and Gate 3 meaning and floors
-Gates 2 and 3 SHALL judge stability and economy (goal G-C); progression to Andariel dead and Act 2 is goal G-B (milestone time per seed), not a pass condition. Gate 2 SHALL reach clvl 16, meet the Andariel criterion at clvl 14+, hire the merc and keep gold moving; while boss.andarielHold is on, reaching the Andariel gate meets it, after the lift an attempt is required. Source: plan-v2 s5, s10; ADR 0013. Reconciled 2026-11-04 (source: 2026-11-04-andarielspec, decision 6).
+Gates 2 and 3 SHALL judge stability and economy (goal G-C); progression to Andariel dead and Act 2 is goal G-B (milestone time per seed), not a pass condition. Gate 2 SHALL reach clvl 16, meet the Andariel criterion at the class-row floor (docs/knobs.md; the older clvl 14+ is history, see the merc-policy status note), hire the merc and keep gold moving; while boss.andarielHold is on, reaching the Andariel gate meets it, after the lift an attempt is required. Source: plan-v2 s5, s10; ADR 0013. Reconciled 2026-11-04 (source: 2026-11-04-andarielspec, decision 6).
+
+> Note 2027-01-01 (audit): the floors 14 and 17 in the Andariel scenarios below are history (class-row floors, every class 11, and `quests.andarielGateLevel` 0 ship; docs/knobs.md owns them; see the merc-policy status note). Prose note only.
 
 #### Scenario: Cheated run
-- **WHEN** a run used cheated gold or cheated levels
+- **WHEN** a run used cheated gold or cheated levels (terminology 2027-01-01: gold and levels are the quantities Gates 2 and 3 judge, so a setup that hands them over is CHEATED in the split of GLOSSARY; a generated setup that hands over neither is not)
 - **THEN** it does not count toward any gate
 
 #### Scenario: Interim evidence
@@ -94,6 +96,8 @@ The soak harness SHALL raise a critical alert when the bot RSS exceeds 8192 MB o
 ### Requirement: Start guard
 A soak start MUST be refused when free disk is under 10 GB, when the 1-minute load exceeds the backstop 28, or when `tools/capacity.sh --add <soak cost>` prints `NO`; there is no fixed slot cap. A multi-hour soak is also a big run (lab-rules spec). Source: docs/soak24.md section 2; docs/process/worker-capacity.md (code change to soak24.sh is a follow-up, S).
 
+> Note 2027-01-01 (owner, Q16): the load backstop and the `capacity.sh` check are machine guards, not a load policy (whether `capacity.sh` still gates is OPEN, see the lab-rules note; until the owner says, treat its NO as advice); lab arms have no load gate and the big-run announcement rule is superseded (decisions.md section 2027-01-01). Prose note only.
+
 #### Scenario: Busy host
 - **WHEN** the predicted idle+nice after adding the soak is under 25 %
 - **THEN** `soak24.sh start` refuses with the capacity.sh output
@@ -123,6 +127,8 @@ A verdict MUST be PASS only when `report.txt` says PASS with exit 0; NO-DATA (ex
 ### Requirement: Death and exit invariants
 A seed SHALL violate DEATHS on more than 15 deaths per 1000 kills from 150 kills, on 3 deaths in 30 min without a clvl gain or 5 in 60 min, or on a death with no progress within 10 virtual min; RESTARTS on any bot restart; EXIT on an end under 95 percent of the requested hours, a non-zero exit or a recovered panic. Source: death-rule FAIL-1 and FAIL-3 (D); soakfix early end 95 percent (D); recovery window (J).
 
+> Note (audit): these numbers are copies; `death.ratePerK` and the related knobs in docs/contracts/death-rule.md and docs/knobs.md own them. Prose note only.
+
 #### Scenario: Early end
 - **WHEN** 3 virtual hours were requested and the command exited after 1
 - **THEN** the seed is VIOLATED with EXIT; a log with no end marker and no requested length is `open`, not violated
@@ -146,7 +152,7 @@ Seeds 16 to 23 SHALL be holdout seeds, never used for tuning, fitting or diagnos
 - **THEN** the report says `group holdout: none ran` and the COVERAGE line shows holdout none
 
 ### Requirement: Gate ladder on d2d
-Release gates SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). Cheated gold or levels never count. The 8 h and 24 h rungs run on Linux and Mac; on Windows the stable release needs only a smoke run (30 min), not an 8 h soak. Source: ADR 0013; user decision 2026-12-10 (Windows soak, not a hard gate); docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
+The d2d soak gates (not the release gates G1 to G8 of ADR 0037) SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). A run whose gold or levels were written never counts (the quantity under test). The 8 h and 24 h rungs run on Linux and Mac; on Windows the stable release needs only a smoke run (30 min), not an 8 h soak. Source: ADR 0013; user decision 2026-12-10 (Windows soak, not a hard gate); docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
 
 #### Scenario: Skipping a rung
 - **WHEN** Gate 1 has not passed on a build
@@ -385,4 +391,4 @@ Owner of these values is this contract (the user approves them); the tests named
 
 ## Pending deltas (not in force)
 
-- d2d-container-soak (open, proposed): ADDED "d2d container one-slot 24 h soak". Superseded by ADR 0015 item 5 (container deferred until Gate A passes); stays on its card.
+- d2d-container-soak (open, proposed): ADDED "d2d container one-slot 24 h soak". Superseded by ADR 0015 item 5 (container deferred until Gate A passes; the tester build has been the d2d container since 2026-11-06, UNVERIFIED whether this card is still deferred); stays on its card.

@@ -23,7 +23,7 @@ owns:
   - "internal/d2/respectoken_test.go"
   - "internal/bot/respec.go"
   - "docs/quest.md"
-  - "docs/design/respec-2026-11-30.md"
+  - "docs/design/respec-free-akara.md"
 exclusive: []
 contracts: []
 result: "Comments and docs now say quest word 41 reads 0x2001 after the free respec is used (V live from the respecdriver probe, lab d2d, not game.exe) and the Akara confirm menu is header, ok, cancel. The reader already treated bit 0 as used, so behaviour is unchanged; the test now pins 0x2001 as used (normal slot used, nightmare open, hell closed). Verified offline only. [bclean-verify2 2026-12-20] Verified live: word 41 reads 0x2001 after the free respec was seen on the lab d2d in the respecdriver probe; the card is comments and docs plus an already correct reader."
