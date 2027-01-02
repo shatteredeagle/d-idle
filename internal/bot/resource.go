@@ -96,7 +96,9 @@ func (r *Runner) tripVerdict(s *d2.Snapshot) resource.Trip {
 			trip = resource.Trip{Go: true, Method: resource.ByWalk, Reason: "empty quiver, ammo affordable"}
 		}
 	}
-	return r.askTrip(s, in, rt, trip)
+	trip = r.askTrip(s, in, rt, trip)
+	r.noteTripVerdict(in, trip)
+	return trip
 }
 
 // askTrip is point t1.town.trigger (docs/t0-slice.md): the policy's verdict is the answer until the ladder (when on)
