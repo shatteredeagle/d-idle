@@ -17,7 +17,7 @@ card: "dtlog-trip"
 epic: epic-decisiontree
 serves: "infra"
 no_milestone: "decision-tree review 2027-01-02, owner decisions 2027-01-03"
-branch: agent/dtlog-trip
+branch: agent/dtlogtrip
 lane: now
 verify_by:
   - "unit-only"
@@ -26,8 +26,19 @@ verified: U
 owns:
   - "internal/resource/town.go"
   - "internal/town/trip.go"
+  - "internal/resource/tripinput.go"
+  - "internal/bot/tripinput.go"
+  - "internal/bot/tripinput_test.go"
+  - "internal/bot/lifelog.go"
+  - "internal/bot/resource.go"
+  - "internal/bot/kitgate.go"
+  - "internal/bot/runner.go"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC3 (commands-only dtpairrows pair on the logging build) is a lab run, not done here; the unit test proves only that the verdict is built before the log text"
+result: "Logging only, merged-not-verified-live. The existing `town trip` line (goal.go choresStep, questboard.go quest guard) gains input=<json resource.TripRecord: the resource Input TownTripTrigger read, its verdict, the kit read with minimums, gold bases pack/stash/policy/last-trip, latch states> and tune=<hash>. Line count of touched sites 1 -> 1 (no new line type). Logged fields on that line 10 -> 12 attributes (the 10 trigger attributes + input + tune), 221 -> 602 bytes (Sorceress), 204 -> 568 (Barbarian). Trip inputs logged: 9 trigger scalars -> the full Input (about 35 non-zero-stripped fields) plus 4 verdict, 8 kit, 4 basis, 9 latch fields. Not covered: the in-town heal-below-resume-line, repair and the `trip budget: trip done` line stay as they were; a trip whose verdict was not made in the same 5 s tick (quest guard path) logs basis and latches only. No knob, no behaviour change, config_hash untouched."
+evidence: "go test -p 1 -count=1 -run TestTripInput ./internal/bot (round trip, replay of TownTripTrigger on the decoded input equals the logged verdict, stale guard, line bytes; Sorceress + Barbarian)"
 ---
 
 ## Description
@@ -38,8 +49,8 @@ Source: docs/research review of 2027-01-02 (systemic decision-tree review, secti
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Log record carries: one trip input record per change of the trip verdict: the resource input, the kit read, the gold basis and the latch states
-- [ ] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
+- [x] #1 Log record carries: one trip input record per change of the trip verdict: the resource input, the kit read, the gold basis and the latch states
+- [x] #2 The change replaces an existing lossy line instead of adding a parallel one; line-count of the touched log sites before and after in the result
 - [ ] #3 Proven neutral: commands-only pair identical on a pairable row (dtpairrows) with the logging build against the base build
-- [ ] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
+- [x] #4 No new knob, no behaviour change; go vet and go test -p 1 of the touched packages
 <!-- AC:END -->
