@@ -1,10 +1,12 @@
-# PR candidate evidence pack: a state put with length 0 has no end (Taunt) (fid/timedstate-d4-r1)
+# PR candidate evidence pack: a state put with length 0 has no end (Taunt) (fid/timedstate-d4-r2)
 
 > status: narrowed 2026-12-23 (card d4narrow, TASK-75715) after the independent verifier (`docs/upstream/verifier-timedstate-d4-2026-12-23.md`, verdict INCOMPLETE, not refuted, GO on the narrowed claim once gate 4 is done). The claim below is the narrowed one; the old wording ("game.exe's Taunt has no end") is withdrawn. Earlier status: current, 2026-12-23 (card tsd4pack, TASK-75555, Sonnet; offline: no game, no d2d slot, no live drill; nothing pushed to GitHub or posted). Parent: `timedstate-d4-gate.md` (verdict: harness missing), `covstates2-trace.md` (D4). The fork branch is private; the commit below is on the private remote.
 
+> status update 2027-01-04 (card d4packfix, TASK-76400): rebased to r2 (`fid/timedstate-d4-r2`, tip `2a2c4fd8e`, upstream base `578d3e3ef`) and edited per the round-2 verifier (INCOMPLETE, not refuted; the report is in the coordinator's cache, its wording is used verbatim in 8a). The r2 test re-run is in `docs/upstream/timedstate-d4-r2-tests.md`. Where a section below still names r1 (`f92130072`, `4c5eb09ce`) it says so: that is the history of the measured gate-4 run.
+
 PROOF: incomplete
 
-Reason: gate 4 result is in (`docs/upstream/d4-gate4-result.md`, card d4gate4b): the scripted state hashes base vs tip are identical everywhere except the Taunt scenario; there only the taunted Zombie differs at frames 25 and 26 (its curse end time: base now + 25 x 40 ms, tip never ends), then its core and more sections from frame 50 and player sections by frame 1000 (S, lab debug run on the private fork; the downstream fields are not split further, U). Gate 4 as worded here ("nothing else moved", "confined to the curse field") is NOT strictly true: the PR claim must be worded as "Taunt never ends, like game.exe" and must name the downstream behaviour change. Five of the six exit-77 tests exit 0 on base and tip; `test_sk_resist` is an oracle mode (exit 77 by design), d2d-to-d2d identical, game.exe half not run (S). Gate 2 passes for the narrowed claim (section 5). Gate 5: the verifier report exists (INCOMPLETE because of gate 4, no finding against the claim). Recommendation: no go until the owner decides on posting with the claim worded as above and pr_guard is re-run; R4 (live drill, section 7) is no longer needed for gate 2.
+Reason (round 2, 2027-01-04): the claim is the narrowed one with the owner's wording "Taunt never ends, like game.exe" plus its downstream effect (8a). Gate 2 passes (section 5); gate 5 has two verifier rounds (round 2: INCOMPLETE, not refuted, GO once the edits and the r2 test re-run are in; both are in: `docs/upstream/timedstate-d4-r2-tests.md`). REMAINING before PROOF can read complete: (1) gate 7: the committer of the r2 commit must be the owner, set by the owner at post time (section 9; never forged here); (2) gate 4: the scripted state hashes (`docs/upstream/d4-gate4-result.md`) were measured on the r1 base `4c5eb09ce`, not on r2; they are carried over from the r1 base, decision for the coordinator (section 8b). Gate-4 result as measured on r1 (S, lab debug run on the private fork): identical everywhere except the Taunt scenario; there only the taunted Zombie differs at frames 25 and 26 (its curse end time), then its core and more sections from frame 50 and player sections by frame 1000 (the downstream fields are not split further, U). Every post needs the owner's go; the SR/upstream cap applies.
 
 ## 1. The claim (one sentence, narrowed)
 
@@ -16,12 +18,12 @@ Fix (one line plus a comment, `components/game/fight/strike.cpp` in the curse do
 
 | Item | Value |
 |---|---|
-| Fork branch (private remote only) | `fid/timedstate-d4-r1`, one commit on upstream `4c5eb09ce` (upstream main of 2026-12-23, fetched), tip `f92130072` |
-| Files | `components/game/fight/strike.cpp` (+3 -1), `tests/game/test_state_length.cpp`, `tests/state_length_cases.inc` (300 frozen game.exe answers), `tools/emu/state_length.py` (the oracle), `tools/emu/README.md` (one row) |
+| Fork branch (private remote only) | `fid/timedstate-d4-r2`, one commit on upstream `578d3e3ef`, tip `2a2c4fd8e` (V: read in the fork repo). The r1 branch (`fid/timedstate-d4-r1`, tip `f92130072`, base `4c5eb09ce`) is the history of the gate-4 run only |
+| Files | `components/game/fight/strike.cpp` (+3 -1, V `git diff --stat 578d3e3ef fid/timedstate-d4-r2`: 5 files, 739 insertions, 1 deletion), `tests/game/test_state_length.cpp`, `tests/state_length_cases.inc` (300 frozen game.exe answers), `tools/emu/state_length.py` (the oracle), `tools/emu/README.md` (one row) |
 | Our copy of the oracle | `tools/emu/tsd4_fight.py` (this repo, same file; the fork's `state_length.py`) |
-| Commit author | the owner's noreply identity, no Claude trailer, body 3 lines, `Agent: Claude Code` (contract rule, V read of `git log`) |
-| pr_guard | `python3 tools/pr_guard.py upstream/main`: `0 FAIL, 0 WARN` (V run) |
-| `tools/presubmit.py --quick` | printed nothing (V run) |
+| Commit author and committer | author: the owner's noreply identity, no Claude trailer, body 3 lines, `Agent: Claude Code`. COMMITTER of `2a2c4fd8e` is `Claude <noreply@anthropic.com>` (V read, `git log --format='%an|%cn'`; the r1 commit had the owner as committer, the cherry-pick onto r2 changed it). Gate 7 needs authored AND committed as the owner: **committer set by the owner at post time** (step in section 9; this pack and its agents never rewrite the commit or forge an identity) |
+| pr_guard | `python3 tools/pr_guard.py upstream/main`: `0 FAIL, 0 WARN` (V run on r1; S on r2, rebase result; not re-run here) |
+| `tools/presubmit.py --quick` | r1: printed nothing (V run). r2: see `docs/upstream/timedstate-d4-r2-tests.md` |
 
 The harness this pack rests on is new: the old `cs2_run.sh` d2d-real binary no longer builds (`Monster::cry` was removed). `test_state_length` casts each put through `Fight::spot`, the real curse do (`kCurse` / `kTaunt` arm of `strike.cpp`), on a Monster in range, with typed-in Skills rows (`d2d::test::TestData`: made-up rows, no game data) and `auralen` set to the case's length; it reads `monster.curse` after every put.
 
@@ -54,7 +56,7 @@ Related tests, run on the fixed branch (V run): `test_curse_gates`, `test_curse_
 ## 4. Commands (worker host with the game data; paste in this order)
 
 ```sh
-cd <fork checkout> && git switch fid/timedstate-d4-r1
+cd <fork checkout> && git switch fid/timedstate-d4-r2
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C build test_state_length
 cd tools/emu && uv sync && export D2_MPQ_DIR=/path/to/data
 set -o pipefail
@@ -65,7 +67,7 @@ uv run python state_length.py cmp game.tsv d2d.tsv          # tip: cases 100000,
 uv run python state_length.py focus 100000 7 > f.tsv        # then the same three steps
 uv run python state_length.py pairs 0 0 > p.tsv             # then the same three steps: 109230 cases
 ../../build/tests/test_state_length                          # OK: a state put with length 0 has no end
-git checkout 4c5eb09ce -- ../../components/game/fight/strike.cpp   # the parent's rule: 16950 / 81379 / 18930 differ
+git checkout 578d3e3ef -- ../../components/game/fight/strike.cpp   # the parent's rule (r2 base): differing counts in the tests doc
 ```
 
 In this repo (same oracle, same inputs): `tools/emu/run-py.sh tsd4_fight.py gen|focus|pairs ...` and `game`, `cmp` (worker host, `tools/agentrun.sh`).
@@ -78,14 +80,14 @@ In this repo (same oracle, same inputs): `tools/emu/run-py.sh tsd4_fight.py gen|
 | C2 | Taunt's do (`FUN_005d8570`) passes the calc as the put's length, unchanged | V read 0x5d8570..0x5d86e8 (no clamp), V run for the put it calls | not emulated end to end this pass (the do's put wrapper `FUN_005c35c0` is read, not run) |
 | C3 | `FUN_0056e970` stores an end only when length is not 0 | V read 0x56eb00..0x56eb1c, V run (node end 0 for length 0 in 100k+ sequences) | hooked in the oracle: the node list, the scheduler call, the state flags; the rule itself is the real code |
 | C4 | a refresh with length 0 leaves the old end (Taunt never has a finite old end) | V run | d2d overwrites the end on a same-level refresh; for Taunt the value is the same (`~0u`) |
-| C5 | no timed end and no generic sweep ends the node (the claim as narrowed) | **V read** (verifier section 3: node freed only through `FUN_00626c00`; `FUN_00627460` needs bit 2, `FUN_006272e0` needs flag 4, the put sets neither for length 0; the death sweep `FUN_00627540` ends it at death, d2d too; group, remhit, skill-row-state, curse-slot and fixed-state removers do not match state 27; no `push 0x1b` feeds a remove) | the full "nothing else removes it" is NOT claimed: about 8 removers and the state-list and indirect-call residual stay **U** (L7) |
+| C5 | no timed end and no generic sweep ends the node (the claim as narrowed) | **V read + D**: no remover that can name state 27 for a hostile monster: V read for the 40 node removers (state sources classified in `timedstate-d4-c5-trace.md` Q3), D for the tables (name scan, States flag columns), I for the closure; the one table-driven end for a curse node is `FUN_005cec90` (Cleansing stat 110), which an enemy is never a target of (S: palaura filter 0x12003). `FUN_005cedc0`'s record +0x48 (U2) is closed for the aura do `FUN_005cf010` (V read, round 2: record +0x48 = skill row +0x94 passivestate, 0x5cf0a3..0x5cf0b2; D: no Skills.txt row names taunt there); the other five callers' +0x48 sources are not read (I, table argument) | residual U1 (the AI function's indirect calls), U3 (the 15 register-state end setters), U4 (convert-then-Cleansing), U6 (numeric state ids): `timedstate-d4-c5-trace.md`. The folded call graph is not evidence |
 | C6 | d2d's floor is exactly this line | V read (`strike.cpp`), V run (the before count) | |
 
 What is proven (gate 2, narrowed): "d2d ends Taunt at 25 frames; game.exe's put gives a length-0 state no end and its end sweep never ends it", which is the rule difference the fix removes. If a live drill (R4) ever showed the state ending some other way (a think, a target loss), the fix would still be right for the 25-frame drop; only the wording "has no end" would be wrong, and it is not used.
 
 ## 6. Callers, limits, measured effect
 
-Callers of the changed `until` (all in the one arm, `strike.cpp`): `put_state` for the curses and Taunt (length 0 now `~0u`), Confuse and Attract `set()` (`set_until`, only if a divided length reaches 0: no real cell does), the special AI toggle (`ai_toggle`, no end read). Readers of `monster.curse.until` (all comparisons with `now_ms`, no arithmetic, V read of the grep): `states.cpp:92`, `pets.cpp:637,1107,1353`, `act5.cpp:58`, `missiles.cpp:1523,1673`, `tick.cpp:1120,1124`, `ai.cpp:3048`, `replication.hpp:174,187` (wire u32, `~0u` is a valid value), `debug_fight.cpp` (prints skill ids, not the end). What a taunted monster now does: its Taunt `damagepercent` (stat 25) and special AI 12 stay until it dies or a curse replaces it.
+Callers of the changed `until` (all in the one arm, `strike.cpp` r2; V read of the r2 tree): `put_state` for the curses and Taunt (`strike.cpp:2537`, length 0 now `~0u`), Confuse and Attract `set()` (`strike.cpp:2512-2514`, `set_until`, only if a divided length reaches 0: no real cell does), the special AI toggle (`ai_toggle`, `strike.cpp:2538`, no end read). Readers of `monster.curse.until` on r2 (V read of the grep; all comparisons with `now_ms` except two, no arithmetic): `states.cpp:95`, `pets.cpp:703,1186,1469`, `ai/act5.cpp:61`, `missiles.cpp:1548,1698`, `tick.cpp:1123,1127` (1127 hands `curse.until` on to `put_state`), `ai.cpp:3138`, `setup.cpp:579` (the pet cure: a friendly pet only, a hostile Taunted monster is not reached), `replication.hpp:183,196` (wire u32, `~0u` is a valid value), `state_hash.cpp:311` (hashes `curse.until` via `out.t`, the sentinel maps to its own value), and `inactive.cpp:44-50` `end_states` (new on the r2 base, absent on r1: `std::min(until, now_ms)` ends a `~0u` curse correctly). `end_states` is the room-freed caller: a freed room's live monsters lose their states (game.exe: `FUN_0052d240 -> 005433f0 -> 005431f0 -> 005421a0`, comment at `inactive.cpp:96`, V read in round 2), so a Taunted monster also loses Taunt when its room is freed, in both. `debug_fight.cpp` prints skill ids, not the end. What a taunted monster now does: its Taunt `damagepercent` (stat 25) and special AI 12 stay until it dies, its room is freed, or a curse replaces it.
 
 Limits:
 - L1 Skills not in the input: Attract (86) and Confuse (81) (they change alignment and need the evil gate; their put is the same function but the gates are not modelled), Howl (130, length is the missile's argument), the non-curse states (Inner Sight, Slow Missiles, Battle Cry). The AiCurseDivisor cut of Dim Vision and Terror per difficulty is not exercised (the test data has no divisor); lengths are the undivided ones. Whether a divided length can reach 0: see section 6b (no).
@@ -93,7 +95,7 @@ Limits:
 - L3 The game side runs `FUN_0056e970` only; the do around it (`FUN_005d8570`, `FUN_005c35c0`) is read. The unit's state node list is a Python model (hooked), taken from `cs2_put.py`.
 - L4 Skills rows on the d2d side are typed-in (made-up `auratarget` names except `taunt`, `dimvision`, `terror`), not the data tables; the lengths come from the case, not from d2d's calc evaluation of `auralencalc`.
 - L5 All puts in a case are at the same frame; no time passes (the "after one second" part is the length rule, not a timer run).
-- L7 (U, from the verifier, section 3 residual) Not classified, so not claimed: the removers `FUN_00646020` (list at DataTables+0x17c, gated by unit flag +0xc8 bit 3), `FUN_005bef90` (states from a row at +0x9a), `FUN_005cedc0` (state from a record +0x48), `FUN_005d5220`, `FUN_00534c70`, `FUN_00663b40`, `FUN_00643620`, `FUN_005701b0` (item row +0x80 state); the contents of the state lists at DataTables+0x174 and +0x17c; and calls through function pointers (AI think tables, state callbacks) that a linear sweep cannot follow. The taunted unit's think (`FUN_005e8340`, special AI 12) reaches no node remover to call depth 4 (350 functions) and only classified generic removers at depth 6 to 8 (V, rough call graph: strong evidence, not proof). Not read: curable cures reaching a hostile monster (J: they act on the player side). Closing it: classify the eight functions and read the two lists by running the States loader in the emulator, or run R4 (section 7).
+- L7 (U, `timedstate-d4-c5-trace.md` section 11): U1 the AI function (indirect calls: AI think tables, state callbacks), U2 record +0x48 (closed for `FUN_005cf010`, the other five callers I only), U3 the 15 register-state end setters; the rest of the old list of removers is classified. The folded call graph is not evidence: the earlier "depth 4 / depth 6 to 8" reading is withdrawn. Taunt still ends at death, when another curse replaces it, and when its room is freed (section 6), in both programs. Not read: curable cures reaching a hostile monster (J: they act on the player side). Closing it: the R4 drill (section 7).
 - L6 No `tools/d2ddet` scripted-hash run, no clang-tidy, no whole-suite ctest (offline pass).
 
 Measured effect: none (no statistic is used). Reach: one Barbarian skill; our bot never casts it and the Barbarian is frozen (`timedstate-d4-gate.md` B1).
@@ -110,8 +112,8 @@ Question (verifier A7): does any AiCurseDivisor cell divide a curse length down 
 
 - The divisor applies to four states only: `FUN_005c3400` returns 1 for state 0x17 (dimvision) and 0x38 (terror), and the divide `FUN_005c37a0` (signed `idiv` by the DifficultyLevels dword at +0x1c) is called at 0x5c384e / 0x5c388b in the curse do and at 0x5c3c85 (Attract do) and 0x5c3fd0 (Confuse do) (V read, `covstates2-trace.md` Q4, `skcurseval-trace.md` Q5; the field names +0x1c = AiCurseDivisor and +0x6d = difficulty are I). AiCurseDivisor is 1 / 2 / 4 for Normal / Nightmare / Hell (D, DifficultyLevels.txt, `docs/probes/pactnative.md`): never 0, so there is no division fault and no zero divisor.
 - Taunt (state 27) is not one of the four states: no divide on its length, and its undivided length is 0 at every level (D: blank `auralencalc`; V run `FUN_00646ca0`, 5,049-cell table in `covstates2-trace.md` Q4). 0 stays 0 whatever the difficulty. So no AiCurseDivisor cell turns a non-zero Taunt length into 0, and none is needed to make Taunt's 0.
-- The four divided skills (Dim Vision 71, Terror 77, Confuse 81, Attract 86), minimum after the divisor over skill levels 1..99, Hell (divisor 4), character level 30, no synergy: 43, 50, 62, 75 frames (V run, `tools/emu/cs2_len.py`, from `covstates2-trace.md` Q4). Of the 5,049 cells (17 skills x 99 levels x 3 difficulties), the 594 below 25 frames are all Taunt and Howl (297 each); Howl is the other zero (its state 56 is a divided state, but 0 / n = 0 and its length comes from the missile, not traced: U, outside this claim).
-- Answer: **no AiCurseDivisor cell divides a length to 0 for Taunt (V read + D: Taunt is not divided), and none does for the other three curses either at clvl 30 (V run floor 43)**. Caveats: character level above 30 only raises lengths (J: the calcs are monotone in level, not run); Attract and Confuse's own divide at 0x5c3c85 / 0x5c3fd0 is read at the call sites only (`skcurseval-trace.md` D3, U for their internal rule); the d2d side with a divisor is still not exercised by `test_state_length` (L1).
+- The four divided skills (Dim Vision 71, Terror 77, Confuse 81, Attract 86), minimum after the divisor over skill levels 1..99, Hell (divisor 4), skill level 1 (`ln34` = Param3 at level 1, Param3 100..500, so this is the skill-level-1 floor, not a character-level one), no synergy: Dim Vision 175/4 = 43, Terror 200/4 = 50, Confuse 250/4 = 62, Attract 300/4 = 75 frames (V run, `tools/emu/cs2_len.py`, from `covstates2-trace.md` Q4; re-derived from Skills.txt in round 2, D + V read). Of the 5,049 cells (17 skills x 99 levels x 3 difficulties), the 594 below 25 frames are all Taunt and Howl (297 each); Howl is the other zero, but it is do 22 `kNova` (`components/rules/combat/skills.hpp:149`, V read of r2), not this arm, so the fix cannot touch it (its length comes from the missile, not traced: U, outside this claim). Only Taunt has a blank `auralencalc` among the rows that reach the arm (do 6, 30, 59, 61, 71; D, round 2).
+- Answer: **no AiCurseDivisor cell divides a length to 0 for Taunt (V read + D: Taunt is not divided), and none does for the other three curses either at skill level 1 (V run floor 43)**. Caveats: a higher skill level only raises lengths (`ln34` rises with level, D); Attract and Confuse's own divide at 0x5c3c85 / 0x5c3fd0 is read at the call sites only (`skcurseval-trace.md` D3, U for their internal rule); the d2d side with a divisor is still not exercised by `test_state_length` (L1).
 
 ## 7. Lab card DRAFT for lane-lab (R4; not created, not run)
 
@@ -127,27 +129,64 @@ Line to look for: game.exe still shows state 27 (or stat 25 at its Taunt value) 
 
 Attached: `docs/upstream/verifier-timedstate-d4-2026-12-23.md` (Opus, own audit of the harness, TASK-75714). Verdict INCOMPLETE, not refuted: no counterexample, no pierce-class harness defect, no test cheat; gate 2 passes for the narrowed claim; gate 4 open. Its A7 (a divided length reaching 0) is answered in section 6b. A fresh verifier note is needed only if the claim or the fix changes.
 
-## 8a. PR body DRAFT (narrowed; not posted, not for posting until gate 4 is done)
+## 8a. PR body DRAFT (narrowed; owner wording 2027-01-04; not posted, every post needs the owner's go)
 
 Title: `fight: a curse put with length 0 has no end (Taunt)`
 
 Body:
 > In the 1.14d binary the timed-state put stores an end only for a length that is not 0, and the end sweep only frees nodes that carry an end. Taunt's Skills.txt row has no `auralencalc`, so its length is 0 at every level and a taunted monster keeps the state with no end. The curse do here floored every length at 25 frames (`std::max(length, 25)`), so a taunted monster lost it after one second.
 >
-> The fix is one line: `until = length == 0 ? ~0u : now + max(length, 25) * 40`, the same sentinel `Fight::start_state` uses for a player state with no length. New test `test_state_length` casts every curse-bit skill at levels 1..30 through the real `Fight::spot` and compares with 300 answers recorded from the original code. Scope: only a length that is exactly 0; no real length is below 100 for any other skill, so nothing else moves. Not claimed: that nothing else in the original removes the state while the monster lives.
+> The fix is one line: `until = length == 0 ? ~0u : now + max(length, 25) * 40`, the same sentinel `Fight::start_state` uses for a player state with no length. New test `test_state_length` casts every curse-bit skill at levels 1..30 through the real `Fight::spot` and compares with 300 answers recorded from the original code. Scope: only a length that is exactly 0; no real length is below 100 for any other skill, and after the AiCurseDivisor the lowest is 43 frames (Dim Vision at Hell, skill level 1).
+>
+> Taunt never ends, like game.exe: its state has no timed end. It still ends, in both, when the monster dies, when its room is freed, or when another curse replaces it. Because the taunted monster keeps special AI 12, its later behaviour changes: in a scripted run the taunted monster's state differs from frame 50 and the player's state by frame 1000; no other unit differs.
+>
+> Limits: the oracle runs `FUN_0056e970` only (the do and wrapper are read, not run); the unit's node list is a model; d2d's rows are typed in; all puts in a case are at one frame; Attract, Confuse and the do-6 states are not in the generated domain; we did not prove that nothing else in game.exe removes the state while the monster lives (indirect calls from the AI think and 15 register-state setters are unread).
+>
+> Reproduce (worker with the game data; the oracle needs `D2_MPQ_DIR`):
+> ```
+> git switch fid/timedstate-d4-r2
+> cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja -C build test_state_length
+> cd tools/emu && uv sync && export D2_MPQ_DIR=/path/to/data
+> uv run python state_length.py gen 100000 20261223 > cases.tsv
+> uv run python state_length.py game cases.tsv > game.tsv
+> ../../build/tests/test_state_length --state-length < cases.tsv > d2d.tsv
+> uv run python state_length.py cmp game.tsv d2d.tsv     # cases 100000, differing 0
+> ../../build/tests/test_state_length                     # OK
+> git checkout 578d3e3ef -- ../../components/game/fight/strike.cpp   # rebuild and rerun: the parent's rule differs
+> ```
+> (`focus 100000 7` and `pairs 0 0` are the other two sets.)
+>
+> Agent: Claude Code
+
+Notes for the poster (not part of the body): the phrase "no other unit differs" rests on the gate-4 run on the r1 base (`docs/upstream/d4-gate4-result.md`, S, carried over: see section 8b). The player-section difference at frame 1000 is a behaviour consequence (a taunted monster that keeps chasing and hitting), not traced field by field (U).
+
+## 8b. PROOF score (round 2, 2027-01-04, after card d4packfix)
+
+| gate | state |
+|---|---|
+| 1 Differential | numbers in section 3 (r2 re-run in `docs/upstream/timedstate-d4-r2-tests.md`); reproduce commands in 8a |
+| 2 Addresses | narrowed claim, section 5 (V read, round 2 re-derived the chain); pr_guard 0/0 (S) |
+| 3 Statistics | none |
+| 4 Scope | related tests and `presubmit.py --quick` re-run on r2 and its parent: the tests doc. **Remaining: gate-4 state hashes on an r2 lab build. Carried over from r1 base (`4c5eb09ce`), decision for the coordinator** (fix line and harness identical on r2; an r2 lab build needs the lab patch set re-applied, not done here: J that the Taunt scenario result carries over, not a measurement on the branch to be posted) |
+| 5 Verifier | round 1 and round 2 (INCOMPLETE, not refuted; GO once these edits and the test re-run are in) |
+| 6 Limits | the Limits block in 8a |
+| 7 Their rules | author is the owner's noreply identity; **committer must be the owner too: set by the owner at post time** (section 9); `Agent: Claude Code` in the PR body; commit body 3 lines |
+| 8 Spacing | not checked (U) |
 
 ## 9. Commands not run (the owner's standing go applies only to a `PROOF: complete` pack)
 
+Gate-7 step, owner only, at post time: the r2 commit's committer is `Claude <noreply@anthropic.com>`; the owner sets himself as committer (his own identity, his own command, e.g. `git commit --amend --no-edit --reset-author` run by him with his own git config, then the private push and the new tip recorded here). No agent rewrites `2a2c4fd8e` or forges the identity; the verifier's step 1 is this step.
+
 ```sh
-git push origin fid/timedstate-d4-r1                       # GitHub fork; NOT run
-gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r1   # NOT run
+git push origin fid/timedstate-d4-r2                       # GitHub fork; NOT run
+gh pr create --repo psi29a/d2decomped --head <fork>:fid/timedstate-d4-r2   # NOT run
 ```
 
 ## 10. Matrix and ledger updates (proposed text)
 
 - Narrowed (card d4narrow): the `covstates2-trace.md` D4 row ends "C5 narrowed: V for the timed end and the generic sweeps (verifier), the rest L7 U; AiCurseDivisor cannot give 0 (section 6b); gate 4 open". Replace its "C5 U until R4" below accordingly.
 
-- `covstates2-trace.md` D4 row: "Taunt only; BEFORE (d2d's own code, `Fight::spot`): 16,950 of 100,000 mix, 81,379 of 100,000 Taunt focus, 18,930 of 109,230 exhaustive pairs differ, all Taunt, 25 frames vs no end; fix on private branch `fid/timedstate-d4-r1` (tip `f92130072`), after 0; C5 U until R4."
+- `covstates2-trace.md` D4 row: "Taunt only; BEFORE (d2d's own code, `Fight::spot`): 16,950 of 100,000 mix, 81,379 of 100,000 Taunt focus, 18,930 of 109,230 exhaustive pairs differ, all Taunt, 25 frames vs no end; fix on private branch `fid/timedstate-d4-r2` (tip `2a2c4fd8e`, base `578d3e3ef`; r1 tip `f92130072`), after 0; C5: V read + D, residual U1..U3 in `timedstate-d4-c5-trace.md`."
 - `timedstate-d4-gate.md` verdict: "the d2d-real harness now exists (`tsd4_fight.py` / fork `state_length.py`, `test_state_length`); the cost estimate of step 3 is spent; R4 and a verifier remain."
 - `pack-inventory-2026-12-17.md` row 3 (P08): "D4' has a pack: `pr-timedstate-d4-evidence-pack.md`, PROOF incomplete (R4, verifier)".
 
