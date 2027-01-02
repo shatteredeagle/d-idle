@@ -431,6 +431,7 @@
 | epic-decisiontree | proposed | - | `docs/epics/epic-decisiontree.md` | - |
 | epicrule | proposed | - | `docs/decisions.md` | - |
 | town11 | deferred | - | `internal/town/`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
+| mercdead2 | proposed | - | `internal/merc`<br>`cmd/d2bot/mercwire.go`<br>`docs/merc.md`<br>`docs/mercdead2.md` | - |
 | deadfn1 | in-progress | - | `cmd/d2bot/`<br>`cmd/d2cheat/`<br>`cmd/d2dview/`<br>`cmd/d2soak/`<br>`cmd/didlebundle/`<br>`internal/agency/`<br>`internal/api/`<br>`internal/bot/`<br>`internal/campaign/`<br>`internal/charsel/`<br>`internal/combat/`<br>`internal/d2dctl/`<br>`internal/d2dsoakstat/`<br>`internal/d2dtown/`<br>`internal/data/`<br>`internal/dbusmini/`<br>`internal/dbusmini/sni/`<br>`internal/decide/`<br>`internal/delivery/`<br>`internal/gclock/`<br>`internal/gear/`<br>`internal/launch/`<br>`internal/legit/`<br>`internal/lootrules/`<br>`internal/nav/`<br>`internal/questboard/`<br>`internal/resource/`<br>`internal/saves/`<br>`internal/scenario/`<br>`internal/task/`<br>`internal/town/`<br>`internal/town/sim/`<br>`internal/vaultkeep/`<br>`internal/watch/`<br>`internal/watch/palfeed/`<br>`docs/oog.md`<br>`docs/d2d-backend.md` | - |
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
@@ -475,6 +476,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f3a4bc22c7 01-02 03:34 `Merge agent/mercdead2: Merge branch 'main' into mercdead2` (mercdead2)
+- c47d979b99 01-02 03:32 `Merge branch 'main' into mercdead2` (-)
 - e54a8160ae 01-02 03:27 `Merge agent/deadm1: Merge branch 'main' into deadm1` (deadm1)
 - aef5572532 01-02 03:25 `Merge branch 'main' into deadm1` (-)
 - 2923c6553d 01-02 03:19 `Merge agent/dtmovemerc: Merge branch 'main' into dtmovemerc` (dtmovemerc)
@@ -483,6 +486,4 @@
 - 34ed85deb1 01-02 03:10 `Merge branch 'main' into dtmovelife` (-)
 - 6ee32178bb 01-02 03:04 `Merge agent/deadm4: Merge branch 'main' into deadm4` (deadm4)
 - ad0fc27386 01-02 03:02 `Merge branch 'main' into deadm4` (-)
-- 90e75ed9c3 01-02 02:57 `Merge agent/deadm3: Merge branch 'main' into deadm3` (deadm3)
-- e15e4f9a03 01-02 02:54 `Merge branch 'main' into deadm3` (-)
 <!-- statusgen:end -->
